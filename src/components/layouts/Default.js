@@ -24,7 +24,7 @@ import { isAuthError } from '../../redux/utils/errorUtils';
 import { useDeviceType } from '../../contexts/DeviceConfigContext';
 import { getRoutes } from '../../routes';
 import { GET_SETTINGS_QUERY } from '../../graphql/settings';
-import { subscribeWsStatus } from '../../lib/apolloClient';
+import { subscribeWsStatus, wsRefusedToken, resetWsAuth } from '../../lib/apolloClient';
 import {
   MINER_SUBSCRIPTION,
   NODE_SUBSCRIPTION,
@@ -265,7 +265,8 @@ const Layout = ({ children }) => {
     return true;
   });
 
-  const { status } = useSession();
+  const { data: session, status } = useSession();
+  const sessionToken = session?.user?.name || '';
 
   // A refused token is not an unreachable backend, and the remedy is not a
   // redirect: navigating to /signin with the next-auth session still valid sends
@@ -285,6 +286,11 @@ const Layout = ({ children }) => {
     if (wsStatus !== 'unauthorized') return;
     // Nothing to end, and the sign-in page is already on its way.
     if (status !== 'authenticated') return;
+    // Signed in again since the refusal: that was about the old token.
+    if (sessionToken !== wsRefusedToken()) {
+      resetWsAuth();
+      return;
+    }
     // The status is module-level and sticky, so this effect runs again on every
     // remount; without the latch each one fires another sign-out.
     if (signingOut.current) return;
@@ -299,7 +305,7 @@ const Layout = ({ children }) => {
         // A browser that refuses storage still reaches the sign-in page.
       }
     });
-  }, [wsStatus, status]);
+  }, [wsStatus, status, sessionToken]);
 
   if (status === 'loading' || status === 'unauthenticated') return <></>;
 

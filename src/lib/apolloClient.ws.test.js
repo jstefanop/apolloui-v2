@@ -105,6 +105,37 @@ describe('WebSocket auth refusals', () => {
     expect(wsOptions.shouldRetry(FORBIDDEN)).toBe(true);
   });
 
+  // The status outlives a sign-in in the same tab, so it has to say whose token
+  // was refused: a newer session must not be signed out over the old one.
+  it('remembers the token that was refused', () => {
+    const mod = load();
+    window.localStorage.setItem('token', 'old-token');
+
+    for (let i = 0; i < 3; i += 1) {
+      wsOptions.connectionParams();
+      wsOptions.on.closed(FORBIDDEN);
+    }
+
+    expect(statusOf(mod)).toBe('unauthorized');
+    expect(mod.wsRefusedToken()).toBe('old-token');
+  });
+
+  it('gives a new token its own attempts', () => {
+    const mod = load();
+    window.localStorage.setItem('token', 'old-token');
+    for (let i = 0; i < 3; i += 1) {
+      wsOptions.connectionParams();
+      wsOptions.on.closed(FORBIDDEN);
+    }
+
+    mod.resetWsAuth();
+
+    expect(statusOf(mod)).toBe('connecting');
+    expect(mod.wsRefusedToken()).toBeNull();
+    wsOptions.on.closed(FORBIDDEN);
+    expect(wsOptions.shouldRetry(FORBIDDEN)).toBe(true);
+  });
+
   it('always retries a close that is not a refusal', () => {
     load();
 
