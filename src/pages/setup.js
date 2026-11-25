@@ -25,7 +25,7 @@ const Setup = () => {
   const router = useRouter();
   const intl = useIntl();
   const textColor = useColorModeValue('brand.800', 'white');
-  const { deviceType, hasUsbMiners } = useDeviceConfig();
+  const { deviceType, hasUsbMiners, noNodeDriveSlot } = useDeviceConfig();
   const isSoloNode = deviceType === 'solo-node';
 
   const [step, setStep] = useState(1);
@@ -277,7 +277,7 @@ const Setup = () => {
     // Await each call before leaving: these are lazy queries, and navigating away
     // tears the page down — firing them unawaited let it abort the restart in
     // flight, so the miner never picked up the pool just saved.
-    await startNode();
+    if (!noNodeDriveSlot) await startNode();
 
     // The Solo Node has no internal board, but it still runs apollo-miner for
     // USB hashboards, and the miner only reads the pool out of miner_config at
@@ -301,7 +301,9 @@ const Setup = () => {
   return (
     <>
 
-      {step === 1 && <StepWelcome setStep={setStep} isSoloNode={isSoloNode} />}
+      {step === 1 && (
+        <StepWelcome setStep={setStep} isSoloNode={isSoloNode} skipMiningType={noNodeDriveSlot} />
+      )}
 
       {step === 2 && !isSoloNode && (
         <StepMiningType
@@ -343,6 +345,7 @@ const Setup = () => {
           setShowPassword={setShowPassword}
           error={error}
           setStep={setStep}
+          skipMiningType={noNodeDriveSlot}
         />
       )}
 

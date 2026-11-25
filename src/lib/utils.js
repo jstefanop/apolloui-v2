@@ -301,14 +301,15 @@ export const getNodeErrorMessage = (error, intl, storage = null) => {
   // part. Said instead of the RPC error, because the refused connection is a
   // CONSEQUENCE: reporting it hands the user a symptom and hides the cause.
   // `no-drive` is stated as "not detected", never "not installed": a disk seated
-  // badly or dead looks exactly the same from here.
+  // badly or dead looks exactly the same from here. `not-installed` is only used
+  // on a chassis that has no drive slot at all.
   if (storage && storage.state && storage.state !== 'ready' && storage.state !== 'unknown') {
     const id = `node.storage.${storage.state}`;
     return {
       sentence: intl ? intl.formatMessage({ id }) : id,
       // Nothing is broken when a drive was never fitted; the other states are
       // something the user can act on.
-      type: storage.state === 'no-drive' ? 'info' : 'warning',
+      type: storage.state === 'no-drive' || storage.state === 'not-installed' ? 'info' : 'warning',
       storageState: storage.state,
     };
   }

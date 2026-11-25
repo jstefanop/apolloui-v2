@@ -67,6 +67,9 @@ describe('/api/config runtime device config', () => {
 
     givenFiles({ 'armbian-release': 'BOARD_NAME="Solo Node"\n' });
     expect(call().chassis).toBe('solo-node');
+
+    givenFiles({ 'armbian-release': 'BOARD=orangepizero3\nBOARD_NAME="Apollo 3 Standard"\n' });
+    expect(call().chassis).toBe('apollo-iii-standard');
   });
 
   it('reports no chassis for a board that is neither, which identifies an Apollo I/II', () => {

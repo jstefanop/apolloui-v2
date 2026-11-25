@@ -1,5 +1,7 @@
+import { useMemo } from 'react';
 import { useQuery } from '@apollo/client';
 import { NODE_STORAGE_QUERY } from '../graphql/nodeStorage';
+import { useDeviceConfig } from '../contexts/DeviceConfigContext';
 
 // Whether this device has anywhere to put a blockchain.
 //
@@ -10,12 +12,22 @@ import { NODE_STORAGE_QUERY } from '../graphql/nodeStorage';
 // Hardware does not change while a page is open, so this is asked for once and
 // polled slowly; the pages that need it read the same answer.
 export const useNodeStorage = () => {
+  const { noNodeDriveSlot } = useDeviceConfig();
   const { data, loading } = useQuery(NODE_STORAGE_QUERY, {
     fetchPolicy: 'cache-first',
     pollInterval: 60000,
   });
 
-  const storage = data?.Node?.storage?.result || null;
+  const reported = data?.Node?.storage?.result || null;
+  // The device reports `no-drive` either way, but on a chassis without a drive
+  // slot "fit a drive" is advice its owner cannot follow.
+  const storage = useMemo(
+    () =>
+      noNodeDriveSlot && reported?.state === 'no-drive'
+        ? { ...reported, state: 'not-installed' }
+        : reported,
+    [noNodeDriveSlot, reported]
+  );
 
   return {
     storage,

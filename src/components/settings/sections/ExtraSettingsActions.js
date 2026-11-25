@@ -26,7 +26,7 @@ const ExtraSettingsActions = () => {
   // With no disk detected there is nothing to format: the button would open a
   // dialog whose only outcome is a failure nobody can act on.
   const { state: storageState } = useNodeStorage();
-  const noDrive = storageState === 'no-drive';
+  const noDrive = storageState === 'no-drive' || storageState === 'not-installed';
 
   const textColor = useColorModeValue('brands.900', 'white');
 

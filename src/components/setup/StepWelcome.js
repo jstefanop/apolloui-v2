@@ -2,7 +2,7 @@
 import { Box, Button, Flex, Text, useColorModeValue } from '@chakra-ui/react';
 import { useIntl } from 'react-intl';
 
-const StepWelcome = ({ setStep, isSoloNode }) => {
+const StepWelcome = ({ setStep, isSoloNode, skipMiningType = false }) => {
   const intl = useIntl();
   const textColor = useColorModeValue('gray.300', 'white');
   
@@ -10,6 +10,8 @@ const StepWelcome = ({ setStep, isSoloNode }) => {
     // For solo-node, skip mining type and go directly to wallet
     if (isSoloNode) {
       setStep('wallet');
+    } else if (skipMiningType) {
+      setStep(3); // No node to solo mine with: straight to the pool
     } else {
       setStep(2); // Go to mining type selection
     }

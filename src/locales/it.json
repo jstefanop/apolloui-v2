@@ -170,6 +170,7 @@
     },
     "storage": {
       "no-drive": "Nessun disco SSD rilevato. Il nodo Bitcoin ne ha bisogno per la blockchain: inseriscine uno per abilitarlo.",
+      "not-installed": "Nessun disco per il nodo installato. L'Apollo III Standard non include un nodo Bitcoin, quindi il nodo e il solo mining non sono disponibili.",
       "unformatted": "È stato trovato un disco SSD ma non è ancora formattato. Formattalo da Impostazioni → Extra per abilitare il nodo.",
       "not-mounted": "Il disco SSD non è montato, quindi il nodo non può partire. Prova a riavviare, oppure formatta il disco da Impostazioni → Extra.",
       "foreign": "La cartella del nodo non si trova sul disco SSD. Il nodo non partirà finché non viene corretto: formattare il disco lo ripristina.",
