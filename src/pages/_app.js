@@ -29,6 +29,12 @@ import messages_de from '../locales/de.json';
 import messages_es from '../locales/es.json';
 import Error from 'next/error';
 
+// react-intl throws on a message tag with no handler, so every tag the locales
+// use needs one here.
+const richTextElements = {
+  strong: (chunks) => <strong>{chunks}</strong>,
+};
+
 function App({ Component, pageProps: { session, ...pageProps }, ...rest }) {
   const { store, props } = wrapper.useWrappedStore(rest);
   const router = useRouter();
@@ -82,6 +88,7 @@ function App({ Component, pageProps: { session, ...pageProps }, ...rest }) {
               locale={locale}
               defaultLocale={defaultLocale}
               messages={messages}
+              defaultRichTextElements={richTextElements}
               onError={(err) => {
                 if (err.code === 'MISSING_TRANSLATION') {
                   console.warn('Missing translation:', err.message);

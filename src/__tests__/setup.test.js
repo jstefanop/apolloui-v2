@@ -5,8 +5,9 @@ import { renderWithProviders } from '../test-utils';
 import Setup from '../pages/setup';
 
 jest.mock('next/router', () => ({ useRouter: () => ({ reload: jest.fn() }) }));
+let mockDeviceConfig = { deviceType: 'solo-node' };
 jest.mock('../contexts/DeviceConfigContext', () => ({
-  useDeviceConfig: () => ({ deviceType: 'solo-node' }),
+  useDeviceConfig: () => mockDeviceConfig,
 }));
 jest.mock('@apollo/client', () => ({
   ...jest.requireActual('@apollo/client'),
@@ -74,5 +75,25 @@ describe('Setup wizard — pools', () => {
 
     expect(documents).toContain('updateAll');
     expect(documents).not.toContain('create (input: $input)');
+  });
+});
+
+// No node drive means no node to solo mine with, so the mining-type choice is
+// skipped in both directions.
+describe('Setup wizard — Apollo III Standard', () => {
+  beforeEach(() => {
+    mockDeviceConfig = { deviceType: 'miner', noNodeDriveSlot: true };
+  });
+  afterEach(() => {
+    mockDeviceConfig = { deviceType: 'solo-node' };
+  });
+
+  it('goes from Welcome straight to the pool step, and back', () => {
+    renderWithProviders(<Setup />);
+    fireEvent.click(screen.getByRole('button', { name: 'Start setup process' }));
+    expect(document.querySelector('#poolPreset')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Previous' }));
+    expect(screen.getByRole('button', { name: 'Start setup process' })).toBeInTheDocument();
   });
 });

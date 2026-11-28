@@ -20,6 +20,7 @@ const ARMBIAN_RELEASE = '/etc/armbian-release';
 // Keep in step with set_UI_mode.sh.
 const CHASSIS_BY_BOARD = {
   'Apollo 3': 'apollo-iii',
+  'Apollo 3 Standard': 'apollo-iii-standard',
   'Solo Node': 'solo-node',
 };
 

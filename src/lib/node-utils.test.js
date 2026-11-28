@@ -41,6 +41,11 @@ describe('getNodeErrorMessage (error → message/type)', () => {
     expect(r.sentence).toBe('node.storage.no-drive');
     expect(r.type).toBe('info');
   });
+  it('says no drive is installed, as info, on a chassis without a drive slot', () => {
+    const r = getNodeErrorMessage([{ code: 'ECONNREFUSED' }], null, { state: 'not-installed' });
+    expect(r.sentence).toBe('node.storage.not-installed');
+    expect(r.type).toBe('info');
+  });
   it('stays quiet about the drive while the node is answering', () => {
     expect(getNodeErrorMessage([], null, { state: 'foreign' })).toEqual({
       sentence: null,

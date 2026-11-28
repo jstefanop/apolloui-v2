@@ -111,8 +111,9 @@ const NodeSettings = () => {
           <Alert status="info" borderRadius="10px" mx="24px" mt="16px" w="auto">
             <AlertIcon />
             <AlertDescription fontSize="sm">
-              {intl.formatMessage({ id: `node.storage.${storageState}` })}{' '}
-              {intl.formatMessage({ id: 'settings.sections.node.storage_note' })}
+              {intl.formatMessage({ id: `node.storage.${storageState}` })}
+              {storageState !== 'not-installed' &&
+                ` ${intl.formatMessage({ id: 'settings.sections.node.storage_note' })}`}
             </AlertDescription>
           </Alert>
         )}

@@ -89,6 +89,14 @@ describe('NodeStatus with no usable drive', () => {
     expect(screen.queryByText(/start it from the top menu/i)).not.toBeInTheDocument();
   });
 
+  it('says no drive is installed, as info, on a chassis without a drive slot', () => {
+    withStorage({ unavailable: true, state: 'not-installed' });
+    renderWithProviders(<NodeStatus serviceStatus={offline} loading={false} />);
+
+    expect(screen.getByText(/No node drive installed/i)).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveAttribute('data-status', 'info');
+  });
+
   it('outranks the service state, whatever it says', () => {
     withStorage({ unavailable: true, state: 'unformatted' });
     renderWithProviders(

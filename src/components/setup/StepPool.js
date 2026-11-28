@@ -39,6 +39,7 @@ const StepPool = ({
   setShowPassword,
   error,
   setStep,
+  skipMiningType = false,
 }) => {
   const intl = useIntl();
 
@@ -191,7 +192,7 @@ const StepPool = ({
           )}
 
           <Flex justify="space-between" mt="40px">
-            <Button bg={buttonColor} onClick={() => setStep(2)}>
+            <Button bg={buttonColor} onClick={() => setStep(skipMiningType ? 1 : 2)}>
               {intl.formatMessage({ id: 'setup.common.previous' })}
             </Button>
             <Button bg={buttonColor} type="submit">

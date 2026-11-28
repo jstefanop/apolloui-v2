@@ -194,6 +194,20 @@ const isAuthRefusal = (event) => event?.code === WS_FORBIDDEN;
 // lets a token that arrived a tick late be used.
 const MAX_AUTH_REFUSALS = 3;
 let _authRefusals = 0;
+// 'unauthorized' outlives a sign-in in the same tab, so it is kept with the
+// token it was about: a session holding a different one has not been refused.
+let _sentToken = '';
+let _refusedToken = null;
+
+export const wsRefusedToken = () => _refusedToken;
+
+// A new token gets its own attempts. graphql-ws gave up on the old one, so the
+// next subscription opens a fresh socket with whatever is stored then.
+export function resetWsAuth() {
+  _authRefusals = 0;
+  _refusedToken = null;
+  _setWsStatus('connecting');
+}
 
 // A socket can die without the client being told. The machine sleeps, the WiFi
 // drops, the path is cut: the server sees the connection go and the browser is
@@ -259,6 +273,7 @@ function createWsLink() {
     // picking up the latest token automatically.
     connectionParams: () => {
       const token = ls.getItem('token');
+      _sentToken = token || '';
       return { authorization: token ? `Bearer ${token}` : '' };
     },
     retryAttempts: Infinity,
@@ -308,6 +323,7 @@ function createWsLink() {
           if (_authRefusals < MAX_AUTH_REFUSALS) return;
           clearTimeout(_offlineTimer);
           _offlineTimer = null;
+          _refusedToken = _sentToken;
           _setWsStatus('unauthorized');
           return;
         }

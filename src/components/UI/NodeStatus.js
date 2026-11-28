@@ -65,7 +65,7 @@ const NodeStatus = ({ serviceStatus, loading }) => {
       <CustomAlert
         title={intl.formatMessage({ id: 'node.status.offline.title' })}
         description={intl.formatMessage({ id: `node.storage.${storageState}` })}
-        status={storageState === 'no-drive' ? 'info' : 'warning'}
+        status={storageState === 'no-drive' || storageState === 'not-installed' ? 'info' : 'warning'}
       />
     );
   }

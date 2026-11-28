@@ -30,3 +30,19 @@ describe.each(['it', 'de', 'es'])('%s locale', (locale) => {
     expect(Object.entries(flat[locale]).filter(([, v]) => v === '')).toEqual([]);
   });
 });
+
+// A tag with no handler makes react-intl throw, which takes the page down.
+// pages/_app.js supplies handlers for these tags only.
+const HANDLED_TAGS = ['strong'];
+
+describe.each(['en', 'it', 'de', 'es'])('%s rich-text tags', (locale) => {
+  it('uses only tags the app has a handler for', () => {
+    const unhandled = Object.entries(flat[locale]).flatMap(([key, text]) =>
+      [...String(text).matchAll(/<\/?([a-zA-Z][\w-]*)\s*\/?>/g)]
+        .map((match) => match[1])
+        .filter((tag) => !HANDLED_TAGS.includes(tag))
+        .map((tag) => `${key}: <${tag}>`)
+    );
+    expect(unhandled).toEqual([]);
+  });
+});
