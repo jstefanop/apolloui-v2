@@ -187,10 +187,19 @@ const Layout = ({ children }) => {
     loading: loadingSettingsQuery,
     error: errorSettingsQuery,
     data: dataSettingsQuery,
+    refetch: refetchSettingsQuery,
   } = useQuery(GET_SETTINGS_QUERY, {
     fetchPolicy: 'network-only',
     skip: typeof window === 'undefined',
   });
+
+  // A page opened while the API was down (a tab left open across an update or
+  // reboot) gets no settings from the query above, and nothing sends it again.
+  // The socket connects only once the API answers and the token is stored.
+  const settingsLoaded = !!dataSettingsQuery?.Settings?.read?.result?.settings;
+  useEffect(() => {
+    if (wsStatus === 'online' && !settingsLoaded) refetchSettingsQuery().catch(() => {});
+  }, [wsStatus, settingsLoaded, refetchSettingsQuery]);
 
   useEffect(() => {
     if (dataSettingsQuery || (errorSettingsQuery && !isAuthError(errorSettingsQuery))) {
