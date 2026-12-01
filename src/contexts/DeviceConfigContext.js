@@ -10,16 +10,17 @@ import { createContext, useContext, useState, useEffect, useMemo } from 'react';
  * rather than a boolean — every Apollo I/II has an internal miner too, so
  * "has an internal miner" does not separate them.
  *
- *   minerFamily   'apollo-iii' | 'legacy' | null   (null: Solo Node, no internal board)
- *   hasUsbMiners  external USB boards can be attached and were detected
- *   isHybrid      an Apollo III alongside USB boards, where a III-only preset
- *                 would not apply to everything that is mining
+ *   minerFamily      'apollo-iii' | 'legacy' | null   (null: Solo Node, no internal board)
+ *   hasUsbMiners     external USB boards can be attached and were detected
+ *   isHybrid         an Apollo III alongside USB boards, where a III-only preset
+ *                    would not apply to everything that is mining
+ *   noNodeDriveSlot  the chassis has no place for a node drive (Apollo III Standard)
  */
 const DeviceConfigContext = createContext(undefined);
 
 // Derived from what backend/utils/set_UI_mode.sh actually writes at boot.
 function deriveConfig({ chassis, usbMiners }) {
-  if (chassis === 'apollo-iii') {
+  if (chassis === 'apollo-iii' || chassis === 'apollo-iii-standard') {
     // miner_start.sh starts the v3 binary alone: no external boards on this one.
     return { minerFamily: 'apollo-iii', hasUsbMiners: !!usbMiners };
   }
@@ -81,6 +82,7 @@ export const DeviceConfigProvider = ({ children }) => {
       minerFamily,
       hasUsbMiners,
       isHybrid: minerFamily === 'apollo-iii' && hasUsbMiners,
+      noNodeDriveSlot: config.chassis === 'apollo-iii-standard',
       loading,
     };
   }, [config, loading]);

@@ -6,10 +6,10 @@ import { DeviceConfigProvider, useDeviceConfig } from '../contexts/DeviceConfigC
 // the hardware cannot honour, so the mapping is asserted per device.
 
 const Probe = () => {
-  const { minerFamily, hasUsbMiners, isHybrid, loading } = useDeviceConfig();
+  const { minerFamily, hasUsbMiners, isHybrid, noNodeDriveSlot, loading } = useDeviceConfig();
   if (loading) return <span>loading</span>;
   return (
-    <span data-testid="probe">
+    <span data-testid="probe" data-no-node-drive-slot={String(noNodeDriveSlot)}>
       {`${minerFamily}|${hasUsbMiners}|${isHybrid}`}
     </span>
   );
@@ -38,6 +38,13 @@ describe('DeviceConfigProvider — hardware mapping', () => {
     // miner_start.sh starts the v3 binary alone on this chassis.
     expect(await renderWith({ deviceType: 'miner', chassis: 'apollo-iii', usbMiners: false }))
       .toBe('apollo-iii|false|false');
+    expect(screen.getByTestId('probe')).toHaveAttribute('data-no-node-drive-slot', 'false');
+  });
+
+  it('Apollo III Standard: the Apollo III miner, and no node drive slot', async () => {
+    expect(await renderWith({ deviceType: 'miner', chassis: 'apollo-iii-standard', usbMiners: false }))
+      .toBe('apollo-iii|false|false');
+    expect(screen.getByTestId('probe')).toHaveAttribute('data-no-node-drive-slot', 'true');
   });
 
   it('Apollo I/II: legacy family, and USB boards can be attached', async () => {

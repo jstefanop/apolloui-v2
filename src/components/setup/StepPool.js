@@ -19,6 +19,7 @@ import { MdOutlineRemoveRedEye } from 'react-icons/md';
 import { RiEyeCloseLine } from 'react-icons/ri';
 import Card from '../card/Card';
 import { presetPools } from '../../lib/utils';
+import { trimEdges } from '../../lib/poolOptions';
 import { useIntl } from 'react-intl';
 
 const StepPool = ({
@@ -38,8 +39,21 @@ const StepPool = ({
   setShowPassword,
   error,
   setStep,
+  skipMiningType = false,
 }) => {
   const intl = useIntl();
+
+  // The options are keyed by position, so the select has to be told a position
+  // too. It was given `pool.id`, which the presets do not have at all and which
+  // is 'custom' for the one that does — so nothing ever matched an option and
+  // the dropdown went blank the moment anything was chosen.
+  //
+  // By name, not by object identity: the chosen pool travels through the page's
+  // state and comes back as a prop, and matching on the value survives that.
+  // A stable id on each preset, like the settings panel's keys, would be the
+  // better shape — that is a change to shared data, not to this select.
+  const selectedIndex = pool ? presetPools.findIndex((item) => item.name === pool.name) : -1;
+
   
   // Theme colors
   const headingColor = useColorModeValue('white', 'white');
@@ -77,7 +91,7 @@ const StepPool = ({
                 <Select
                   id="poolPreset"
                   onChange={handleChangePool}
-                  value={pool?.id || ''}
+                  value={selectedIndex >= 0 ? String(selectedIndex) : ''}
                   fontSize="sm"
                   size="lg"
                   variant="auth"
@@ -100,6 +114,7 @@ const StepPool = ({
                   id="poolUrl"
                   value={poolUrl}
                   onChange={(e) => setPoolUrl(e.target.value)}
+                  onBlur={(e) => setPoolUrl(trimEdges(e.target.value))}
                   isInvalid={poolError}
                   isDisabled={pool?.id !== 'custom'}
                   fontWeight="500"
@@ -122,6 +137,7 @@ const StepPool = ({
                   id="poolUsername"
                   value={poolUsername}
                   onChange={(e) => setPoolUsername(e.target.value)}
+                  onBlur={(e) => setPoolUsername(trimEdges(e.target.value))}
                   isInvalid={poolError && !poolUsername}
                   fontWeight="500"
                   color={'secondaryGray.800'}
@@ -176,7 +192,7 @@ const StepPool = ({
           )}
 
           <Flex justify="space-between" mt="40px">
-            <Button bg={buttonColor} onClick={() => setStep(2)}>
+            <Button bg={buttonColor} onClick={() => setStep(skipMiningType ? 1 : 2)}>
               {intl.formatMessage({ id: 'setup.common.previous' })}
             </Button>
             <Button bg={buttonColor} type="submit">

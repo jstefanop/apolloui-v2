@@ -6,7 +6,10 @@
       "description": "There is a problem getting data from the server."
     },
     "hashrate": {
-      "title": "Last 24h Hashrate"
+      "title": "Last 24h Hashrate",
+      "chart": {
+        "title": "Miner Metrics"
+      }
     },
     "temperatures": {
       "miner": "Miner temperature",
@@ -21,6 +24,7 @@
       "blockchain_size": "Blockchain size"
     },
     "system": {
+      "title": "System",
       "cpu_usage": "CPU usage",
       "memory_usage": "Memory usage",
       "disk_usage": "System disk usage",
@@ -33,7 +37,30 @@
       "daily_chance": "Daily Chance",
       "pending": "Pending... Please wait.",
       "offline": "Solo service is offline.",
-      "unknown": "Solo service status unknown."
+      "unknown": "Solo service status unknown.",
+      "start": "Start solo pool",
+      "state": {
+        "starting": {
+          "title": "Starting the solo pool",
+          "description": "It takes a few seconds before the pool accepts connections."
+        },
+        "off": {
+          "title": "The solo pool is off",
+          "description": "Nothing can mine to this device until the pool is running."
+        },
+        "unknown": {
+          "title": "Solo pool status unknown",
+          "description": "The device has not reported whether the pool is running."
+        },
+        "stopping": {
+          "title": "Stopping the solo pool",
+          "description": "Anything mining to this device is about to be disconnected."
+        }
+      }
+    },
+    "metrics": {
+      "no_data": "No data yet",
+      "load_error": "Couldn't load history"
     }
   },
   "node": {
@@ -140,6 +167,23 @@
       "txs": "Transactions",
       "fees": "Fees",
       "miner": "Miner"
+    },
+    "storage": {
+      "no-drive": "No SSD drive detected. The Bitcoin node needs one to store the blockchain — fit a drive to enable it.",
+      "not-installed": "No node drive installed. The Apollo III Standard does not include a Bitcoin node, so the node and solo mining are not available.",
+      "unformatted": "An SSD drive was found but is not formatted yet. Format it from Settings → Extra to enable the node.",
+      "not-mounted": "The SSD drive is not mounted, so the node cannot start. Try a reboot, or format the drive from Settings → Extra.",
+      "foreign": "The node folder is not on the SSD drive. The node will not start until this is corrected — formatting the drive resets it.",
+      "low": {
+        "title": "Node drive is running out of space",
+        "description": "Only {free} left on the SSD. The blockchain keeps growing (about 10 GB a month), and when the drive fills up the node stops until space is freed. Free some space, or move to a larger drive."
+      }
+    },
+    "widget": {
+      "connections": "Node Connections",
+      "current_block": "Node Current Block",
+      "blockchain_size": "Blockchain Size",
+      "disk_free": "Node Disk Free"
     }
   },
   "miner": {
@@ -266,7 +310,9 @@
       "accepted_shares": "Accepted shares",
       "rejected_shares": "Rejected shares",
       "last_share": "Last share",
-      "uptime": "Uptime"
+      "uptime": "Uptime",
+      "best_share_ever": "Best share ever",
+      "best_share_session": "This session"
     },
     "info": {
       "title": "Solo Info",
@@ -383,7 +429,13 @@
       "discard": "Discard changes",
       "save": "Save",
       "save_restart": "Save & Restart",
-      "saving": "Saving..."
+      "saving": "Saving...",
+      "save_pool": "Add pool to list",
+      "save_pool_name": "Name for this pool",
+      "save_pool_done": "Pool \"{name}\" added to your list",
+      "saved_miner_stopped": "Settings saved. The miner is stopped: they will apply when you start it.",
+      "saved_solo_stopped": "Settings saved. The solo pool is stopped: they will apply when you start it.",
+      "save_pool_hint": "Saved pools appear in the list above, and in the backup pool list."
     },
     "tabs": {
       "pools": "Pools",
@@ -496,11 +548,11 @@
         },
         "tor_mode": {
           "title": "TOR mode",
-          "description": "Connect your Bitcoin Node over the Tor network to increase security and anonymity. Note: your node will be restarted to apply."
+          "description": "Connect your Bitcoin Node over the Tor network to increase security and anonymity."
         },
         "allow_lan": {
           "title": "Allow LAN connections",
-          "description": "Allow LAN connections to your Bitcoin Node to connect external wallets and services. Note: your node will be restarted to apply."
+          "description": "Allow LAN connections to your Bitcoin Node to connect external wallets and services."
         },
         "max_connections": "Max connections",
         "extra_options": "Extra options",
@@ -508,7 +560,9 @@
           "title": "Bitcoin node configuration",
           "description": "Add additional configuration lines to the bitcoin.conf file. (Note: this section is for advanced users, and no validation is performed. Please check Bitcoin Core documentation for valid options.)"
         },
-        "solo_mining_warning": "You have solo mining enabled, it is suggested to turn off tor for solo mining. Bitcoin nodes over the tor network propagate blocks slower, and there is a higher chance of orphaning a block"
+        "solo_mining_warning": "You have solo mining enabled, it is suggested to turn off tor for solo mining. Bitcoin nodes over the tor network propagate blocks slower, and there is a higher chance of orphaning a block",
+        "storage_note": "Settings on this tab are still saved and will apply once a drive is available.",
+        "restart_note": "Note: your node will be restarted to apply."
       },
       "system": {
         "title": "System settings",
@@ -553,6 +607,17 @@
         "logs": {
           "title": "System Logs",
           "description": "View and monitor system logs for different components"
+        },
+        "timezone": {
+          "title": "Timezone",
+          "description": "The device clock label. Wrong here, and log timestamps and charts drift with it.",
+          "current": "Device is on {timezone} — local time {time}",
+          "use_browser": "Use this browser’s timezone ({timezone})",
+          "reboot_needed": "The zone is set, but services already running keep logging the old one. Restart the system to line everything up.",
+          "reboot_now": "Restart now",
+          "reboot_confirm": "Yes, restart",
+          "reboot_cancel": "Not now",
+          "rebooting": "The system is restarting — give it about a minute."
         }
       },
       "extra": {
@@ -600,9 +665,9 @@
         "description": "Mine directly to your Bitcoin node",
         "mining_mode": "SOLO Mining mode",
         "mining_mode_description": "Enable solo mining mode to mine directly to your own Bitcoin Node. Note: your node will be restarted to apply.",
-        "wallet_address": "Wallet Address",
-        "wallet_placeholder": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
         "wallet_info": "Enter your wallet address for solo mining payout. This is the address the full block reward will go to if you find a block. Do NOT use an exchange address, and only use a Bitcoin address you fully control. If your unit came with a FutureBit Satscard, you can tap the card on an NFC enabled phone to view the payout address, and copy and paste the address below.",
+        "wallet_address": "Wallet Address",
+        "wallet_placeholder": "ENTER BITCOIN WALLET PAYOUT ADDRESS HERE",
         "tor_warning": "You have tor enabled, it is suggested to turn off tor for solo mining. Bitcoin nodes over the tor network propagate blocks slower, and there is a higher chance of orphaning a block",
         "cannot_enable": "Cannot enable SOLO mining",
         "node_not_synced": "Your Bitcoin node is not running or not fully synced. You can enable solo mining only after your node is fully synced.",
@@ -613,6 +678,7 @@
         "startdiff_info": "Modify the start difficulty value for miners connecting to Solo Pool, this is useful for really low or really high hashrate",
         "mindiff": "Minimum Difficulty",
         "mindiff_info": "Set a higher minimum difficulty to force var diff to not fall below this level, useful for rental/high hashpower to keep shares per second low",
+        "info_label": "More information about {field}",
         "invalid_address": "Please add a valid Bitcoin address",
         "incompatible_address": "Warning: P2WSH and P2TR Bitcoin address are not valid for SOLO mining. Please add a different Bitcoin address"
       }
@@ -695,7 +761,7 @@
     "settings": "Settings"
   },
   "signin": {
-    "title": "Welcome to Apollo Web OS 2",
+    "title": "Welcome to Apollo OS 2",
     "heading": "Sign In",
     "description": "Enter your password to sign in!",
     "password_label": "Password",
@@ -744,8 +810,8 @@
     "wallet": {
       "title": "Set wallet address",
       "description": "Enter your wallet address for solo mining payout. This is the address the full block reward will go to if you find a block. Do NOT use an exchange address, and only use a Bitcoin address you fully control. If your unit came with a FutureBit Satscard, you can tap the card on an NFC enable phone to view the payout address, and copy and paste the address below. Please note you will not start solo mining until your node is fully synced, which can take several days.",
-      "address_label": "Wallet address",
-      "address_placeholder": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+      "address_label": "Wallet Address",
+      "address_placeholder": "ENTER BITCOIN WALLET PAYOUT ADDRESS HERE",
       "error": {
         "invalid_address": "Please add a valid Bitcoin address",
         "incompatible_address": "P2WSH and P2TR Bitcoin addresses are not valid for solo mining"
@@ -777,7 +843,7 @@
     "support": "Support",
     "shop": "Shop",
     "website": "Website",
-    "made_with_love": "Apollo Web OS v{version} Made with love by",
+    "made_with_love": "Apollo OS v{version} Made with love by",
     "futurebit": "FutureBit"
   },
   "utils": {
@@ -858,6 +924,34 @@
       "button": "Shutdown"
     }
   },
+  "backend_offline": {
+    "title": "Backend offline",
+    "description": "Cannot reach the Apollo API service. Check that the backend is running and that your device is on the same network.",
+    "reconnecting": "Trying to reconnect…",
+    "troubleshooting": "Troubleshooting",
+    "tip_service": "Verify the Apollo API service is running",
+    "tip_network": "Check that your device is connected to the local network",
+    "tip_reboot": "Try rebooting your device",
+    "retry": "Retry now",
+    "retrying": "Retrying…"
+  },
+  "service_error": {
+    "miner": {
+      "start": "Could not start the miner.",
+      "stop": "Could not stop the miner.",
+      "restart": "Could not restart the miner."
+    },
+    "node": {
+      "start": "Could not start the Bitcoin node.",
+      "stop": "Could not stop the Bitcoin node.",
+      "restart": "Could not restart the Bitcoin node."
+    },
+    "solo": {
+      "start": "Could not start the solo pool.",
+      "stop": "Could not stop the solo pool.",
+      "restart": "Could not restart the solo pool."
+    }
+  },
   "update": {
     "title": {
       "check_failed": "Unable to check for updates",
@@ -885,6 +979,125 @@
       "close": "Close",
       "reload": "Reload App",
       "retry": "Try Again"
+    }
+  },
+  "format": {
+    "navbar": {
+      "running": "Formatting… {progress}%",
+      "success": "Format complete",
+      "failed": "Format failed"
+    },
+    "toast": {
+      "started": "Formatting disk started...",
+      "startFailed": "Could not start the format",
+      "success": "Format done! Your system is ready.",
+      "failedErased": "Format failed after the disk was erased. The node cannot start until a format completes — check the logs and retry.",
+      "failedUntouched": "Format failed. The disk was not changed — check the logs before retrying.",
+      "incomplete": "Format did not complete — check the logs before retrying."
+    }
+  },
+  "page_title": {
+    "overview": "Overview",
+    "miner": "Miner",
+    "node": "Node",
+    "system": "System",
+    "settings": "Settings",
+    "solo_mining": "Solo Mining",
+    "apps": "Apps",
+    "signout": "Signing out",
+    "signin": "Sign in",
+    "setup": "Setup",
+    "not_found": "Not found",
+    "default": "Apollo",
+    "node_syncing": "Syncing"
+  },
+  "wifi": {
+    "connectedTo": "Connected to “{ssid}”",
+    "notConnected": "Not connected",
+    "notConnected.hint": "Pick a network below to join one",
+    "available": "Available networks",
+    "saved": "Saved networks",
+    "noNetworks": "No networks found",
+    "noAdapter": "This device has no Wi-Fi adapter",
+    "adapter": {
+      "label": "Adapter",
+      "builtin": "built-in",
+      "usb": "USB"
+    },
+    "network": {
+      "hidden": "Hidden network",
+      "saved": "saved",
+      "active": "Connected",
+      "hiddenHint": "name required"
+    },
+    "security": {
+      "open": "open"
+    },
+    "status": {
+      "connecting": "Connecting…"
+    },
+    "action": {
+      "connect": "Connect",
+      "disconnect": "Disconnect",
+      "forget": "Forget",
+      "refresh": "Refresh",
+      "cancel": "Cancel",
+      "addHidden": "+ Join a hidden network…",
+      "scan": "Scan for networks"
+    },
+    "password": {
+      "title": "Join “{ssid}”",
+      "label": "Password",
+      "placeholder": "Network password",
+      "show": "Show",
+      "hide": "Hide",
+      "ssidLabel": "Network name",
+      "ssidPlaceholder": "Exact name of the hidden network",
+      "isHidden": "This network does not broadcast its name",
+      "replacing": "This network is saved. A password entered here replaces the stored one.",
+      "required": "Enter the network password"
+    },
+    "confirm": {
+      "disconnect": {
+        "title": "Leave “{ssid}”?",
+        "body": "The device disconnects from this network. The password stays saved, so you can rejoin without typing it again."
+      },
+      "forget": {
+        "title": "Forget “{ssid}”?",
+        "body": "The saved password is deleted. Rejoining this network will require typing it again."
+      },
+      "selfLockout": "This is the connection serving this page. Continuing will cut the device off, and you may need physical access to get it back."
+    },
+    "toast": {
+      "connected": "Connected to “{ssid}”"
+    },
+    "error": {
+      "failed": "Could not join the network",
+      "ssid-not-found": "That network is not in range",
+      "activation-failed": "Could not join. Check the password and try again.",
+      "bad-passphrase": "Wrong password",
+      "timeout": "The network took too long to answer",
+      "not-confirmed": "The network did not come up",
+      "no-ip-address": "Joined, but no address was assigned",
+      "not-authorized": "Not allowed to change the network",
+      "no-wifi-interface": "No Wi-Fi adapter available",
+      "not-a-wifi-interface": "That adapter is not Wi-Fi",
+      "not-a-wifi-profile": "That saved network is not Wi-Fi",
+      "disconnect-failed": "Could not leave the network",
+      "forget-failed": "Could not delete the saved network",
+      "unreachable": "No answer — the device may have moved to the other network. Reload this page from its new address."
+    },
+    "scan": {
+      "hint": "Scanning wakes the radio and takes a few seconds"
+    },
+    "band": "{band} GHz",
+    "band.auto": "Auto"
+  },
+  "chart": {
+    "interval": {
+      "6hours": "Last 6 hours",
+      "24hours": "Last 24 hours",
+      "30days": "Last 30 days"
     }
   }
 }

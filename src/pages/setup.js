@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { useLazyQuery } from '@apollo/client';
+import { useLazyQuery, useMutation } from '@apollo/client';
 import { useColorModeValue, useDisclosure } from '@chakra-ui/react';
 import { useIntl } from 'react-intl';
 
 import { MINER_RESTART_QUERY } from '../graphql/miner';
 import { SOLO_RESTART_QUERY } from '../graphql/solo';
-import { NODE_START_QUERY } from '../graphql/node';
+import { NODE_START_MUTATION } from '../graphql/node';
 import { AUTH_LOGIN_QUERY, SAVE_SETUP_QUERY } from '../graphql/auth';
 import { UPDATE_POOLS_QUERY } from '../graphql/pools';
 import { SET_SETTINGS_QUERY } from '../graphql/settings';
 import { isValidBitcoinAddress, presetPools } from '../lib/utils';
+import { trimEdges } from '../lib/poolOptions';
 import { useDeviceConfig } from '../contexts/DeviceConfigContext';
 
 // Components
@@ -26,7 +26,7 @@ const Setup = () => {
   const router = useRouter();
   const intl = useIntl();
   const textColor = useColorModeValue('brand.800', 'white');
-  const { deviceType, hasUsbMiners } = useDeviceConfig();
+  const { deviceType, hasUsbMiners, noNodeDriveSlot } = useDeviceConfig();
   const isSoloNode = deviceType === 'solo-node';
 
   const [step, setStep] = useState(1);
@@ -55,9 +55,11 @@ const Setup = () => {
     { fetchPolicy: 'no-cache' }
   );
 
-  const [startNode, { loading: loadingNodeStart }] = useLazyQuery(
-    NODE_START_QUERY,
-    { fetchPolicy: 'no-cache' }
+  // Mutation — onError noop so the fire-and-forget call cannot reject
+  // unhandled; errors surface via the hook's error state like the lazy query.
+  const [startNode, { loading: loadingNodeStart }] = useMutation(
+    NODE_START_MUTATION,
+    { onError: () => {} }
   );
 
   const [saveSetup, { data: dataSaveSetup, error: errorSaveSetup, loading: loadingSaveSetup }] =
@@ -164,16 +166,25 @@ const Setup = () => {
     e.preventDefault();
 
     setPoolError(null);
-    if (!poolUsername || !poolPassword || !poolUrl)
+
+    // Edge whitespace is cut here too, not only on blur: Enter submits without
+    // leaving the field. The state is rewritten as well, because the save after
+    // setup reads it rather than the pool object below.
+    const url = trimEdges(poolUrl);
+    const username = trimEdges(poolUsername);
+    setPoolUrl(url);
+    setPoolUsername(username);
+
+    if (!username || !poolPassword || !url)
       return setPoolError('All fields are required');
-    if (!poolUrl.match(/stratum\+tcp:\/\/(.*):?\d*$/))
+    if (!url.match(/stratum\+tcp:\/\/(.*):?\d*$/))
       return setPoolError('Invalid pool URL');
 
     setPool({
       ...pool,
-      username: poolUsername,
+      username,
       password: poolPassword,
-      url: poolUrl,
+      url,
     });
 
     // Move to password step
@@ -184,9 +195,11 @@ const Setup = () => {
     e.preventDefault();
     try {
       setPoolError(null);
-      if (!poolUsername) return setPoolError('All fields are required');
+      const wallet = trimEdges(poolUsername);
+      setPoolUsername(wallet);
+      if (!wallet) return setPoolError('All fields are required');
 
-      if (!isValidBitcoinAddress(poolUsername))
+      if (!isValidBitcoinAddress(wallet))
         return setPoolError('Please add a valid Bitcoin address');
 
       const soloUrl = 'stratum+tcp://127.0.0.1:3333';
@@ -196,7 +209,7 @@ const Setup = () => {
       setPoolPassword(soloPassword);
 
       setPool({
-        username: poolUsername,
+        username: wallet,
         password: soloPassword,
         url: soloUrl,
         index: 1,
@@ -276,7 +289,7 @@ const Setup = () => {
     // Await each call before leaving: these are lazy queries, and navigating away
     // tears the page down — firing them unawaited let it abort the restart in
     // flight, so the miner never picked up the pool just saved.
-    await startNode();
+    if (!noNodeDriveSlot) await startNode();
 
     // The Solo Node has no internal board, but it still runs apollo-miner for
     // USB hashboards, and the miner only reads the pool out of miner_config at
@@ -299,11 +312,10 @@ const Setup = () => {
 
   return (
     <>
-      <Head>
-        <title>Setup your Apollo miner</title>
-      </Head>
 
-      {step === 1 && <StepWelcome setStep={setStep} isSoloNode={isSoloNode} />}
+      {step === 1 && (
+        <StepWelcome setStep={setStep} isSoloNode={isSoloNode} skipMiningType={noNodeDriveSlot} />
+      )}
 
       {step === 2 && !isSoloNode && (
         <StepMiningType
@@ -345,6 +357,7 @@ const Setup = () => {
           setShowPassword={setShowPassword}
           error={error}
           setStep={setStep}
+          skipMiningType={noNodeDriveSlot}
         />
       )}
 

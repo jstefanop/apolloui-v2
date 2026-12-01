@@ -16,6 +16,8 @@ import theme from '../theme/theme';
 import wrapper from '../redux/store';
 import AuthLayout from '../components/layouts/Auth';
 import DefaultLayout from '../components/layouts/Default';
+import DocumentTitle from '../components/UI/DocumentTitle';
+import GlobalFeedback from '../components/UI/GlobalFeedback';
 import ProtectedRoutes from '../components/ProtectedRoutes';
 import illustration from '../assets/img/networking_banner.png';
 import { flattenMessages } from '../lib/utils';
@@ -26,6 +28,12 @@ import messages_it from '../locales/it.json';
 import messages_de from '../locales/de.json';
 import messages_es from '../locales/es.json';
 import Error from 'next/error';
+
+// react-intl throws on a message tag with no handler, so every tag the locales
+// use needs one here.
+const richTextElements = {
+  strong: (chunks) => <strong>{chunks}</strong>,
+};
 
 function App({ Component, pageProps: { session, ...pageProps }, ...rest }) {
   const { store, props } = wrapper.useWrappedStore(rest);
@@ -80,6 +88,7 @@ function App({ Component, pageProps: { session, ...pageProps }, ...rest }) {
               locale={locale}
               defaultLocale={defaultLocale}
               messages={messages}
+              defaultRichTextElements={richTextElements}
               onError={(err) => {
                 if (err.code === 'MISSING_TRANSLATION') {
                   console.warn('Missing translation:', err.message);
@@ -88,6 +97,8 @@ function App({ Component, pageProps: { session, ...pageProps }, ...rest }) {
                 throw err;
               }}
             >
+              <DocumentTitle />
+              <GlobalFeedback />
               <DeviceConfigProvider>
                 <ProtectedRoutes router={router}>
                   <AnimatePresence mode='wait' initial={false}>

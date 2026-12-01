@@ -12,7 +12,7 @@ import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useLazyQuery } from '@apollo/client';
+import { useLazyQuery, useMutation } from '@apollo/client';
 import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import { useIntl } from 'react-intl';
 
@@ -23,13 +23,12 @@ import {
   MINER_START_QUERY,
   MINER_STOP_QUERY,
 } from '../../graphql/miner';
-import { NODE_START_QUERY, NODE_STOP_QUERY } from '../../graphql/node';
+import { NODE_START_MUTATION, NODE_STOP_MUTATION } from '../../graphql/node';
 import { SOLO_START_QUERY, SOLO_STOP_QUERY, SOLO_RESTART_QUERY } from '../../graphql/solo';
-import { updateMinerAction } from '../../redux/slices/minerActionSlice';
 import { minerSelector } from '../../redux/reselect/miner';
 import { settingsSelector } from '../../redux/reselect/settings';
-import { MCU_REBOOT_QUERY, MCU_SHUTDOWN_QUERY } from '../../graphql/mcu';
-import { sendFeedback } from '../../redux/slices/feedbackSlice';
+import { MCU_REBOOT_MUTATION, MCU_SHUTDOWN_MUTATION } from '../../graphql/mcu';
+import { runSystemAction } from '../../lib/systemAction';
 import { SidebarResponsive } from '../sidebar/Sidebar';
 import { servicesSelector } from '../../redux/reselect/services';
 import StatusTransitionFeedback from '../UI/StatusTransitionFeedback';
@@ -54,44 +53,36 @@ const AdminNavbar = ({ secondary, message, routes, ...props }) => {
   const { data: servicesStatus } = useSelector(servicesSelector, shallowEqual);
 
   // Miner actions
-  const [startMiner, { loading: loadingMinerStart, error: errorMinerStart }] =
+  const [startMiner] =
     useLazyQuery(MINER_START_QUERY, { fetchPolicy: 'no-cache' });
 
-  const [stopMiner, { loading: loadingMinerStop, error: errorMinerStop }] =
+  const [stopMiner] =
     useLazyQuery(MINER_STOP_QUERY, { fetchPolicy: 'no-cache' });
 
-  const [
-    restartMiner,
-    { loading: loadingMinerRestart, error: errorMinerRestart },
-  ] = useLazyQuery(MINER_RESTART_QUERY, { fetchPolicy: 'no-cache' });
+  const [restartMiner] = useLazyQuery(MINER_RESTART_QUERY, { fetchPolicy: 'no-cache' });
 
-  // Node actions
-  const [startNode, { loading: loadingNodeStart, error: errorNodeStart }] =
-    useLazyQuery(NODE_START_QUERY, { fetchPolicy: 'no-cache' });
+  // Node actions. Mutations now — onError noop so the calls below cannot reject
+  // unhandled; how each one ended is read from its result (see handleSystemAction).
+  const [startNode] =
+    useMutation(NODE_START_MUTATION, { onError: () => {} });
 
-  const [stopNode, { loading: loadingNodeStop, error: errorNodeStop }] =
-    useLazyQuery(NODE_STOP_QUERY, { fetchPolicy: 'no-cache' });
+  const [stopNode] =
+    useMutation(NODE_STOP_MUTATION, { onError: () => {} });
 
   // Solo actions
-  const [startSolo, { loading: loadingSoloStart, error: errorSoloStart }] =
+  const [startSolo] =
     useLazyQuery(SOLO_START_QUERY, { fetchPolicy: 'no-cache' });
 
-  const [stopSolo, { loading: loadingSoloStop, error: errorSoloStop }] =
+  const [stopSolo] =
     useLazyQuery(SOLO_STOP_QUERY, { fetchPolicy: 'no-cache' });
 
-  const [
-    restartSolo,
-    { loading: loadingSoloRestart, error: errorSoloRestart },
-  ] = useLazyQuery(SOLO_RESTART_QUERY, { fetchPolicy: 'no-cache' });
+  const [restartSolo] = useLazyQuery(SOLO_RESTART_QUERY, { fetchPolicy: 'no-cache' });
 
   // MCU actions
-  const [rebootMcu, { loading: loadingRebootMcu, error: errorRebootMcu }] =
-    useLazyQuery(MCU_REBOOT_QUERY, { fetchPolicy: 'no-cache' });
+  const [rebootMcu] =
+    useMutation(MCU_REBOOT_MUTATION, { onError: () => {} });
 
-  const [
-    shutdownMcu,
-    { loading: loadingShutdownMcu, error: errorShutdownMcu },
-  ] = useLazyQuery(MCU_SHUTDOWN_QUERY, { fetchPolicy: 'no-cache' });
+  const [shutdownMcu] = useMutation(MCU_SHUTDOWN_MUTATION, { onError: () => {} });
 
   useEffect(() => {
     window.addEventListener('scroll', changeNavbar);
@@ -101,108 +92,66 @@ const AdminNavbar = ({ secondary, message, routes, ...props }) => {
     };
   }, []);
 
-  const handleSystemAction = (action) => {
+  const handleSystemAction = async (action) => {
     let title;
     let description;
-    let loadingAction;
-    let errorAction;
+    let call;
     switch (action) {
       case 'stopMiner':
-        stopMiner();
+        call = () => stopMiner();
         title = intl.formatMessage({ id: 'action.miner.stop.title', defaultMessage: 'Stopping miner' });
         description = intl.formatMessage({ id: 'action.miner.stop.description', defaultMessage: 'Your miner will be stopped in a few seconds' });
-        loadingAction = loadingMinerStop;
-        errorAction = errorMinerStop;
         break;
       case 'startMiner':
-        startMiner();
+        call = () => startMiner();
         title = intl.formatMessage({ id: 'action.miner.start.title', defaultMessage: 'Starting miner' });
         description = intl.formatMessage({ id: 'action.miner.start.description', defaultMessage: 'Your miner will be available in a moment, please hold on' });
-        loadingAction = loadingMinerStart;
-        errorAction = errorMinerStart;
         break;
       case 'restartMiner':
-        restartMiner();
+        call = () => restartMiner();
         title = intl.formatMessage({ id: 'action.miner.restart.title', defaultMessage: 'Restarting miner' });
         description = intl.formatMessage({ id: 'action.miner.restart.description', defaultMessage: 'Your miner will be available in a moment, please hold on' });
-        loadingAction = loadingMinerRestart;
-        errorAction = errorMinerRestart;
         break;
       case 'stopNode':
-        stopNode();
+        call = () => stopNode();
         title = intl.formatMessage({ id: 'action.node.stop.title', defaultMessage: 'Stopping Bitcoin node' });
         description = intl.formatMessage({ id: 'action.node.stop.description', defaultMessage: 'Your node will be stopped in a few seconds' });
-        loadingAction = loadingNodeStart;
-        errorAction = errorNodeStart;
         break;
       case 'startNode':
-        startNode();
+        call = () => startNode();
         title = intl.formatMessage({ id: 'action.node.start.title', defaultMessage: 'Starting Bitcoin node' });
         description = intl.formatMessage({ id: 'action.node.start.description', defaultMessage: 'Your node will be available in a moment, please hold on' });
-        loadingAction = loadingNodeStop;
-        errorAction = errorNodeStop;
         break;
       case 'stopSolo':
-        stopSolo();
+        call = () => stopSolo();
         title = intl.formatMessage({ id: 'action.solo.stop.title', defaultMessage: 'Stopping Solo Pool' });
         description = intl.formatMessage({ id: 'action.solo.stop.description', defaultMessage: 'Your solo pool service will be stopped in a few seconds' });
-        loadingAction = loadingSoloStop;
-        errorAction = errorSoloStop;
         break;
       case 'startSolo':
-        startSolo();
+        call = () => startSolo();
         title = intl.formatMessage({ id: 'action.solo.start.title', defaultMessage: 'Starting Solo Pool' });
         description = intl.formatMessage({ id: 'action.solo.start.description', defaultMessage: 'Your solo pool service will be available in a moment, please hold on' });
-        loadingAction = loadingSoloStart;
-        errorAction = errorSoloStart;
         break;
       case 'restartSolo':
-        restartSolo();
+        call = () => restartSolo();
         title = intl.formatMessage({ id: 'action.solo.restart.title', defaultMessage: 'Restarting Solo Pool' });
         description = intl.formatMessage({ id: 'action.solo.restart.description', defaultMessage: 'Your solo pool service will be available in a moment, please hold on' });
-        loadingAction = loadingSoloRestart;
-        errorAction = errorSoloRestart;
         break;
       case 'rebootMcu':
-        rebootMcu();
+        call = () => rebootMcu();
         title = intl.formatMessage({ id: 'action.system.reboot.title', defaultMessage: 'Rebooting system' });
         description = intl.formatMessage({ id: 'action.system.reboot.description', defaultMessage: 'Your system is rebooting, please wait at least 1 minute you should see stats again' });
-        loadingAction = loadingRebootMcu;
-        errorAction = errorRebootMcu;
         break;
       case 'shutdownMcu':
-        shutdownMcu();
+        call = () => shutdownMcu();
         title = intl.formatMessage({ id: 'action.system.shutdown.title', defaultMessage: 'Shutting down system' });
         description = intl.formatMessage({ id: 'action.system.shutdown.description', defaultMessage: 'Your system is halting, you will need to start it manually. See you.' });
-        loadingAction = loadingShutdownMcu;
-        errorAction = errorShutdownMcu;
         break;
       default:
-        modal = false;
+        break;
     }
 
-    const dataAction = {
-      action,
-      title,
-      description,
-    };
-
-    dispatch(
-      updateMinerAction({
-        loading: loadingAction,
-        error: errorAction,
-        data: dataAction,
-        status: action.match(/start/i) ? 'online' : 'offline',
-        timestamp: Date.now(),
-      })
-    );
-
-    dispatch(
-      sendFeedback({
-        message: `${title} - ${description}`,
-        type: errorAction ? 'error' : 'success',
-      })
-    );
+    await runSystemAction({ dispatch, action, call, title, description });
   };
 
   const currentRoute = _.find(routes, { path: router.pathname });

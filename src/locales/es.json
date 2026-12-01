@@ -6,7 +6,10 @@
       "description": "Hay un problema al obtener datos del servidor."
     },
     "hashrate": {
-      "title": "Hashrate de las últimas 24h"
+      "title": "Hashrate de las últimas 24h",
+      "chart": {
+        "title": "Métricas del minero"
+      }
     },
     "temperatures": {
       "miner": "Temperatura del minero",
@@ -21,6 +24,7 @@
       "blockchain_size": "Tamaño de la blockchain"
     },
     "system": {
+      "title": "Sistema",
       "cpu_usage": "Uso de CPU",
       "memory_usage": "Uso de memoria",
       "disk_usage": "Uso del disco del sistema",
@@ -33,7 +37,30 @@
       "daily_chance": "Probabilidad Diaria",
       "pending": "Pendiente... Por favor espera.",
       "offline": "El servicio Solo está fuera de línea.",
-      "unknown": "Estado del servicio Solo desconocido."
+      "unknown": "Estado del servicio Solo desconocido.",
+      "start": "Iniciar el pool solo",
+      "state": {
+        "starting": {
+          "title": "Iniciando el pool solo",
+          "description": "Tarda unos segundos antes de que el pool acepte conexiones."
+        },
+        "off": {
+          "title": "El pool solo está apagado",
+          "description": "Nadie puede minar en este dispositivo mientras el pool no esté activo."
+        },
+        "unknown": {
+          "title": "Estado del pool solo desconocido",
+          "description": "El dispositivo no ha informado si el pool está activo."
+        },
+        "stopping": {
+          "title": "Deteniendo el pool solo",
+          "description": "Todo lo que esté minando en este dispositivo va a desconectarse."
+        }
+      }
+    },
+    "metrics": {
+      "no_data": "Aún no hay datos",
+      "load_error": "No se pudo cargar el historial"
     }
   },
   "node": {
@@ -140,6 +167,23 @@
       "txs": "Transacciones",
       "fees": "Comisiones",
       "miner": "Minero"
+    },
+    "storage": {
+      "no-drive": "No se detectó ningún disco SSD. El nodo Bitcoin necesita uno para la cadena de bloques: instala uno para habilitarlo.",
+      "not-installed": "No hay disco para el nodo. El Apollo III Standard no incluye un nodo Bitcoin, así que el nodo y la minería SOLO no están disponibles.",
+      "unformatted": "Se encontró un disco SSD pero aún no está formateado. Formatéalo en Ajustes → Extra para habilitar el nodo.",
+      "not-mounted": "El disco SSD no está montado, así que el nodo no puede arrancar. Prueba a reiniciar o formatea el disco en Ajustes → Extra.",
+      "foreign": "La carpeta del nodo no está en el disco SSD. El nodo no arrancará hasta corregirlo; formatear el disco lo restablece.",
+      "low": {
+        "title": "El disco del nodo se está quedando sin espacio",
+        "description": "Solo quedan {free} en el SSD. La cadena de bloques sigue creciendo (unos 10 GB al mes) y, cuando el disco se llena, el nodo se detiene hasta que se libere espacio. Libera espacio o cambia a un disco más grande."
+      }
+    },
+    "widget": {
+      "connections": "Conexiones del nodo",
+      "current_block": "Bloque actual",
+      "blockchain_size": "Tamaño de la blockchain",
+      "disk_free": "Espacio libre del nodo"
     }
   },
   "miner": {
@@ -266,7 +310,9 @@
       "accepted_shares": "Shares aceptadas",
       "rejected_shares": "Shares rechazadas",
       "last_share": "Última share",
-      "uptime": "Tiempo en funcionamiento"
+      "uptime": "Tiempo en funcionamiento",
+      "best_share_ever": "Mejor share de siempre",
+      "best_share_session": "Esta sesión"
     },
     "info": {
       "title": "Información de Solo",
@@ -383,7 +429,13 @@
       "discard": "Descartar cambios",
       "save": "Guardar",
       "save_restart": "Guardar y reiniciar",
-      "saving": "Guardando..."
+      "saving": "Guardando...",
+      "save_pool": "Añadir el pool a la lista",
+      "save_pool_name": "Nombre para este pool",
+      "save_pool_done": "Pool «{name}» añadido a tu lista",
+      "saved_miner_stopped": "Ajustes guardados. El minero está detenido: se aplicarán cuando lo inicies.",
+      "saved_solo_stopped": "Ajustes guardados. El pool solo está detenido: se aplicarán cuando lo inicies.",
+      "save_pool_hint": "Los pools guardados aparecen en la lista de arriba y en la del pool de respaldo."
     },
     "tabs": {
       "pools": "Pools",
@@ -496,11 +548,11 @@
         },
         "tor_mode": {
           "title": "Modo TOR",
-          "description": "Conecta tu nodo Bitcoin mediante la red Tor para aumentar seguridad y anonimato. Nota: el nodo se reiniciará para aplicar los cambios."
+          "description": "Conecta tu nodo Bitcoin mediante la red Tor para aumentar seguridad y anonimato."
         },
         "allow_lan": {
           "title": "Permitir conexiones LAN",
-          "description": "Permitir que tu nodo Bitcoin acepte conexiones LAN desde billeteras y servicios externos. Nota: el nodo se reiniciará para aplicar los cambios."
+          "description": "Permitir que tu nodo Bitcoin acepte conexiones LAN desde billeteras y servicios externos."
         },
         "max_connections": "Conexiones máximas",
         "extra_options": "Opciones extra",
@@ -508,7 +560,9 @@
           "title": "Configuración avanzada del nodo",
           "description": "Agrega líneas adicionales al archivo bitcoin.conf. (Nota: esta sección es para usuarios avanzados, no se realiza validación. Consulta la documentación de Bitcoin Core para ver las opciones válidas.)"
         },
-        "solo_mining_warning": "Tienes activada la minería solo. Se recomienda desactivar Tor para este modo. Los nodos Bitcoin en Tor propagan los blocos más lentamente, lo que aumenta el riesgo de bloques huérfanos."
+        "solo_mining_warning": "Tienes activada la minería solo. Se recomienda desactivar Tor para este modo. Los nodos Bitcoin en Tor propagan los blocos más lentamente, lo que aumenta el riesgo de bloques huérfanos.",
+        "storage_note": "Los ajustes de esta pestaña se guardan igualmente y se aplicarán cuando haya una unidad disponible.",
+        "restart_note": "Nota: el nodo se reiniciará para aplicar los cambios."
       },
       "system": {
         "title": "Configuración del sistema",
@@ -553,6 +607,17 @@
         "logs": {
           "title": "Registros del Sistema",
           "description": "Ver y monitorear los registros del sistema para diferentes componentes"
+        },
+        "timezone": {
+          "title": "Zona horaria",
+          "description": "La zona horaria del dispositivo. Si es incorrecta, se desajustan las marcas de tiempo de los registros y los gráficos.",
+          "current": "El dispositivo está en {timezone} — hora local {time}",
+          "use_browser": "Usar la zona horaria de este navegador ({timezone})",
+          "reboot_needed": "La zona está aplicada, pero los servicios ya en marcha siguen registrando la anterior. Reinicia el sistema para alinearlo todo.",
+          "reboot_now": "Reiniciar ahora",
+          "reboot_confirm": "Sí, reiniciar",
+          "reboot_cancel": "Ahora no",
+          "rebooting": "El sistema se está reiniciando — dale alrededor de un minuto."
         }
       },
       "extra": {
@@ -613,6 +678,7 @@
         "startdiff_info": "Modifica el valor de dificultad inicial para los mineros que se conectan al Solo Pool, útil para hashrate muy bajos o muy altos",
         "mindiff": "Dificultad Mínima",
         "mindiff_info": "Establece una dificultad mínima más alta para evitar que el vardiff baje de este nivel, útil para alquiler/alto hashrate para mantener bajas las shares por segundo",
+        "info_label": "Más información sobre {field}",
         "invalid_address": "Por favor, introduce una dirección Bitcoin válida",
         "incompatible_address": "Advertencia: Las direcciones P2WSH y P2TR no son válidas para la minería SOLO. Usa una dirección diferente."
       }
@@ -695,7 +761,7 @@
     "settings": "Configuraciones"
   },
   "signin": {
-    "title": "Bienvenido a Apollo Web OS 2",
+    "title": "Bienvenido a Apollo OS 2",
     "heading": "Iniciar sesión",
     "description": "¡Ingresa tu contraseña para acceder!",
     "password_label": "Contraseña",
@@ -777,7 +843,7 @@
     "support": "Soporte",
     "shop": "Tienda",
     "website": "Sitio web",
-    "made_with_love": "Apollo Web OS v{version} Hecho con amor por",
+    "made_with_love": "Apollo OS v{version} Hecho con amor por",
     "futurebit": "FutureBit"
   },
   "utils": {
@@ -858,6 +924,34 @@
       }
     }
   },
+  "backend_offline": {
+    "title": "Backend sin conexión",
+    "description": "No se puede acceder al servicio Apollo API. Comprueba que el backend esté en ejecución y que tu dispositivo esté en la misma red.",
+    "reconnecting": "Intentando reconectar…",
+    "troubleshooting": "Solución de problemas",
+    "tip_service": "Verifica que el servicio Apollo API esté en ejecución",
+    "tip_network": "Comprueba que tu dispositivo esté conectado a la red local",
+    "tip_reboot": "Intenta reiniciar tu dispositivo",
+    "retry": "Reintentar ahora",
+    "retrying": "Reintentando…"
+  },
+  "service_error": {
+    "miner": {
+      "start": "No se pudo iniciar el minero.",
+      "stop": "No se pudo detener el minero.",
+      "restart": "No se pudo reiniciar el minero."
+    },
+    "node": {
+      "start": "No se pudo iniciar el nodo de Bitcoin.",
+      "stop": "No se pudo detener el nodo de Bitcoin.",
+      "restart": "No se pudo reiniciar el nodo de Bitcoin."
+    },
+    "solo": {
+      "start": "No se pudo iniciar el pool solo.",
+      "stop": "No se pudo detener el pool solo.",
+      "restart": "No se pudo reiniciar el pool solo."
+    }
+  },
   "update": {
     "title": {
       "check_failed": "No se pudo comprobar si hay actualizaciones",
@@ -885,6 +979,125 @@
       "close": "Cerrar",
       "reload": "Recargar aplicación",
       "retry": "Intentar de nuevo"
+    }
+  },
+  "format": {
+    "navbar": {
+      "running": "Formateando… {progress}%",
+      "success": "Formateo completado",
+      "failed": "Formateo fallido"
+    },
+    "toast": {
+      "started": "Formateo del disco iniciado...",
+      "startFailed": "No se pudo iniciar el formateo",
+      "success": "¡Formateo completado! Su sistema está listo.",
+      "failedErased": "El formateo falló después de borrar el disco. El nodo no puede iniciarse hasta que se complete un formateo — revise los registros y reintente.",
+      "failedUntouched": "El formateo falló. El disco no se modificó — revise los registros antes de reintentar.",
+      "incomplete": "El formateo no se completó — revise los registros antes de reintentar."
+    }
+  },
+  "page_title": {
+    "overview": "Resumen",
+    "miner": "Miner",
+    "node": "Nodo",
+    "system": "Sistema",
+    "settings": "Ajustes",
+    "solo_mining": "Solo Mining",
+    "apps": "Apps",
+    "signout": "Cerrando sesión",
+    "signin": "Iniciar sesión",
+    "setup": "Configuración",
+    "not_found": "No encontrado",
+    "default": "Apollo",
+    "node_syncing": "Sincronizando"
+  },
+  "wifi": {
+    "connectedTo": "Conectado a «{ssid}»",
+    "notConnected": "Sin conexión",
+    "notConnected.hint": "Elige una red abajo para conectarte",
+    "available": "Redes disponibles",
+    "saved": "Redes guardadas",
+    "noNetworks": "No se encontraron redes",
+    "noAdapter": "Este dispositivo no tiene adaptador Wi-Fi",
+    "adapter": {
+      "label": "Adaptador",
+      "builtin": "integrado",
+      "usb": "USB"
+    },
+    "network": {
+      "hidden": "Red oculta",
+      "saved": "guardada",
+      "active": "Conectada",
+      "hiddenHint": "requiere el nombre"
+    },
+    "security": {
+      "open": "abierta"
+    },
+    "status": {
+      "connecting": "Conectando…"
+    },
+    "action": {
+      "connect": "Conectar",
+      "disconnect": "Desconectar",
+      "forget": "Olvidar",
+      "refresh": "Actualizar",
+      "cancel": "Cancelar",
+      "addHidden": "+ Conectar a una red oculta…",
+      "scan": "Buscar redes"
+    },
+    "password": {
+      "title": "Conectar a «{ssid}»",
+      "label": "Contraseña",
+      "placeholder": "Contraseña de la red",
+      "show": "Mostrar",
+      "hide": "Ocultar",
+      "ssidLabel": "Nombre de la red",
+      "ssidPlaceholder": "Nombre exacto de la red oculta",
+      "isHidden": "Esta red no difunde su nombre",
+      "replacing": "Esta red está guardada. La contraseña que introduzcas aquí reemplaza la almacenada.",
+      "required": "Introduce la contraseña de la red"
+    },
+    "confirm": {
+      "disconnect": {
+        "title": "¿Salir de «{ssid}»?",
+        "body": "El dispositivo se desconectará de esta red. La contraseña sigue guardada, así que podrás volver a conectarte sin escribirla."
+      },
+      "forget": {
+        "title": "¿Olvidar «{ssid}»?",
+        "body": "Se elimina la contraseña guardada. Para volver a conectarte tendrás que escribirla otra vez."
+      },
+      "selfLockout": "Es la conexión que sirve esta página. Si continúas, el dispositivo quedará aislado y puede que necesites acceso físico."
+    },
+    "toast": {
+      "connected": "Conectado a «{ssid}»"
+    },
+    "error": {
+      "failed": "No se pudo conectar a la red",
+      "ssid-not-found": "Esa red no está al alcance",
+      "activation-failed": "No se pudo conectar. Revisa la contraseña e inténtalo de nuevo.",
+      "bad-passphrase": "Contraseña incorrecta",
+      "timeout": "La red tardó demasiado en responder",
+      "not-confirmed": "La red no llegó a levantarse",
+      "no-ip-address": "Conectado, pero sin dirección asignada",
+      "not-authorized": "No se permite cambiar la red",
+      "no-wifi-interface": "No hay adaptador Wi-Fi disponible",
+      "not-a-wifi-interface": "Ese adaptador no es Wi-Fi",
+      "not-a-wifi-profile": "Esa red guardada no es Wi-Fi",
+      "disconnect-failed": "No se pudo desconectar de la red",
+      "forget-failed": "No se pudo eliminar la red guardada",
+      "unreachable": "Sin respuesta: puede que el dispositivo haya pasado a la otra red. Vuelve a cargar esta página desde su nueva dirección."
+    },
+    "scan": {
+      "hint": "La búsqueda activa la radio y tarda unos segundos"
+    },
+    "band": "{band} GHz",
+    "band.auto": "Auto"
+  },
+  "chart": {
+    "interval": {
+      "6hours": "Últimas 6 horas",
+      "24hours": "Últimas 24 horas",
+      "30days": "Últimos 30 días"
     }
   }
 }
