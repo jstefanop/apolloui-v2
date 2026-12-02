@@ -28,7 +28,7 @@ export const useNodeSettings = () => {
   });
 
   // Node software selection
-  const [nodeSoftware, setNodeSoftware] = useState('core_28_1');
+  const [nodeSoftware, setNodeSoftware] = useState('core_31_3');
 
   // Node max connections
   const [nodeMaxConnections, setNodeMaxConnections] = useState(32);
@@ -62,7 +62,7 @@ export const useNodeSettings = () => {
       selected: settings.nodeAllowLan || false,
     }));
 
-    setNodeSoftware(settings.nodeSoftware || 'core_28_1');
+    setNodeSoftware(settings.nodeSoftware || 'core_31_3');
 
     setNodeMaxConnections(settings.nodeMaxConnections || 32);
 

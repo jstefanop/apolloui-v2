@@ -543,7 +543,6 @@
         "connect": "Connetti",
         "software": {
           "title": "Software del Nodo",
-          "description": "Scegli tra Bitcoin Core e Bitcoin Knots",
           "default": "Predefinito"
         },
         "tor_mode": {

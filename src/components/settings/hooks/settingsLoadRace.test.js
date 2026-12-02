@@ -29,7 +29,7 @@ const wrapper = ({ children }) => (
 );
 
 const saved = {
-  nodeSoftware: 'core_28_1',
+  nodeSoftware: 'core_30_5',
   nodeEnableTor: false,
   nodeAllowLan: false,
   nodeMaxConnections: 32,
@@ -55,15 +55,15 @@ describe('a choice made before the saved settings arrive', () => {
   it('node software: survives the arrival and shows as an unsaved change', () => {
     const { result } = mount(useNodeSettings);
 
-    act(() => result.current.view.handleNodeSoftwareChange('knots_29_3'));
-    expect(result.current.view.nodeSoftware).toBe('knots_29_3');
+    act(() => result.current.view.handleNodeSoftwareChange('core_32_1'));
+    expect(result.current.view.nodeSoftware).toBe('core_32_1');
 
     act(() => result.current.draft.loadSettings(saved));
 
-    expect(result.current.view.nodeSoftware).toBe('knots_29_3');
-    expect(result.current.draft.settings.nodeSoftware).toBe('knots_29_3');
+    expect(result.current.view.nodeSoftware).toBe('core_32_1');
+    expect(result.current.draft.settings.nodeSoftware).toBe('core_32_1');
     // The baseline is what the device has, so the page sees a difference to save.
-    expect(result.current.draft.currentSettings.nodeSoftware).toBe('core_28_1');
+    expect(result.current.draft.currentSettings.nodeSoftware).toBe('core_30_5');
     expect(result.current.draft.settings.initial).toBeUndefined();
     // Everything the user did not touch comes from the device.
     expect(result.current.view.nodeMaxConnections).toBe(32);
@@ -96,7 +96,7 @@ describe('a choice made before the saved settings arrive', () => {
 
     act(() => result.current.draft.loadSettings(saved));
 
-    expect(result.current.view.nodeSoftware).toBe('core_28_1');
+    expect(result.current.view.nodeSoftware).toBe('core_30_5');
     expect(result.current.draft.settings).toEqual(saved);
     expect(result.current.draft.currentSettings).toEqual(saved);
   });
@@ -106,20 +106,20 @@ describe('a choice made before the saved settings arrive', () => {
   it('after the first answer a later one keeps the pending pick', () => {
     const { result } = mount(useNodeSettings);
     act(() => result.current.draft.loadSettings(saved));
-    act(() => result.current.view.handleNodeSoftwareChange('knots_29_3'));
-    act(() => result.current.draft.loadSettings({ ...saved, nodeSoftware: 'core_29_0' }));
+    act(() => result.current.view.handleNodeSoftwareChange('core_32_1'));
+    act(() => result.current.draft.loadSettings({ ...saved, nodeSoftware: 'core_31_3' }));
 
-    expect(result.current.draft.settings.nodeSoftware).toBe('knots_29_3');
-    expect(result.current.draft.currentSettings.nodeSoftware).toBe('core_29_0');
+    expect(result.current.draft.settings.nodeSoftware).toBe('core_32_1');
+    expect(result.current.draft.currentSettings.nodeSoftware).toBe('core_31_3');
   });
 
   it('Discard returns to the saved value', () => {
     const { result } = mount(useNodeSettings);
-    act(() => result.current.view.handleNodeSoftwareChange('knots_29_3'));
+    act(() => result.current.view.handleNodeSoftwareChange('core_32_1'));
     act(() => result.current.draft.loadSettings(saved));
     act(() => result.current.draft.setSettings(result.current.draft.currentSettings));
 
-    expect(result.current.view.nodeSoftware).toBe('core_28_1');
+    expect(result.current.view.nodeSoftware).toBe('core_30_5');
   });
 });
 
