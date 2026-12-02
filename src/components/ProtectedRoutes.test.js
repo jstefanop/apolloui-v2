@@ -8,6 +8,7 @@ import ProtectedRoute, { STATUS_RETRY_DELAYS_MS } from './ProtectedRoutes';
 
 jest.mock('next-auth/react', () => ({ useSession: jest.fn() }));
 jest.mock('../contexts/DeviceConfigContext', () => ({ useDeviceType: () => 'miner' }));
+jest.mock('./UI/DeviceStartingScreen', () => () => 'starting');
 jest.mock('@apollo/client', () => ({
   ...jest.requireActual('@apollo/client'),
   useLazyQuery: jest.fn(),
@@ -67,12 +68,15 @@ describe('ProtectedRoute redirects', () => {
     expect(router.push).not.toHaveBeenCalledWith(expect.stringContaining('/settings'));
   });
 
-  it('sends a signed-out user to /signin when the status query itself failed', async () => {
-    useSession.mockReturnValue({ status: 'unauthenticated', data: null });
+  it('leaves a signed-in user on their page when the status query failed', async () => {
+    useSession.mockReturnValue({ status: 'authenticated', data: { user: { name: 'token' } } });
     mockLazy({ setup: undefined, setupError: new Error('boom'), pools: undefined });
     const router = makeRouter({ pathname: '/overview' });
-    renderGuard(router);
-    await waitFor(() => expect(router.push).toHaveBeenCalledWith('/signin'));
+    const view = renderGuard(router);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(view.getByText('child')).toBeInTheDocument();
+    expect(view.queryByText('starting')).not.toBeInTheDocument();
+    expect(router.push).not.toHaveBeenCalled();
   });
 
   it('does not loop on /signin when the status query failed', async () => {
@@ -162,7 +166,64 @@ describe('ProtectedRoute redirects', () => {
     beforeEach(() => jest.useFakeTimers());
     afterEach(() => jest.useRealTimers());
 
-    it('is retried, further apart each time, and no more than the bounded number of times', async () => {
+    // React batches inside act, so each step lets one attempt re-arm the next.
+    const stepThroughRetries = async (steps) => {
+      const longest = Math.max(...STATUS_RETRY_DELAYS_MS);
+      for (let i = 0; i < steps; i += 1) {
+        await act(async () => {
+          await jest.advanceTimersByTimeAsync(longest);
+        });
+      }
+    };
+
+    it('holds a signed-out visitor on the starting screen, not sign-in, while the device does not answer', async () => {
+      useSession.mockReturnValue({ status: 'unauthenticated', data: null });
+      mockLazy({ setup: undefined, setupError: new Error('ECONNREFUSED'), pools: undefined });
+      const router = makeRouter({ pathname: '/overview' });
+      const view = renderGuard(router);
+      await stepThroughRetries(5);
+
+      expect(view.getByText('starting')).toBeInTheDocument();
+      expect(view.queryByText('child')).not.toBeInTheDocument();
+      expect(router.push).not.toHaveBeenCalled();
+    });
+
+    it('goes to /setup once a booting device answers pending', async () => {
+      useSession.mockReturnValue({ status: 'unauthenticated', data: null });
+      const getStatus = jest.fn();
+      mockLazy({ setup: undefined, setupError: new Error('ECONNREFUSED'), pools: undefined, getStatus });
+      const router = makeRouter({ pathname: '/overview' });
+      const view = renderGuard(router);
+      await stepThroughRetries(3);
+
+      mockLazy({ setup: setupData('pending'), pools: poolsWithValid, getStatus });
+      view.rerender(
+        <ProtectedRoute router={router}>
+          <div>child</div>
+        </ProtectedRoute>
+      );
+      await stepThroughRetries(1);
+
+      expect(router.push).toHaveBeenCalledWith('/setup');
+      expect(router.push).not.toHaveBeenCalledWith('/signin');
+      expect(view.getByText('child')).toBeInTheDocument();
+    });
+
+    it('falls back to /signin for a signed-out visitor once the retries are spent', async () => {
+      useSession.mockReturnValue({ status: 'unauthenticated', data: null });
+      mockLazy({ setup: undefined, setupError: new Error('ECONNREFUSED'), pools: undefined });
+      const router = makeRouter({ pathname: '/overview' });
+      const view = renderGuard(router);
+      await stepThroughRetries(STATUS_RETRY_DELAYS_MS.length - 1);
+      expect(router.push).not.toHaveBeenCalled();
+
+      await stepThroughRetries(2);
+      expect(router.push).toHaveBeenCalledWith('/signin');
+      expect(router.push).toHaveBeenCalledTimes(1);
+      expect(view.getByText('child')).toBeInTheDocument();
+    });
+
+    it('is retried no more than the bounded number of times', async () => {
       useSession.mockReturnValue({ status: 'authenticated', data: { user: { name: 'token' } } });
       const getStatus = jest.fn();
       mockLazy({ setup: undefined, setupError: new Error('boom'), pools: undefined, getStatus });
@@ -184,13 +245,8 @@ describe('ProtectedRoute redirects', () => {
       });
       expect(getStatus).toHaveBeenCalledTimes(3);
 
-      // Far past every delay: it stops, it does not go on for ever. One step at a
-      // time, so each attempt gets to re-arm the next (React batches inside act).
-      for (let i = 0; i < 12; i += 1) {
-        await act(async () => {
-          await jest.advanceTimersByTimeAsync(60 * 1000);
-        });
-      }
+      // Far past every delay: it stops, it does not go on for ever.
+      await stepThroughRetries(STATUS_RETRY_DELAYS_MS.length + 10);
       expect(getStatus).toHaveBeenCalledTimes(1 + STATUS_RETRY_DELAYS_MS.length);
     });
 

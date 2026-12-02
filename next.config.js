@@ -7,8 +7,9 @@ const nextConfig = {
   // wrong root. __dirname keeps the build self-contained with or without the parent.
   outputFileTracingRoot: __dirname,
   // LAN/localhost app: not public, not SEO. Disable next/image optimization so
-  // `sharp` (and its libvips native build, painful to recompile on aarch64) is
-  // never required at build or runtime. Logos/flags are tiny static assets.
+  // `sharp` is never required at runtime. Logos/flags are tiny static assets.
+  // `next build` still needs `sharp` for the blur placeholders of imported
+  // PNG/JPG files.
   images: {
     unoptimized: true,
   },

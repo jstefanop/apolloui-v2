@@ -10,9 +10,9 @@ import React from 'react';
 import { useRouter } from 'next/router';
 
 function AuthCentered(props) {
-  const { children, image } = props;
+  const { children, image, card } = props;
   const router = useRouter();
-  const isSetup = router.pathname.match(/\/setup.*/) ? true : false;
+  const isSetup = !card && router.pathname.match(/\/setup.*/) ? true : false;
   const bgH = isSetup ? '100%' : '50vh';
   return (
     <Flex
@@ -64,6 +64,7 @@ function AuthCentered(props) {
 
 AuthCentered.propTypes = {
   image: PropTypes.any,
+  card: PropTypes.bool,
 };
 
 export default AuthCentered;

@@ -935,6 +935,10 @@
     "retry": "Jetzt erneut versuchen",
     "retrying": "Erneuter Versuch…"
   },
+  "device_starting": {
+    "title": "Wird gestartet",
+    "description": "Dein Apollo startet gerade. Diese Seite geht von selbst weiter, sobald er bereit ist."
+  },
   "service_error": {
     "miner": {
       "start": "Miner konnte nicht gestartet werden.",
