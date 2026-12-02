@@ -37,7 +37,7 @@ export default function AuthNavbar(props) {
       color={mainText}
     >
       <Stack direction="row">
-        <Brand />
+        <Brand white />
       </Stack>
       {logoText && (
         <Text fontSize="sm" mt="3px">

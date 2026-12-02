@@ -1,34 +1,40 @@
-import { Box, VStack, Text, Heading, Spinner } from '@chakra-ui/react';
+import { Flex, Heading, Spinner, Text, useColorModeValue } from '@chakra-ui/react';
 import { useIntl } from 'react-intl';
+import AuthLayout from '../layouts/Auth';
+import illustration from '../../assets/img/networking_banner.png';
 
 export default function DeviceStartingScreen() {
   const intl = useIntl();
   const t = (id) => intl.formatMessage({ id: `device_starting.${id}` });
+  const textColor = useColorModeValue('brand.800', 'white');
+  const textColorSecondary = useColorModeValue('gray.600', 'gray.500');
 
   return (
-    <Box
-      position="fixed"
-      inset={0}
-      zIndex={9999}
-      bg="linear-gradient(135deg, #0b1437 0%, #111c44 60%, #0b1437 100%)"
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
-    >
-      <VStack spacing={6} maxW="460px" w="full" px={6} textAlign="center">
-        <Spinner size="xl" thickness="4px" color="blue.400" speed="0.9s" label={t('title')} />
-        <VStack spacing={2}>
-          <Heading size="lg" color="white" fontWeight="700" letterSpacing="-0.02em">
-            {t('title')}
-          </Heading>
-          <Text color="whiteAlpha.600" fontSize="sm" lineHeight="1.6">
-            {t('description')}
-          </Text>
-        </VStack>
-        <Text color="whiteAlpha.200" fontSize="xs">
-          FutureBit Apollo
+    <AuthLayout image={illustration.src} card>
+      <Flex
+        direction="column"
+        align="center"
+        textAlign="center"
+        w={{ base: '100%', md: '420px' }}
+        maxW="100%"
+        px={{ base: '20px', md: '0px' }}
+        pb="30px"
+      >
+        <Spinner
+          size="xl"
+          thickness="4px"
+          color="blue.500"
+          speed="0.9s"
+          label={t('title')}
+          mb="24px"
+        />
+        <Heading color={textColor} fontSize="36px" mb="10px">
+          {t('title')}
+        </Heading>
+        <Text color={textColorSecondary} fontWeight="400" fontSize="md">
+          {t('description')}
         </Text>
-      </VStack>
-    </Box>
+      </Flex>
+    </AuthLayout>
   );
 }
