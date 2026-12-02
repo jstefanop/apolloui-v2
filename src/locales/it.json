@@ -935,6 +935,10 @@
     "retry": "Riprova ora",
     "retrying": "Nuovo tentativo…"
   },
+  "device_starting": {
+    "title": "Avvio in corso",
+    "description": "Il tuo Apollo si sta avviando. Questa pagina proseguirà da sola appena sarà pronto."
+  },
   "service_error": {
     "miner": {
       "start": "Impossibile avviare il miner.",

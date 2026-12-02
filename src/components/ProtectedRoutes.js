@@ -4,10 +4,12 @@ import { AUTH_STATUS_QUERY } from '../graphql/auth';
 import { GET_POOLS_QUERY } from '../graphql/pools';
 import { useLazyQuery } from '@apollo/client';
 import { useDeviceType } from '../contexts/DeviceConfigContext';
+import DeviceStartingScreen from './UI/DeviceStartingScreen';
 
 // Waits before each retry of a failed status query (the number of entries is the
-// number of retries).
-export const STATUS_RETRY_DELAYS_MS = [2000, 5000, 15000, 30000, 60000];
+// number of retries). After a boot the UI serves pages before the API answers,
+// and the page should move on within moments of it: every 2 s, for 3 minutes.
+export const STATUS_RETRY_DELAYS_MS = Array.from({ length: 90 }, () => 2000);
 
 const ProtectedRoute = ({ router, children }) => {
   const { status, data } = useSession();
@@ -28,11 +30,11 @@ const ProtectedRoute = ({ router, children }) => {
     getStatus();
   }, [router.pathname, getStatus, router.isReady]);
 
-  // A status query that failed is asked again, a bounded number of times and
-  // further apart each time: until now it was only asked on navigation, so a
-  // visitor who stayed put never got an answer and nothing ever re-aligned. The
-  // answer, when it comes, goes through the same (session, setup) evaluation as
-  // any other, so it cannot loop: after the last attempt it simply stays failed.
+  // A status query that failed is asked again, a bounded number of times: until
+  // now it was only asked on navigation, so a visitor who stayed put never got an
+  // answer and nothing ever re-aligned. The answer, when it comes, goes through
+  // the same (session, setup) evaluation as any other, so it cannot loop: after
+  // the last attempt it simply stays failed.
   const statusAttempts = useRef(0);
   // Re-arms the effect after each attempt even if Apollo hands back the very same
   // error object.
@@ -51,15 +53,25 @@ const ProtectedRoute = ({ router, children }) => {
     return () => clearTimeout(timer);
   }, [setup, setupError, getStatus, retryTick]);
 
+  // Signed out, and the device has not answered yet: most often one still
+  // booting, whose next page may be setup rather than sign-in. Attempts above
+  // zero hold the screen while a retry is in flight.
+  const waitingForDevice =
+    status === 'unauthenticated' &&
+    !setup &&
+    (Boolean(setupError) || statusAttempts.current > 0) &&
+    statusAttempts.current < STATUS_RETRY_DELAYS_MS.length;
+
   // The status query is what every redirect below waits for. When it fails and
   // there is no session, nothing would ever move: Default renders nothing for a
-  // signed-out user, and the page stayed blank with no way out. Signed out is
-  // the one thing known without it.
+  // signed-out user, and the page stayed blank with no way out. Once the retries
+  // are spent, signed out is the one thing known without it.
   useEffect(() => {
     if (!router.isReady || setup || !setupError || status !== 'unauthenticated') return;
+    if (waitingForDevice) return;
     if (router.pathname === '/signin' || router.pathname === '/setup') return;
     router.push('/signin');
-  }, [setup, setupError, status, router]);
+  }, [setup, setupError, status, router, waitingForDevice]);
 
   // Check for pool configuration when authenticated
   useEffect(() => {
@@ -147,6 +159,8 @@ const ProtectedRoute = ({ router, children }) => {
       setPrevStatus(evaluated);
     }
   }, [status, data, setup, router, prevStatus]);
+
+  if (waitingForDevice) return <DeviceStartingScreen />;
 
   return children;
 };
