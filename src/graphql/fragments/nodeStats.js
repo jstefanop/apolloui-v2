@@ -8,6 +8,7 @@ export const NODE_STATS_FRAGMENT = gql`
       stats {
         timestamp
         blockchainInfo {
+          chain
           blocks
           blockTime
           headers

@@ -10,6 +10,7 @@ export const NODE_STATS_QUERY = gql`
           stats {
             timestamp
             blockchainInfo {
+              chain
               blocks
               blockTime
               headers
@@ -181,6 +182,7 @@ export const initialState = {
         stats: {
           timestamp: null,
           blockchainInfo: {
+            chain: null,
             blocks: null,
             blockTime: null,
             headers: null,

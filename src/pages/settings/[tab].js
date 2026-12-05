@@ -546,12 +546,12 @@ const SettingsTab = () => {
 
       // Additional validation for solo mining
       if (nodeEnableSoloMining) {
-        if (!isValidBitcoinAddress(username)) {
+        if (!isValidBitcoinAddress(username, dataNode?.chain)) {
           setIsSaving(false);
           return setErrorForm('Invalid Bitcoin address for solo mining');
         }
 
-        if (!isCompatibleBitcoinAddress(username)) {
+        if (!isCompatibleBitcoinAddress(username, dataNode?.chain)) {
           setIsSaving(false);
           return setErrorForm(
             'P2WSH and P2TR Bitcoin addresses are not valid for solo mining'

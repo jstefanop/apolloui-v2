@@ -1,5 +1,6 @@
 // Chakra Imports
 import {
+  Badge,
   Box,
   Breadcrumb,
   BreadcrumbItem,
@@ -26,6 +27,7 @@ import {
 import { NODE_START_MUTATION, NODE_STOP_MUTATION } from '../../graphql/node';
 import { SOLO_START_QUERY, SOLO_STOP_QUERY, SOLO_RESTART_QUERY } from '../../graphql/solo';
 import { minerSelector } from '../../redux/reselect/miner';
+import { nodeSelector } from '../../redux/reselect/node';
 import { settingsSelector } from '../../redux/reselect/settings';
 import { MCU_REBOOT_MUTATION, MCU_SHUTDOWN_MUTATION } from '../../graphql/mcu';
 import { runSystemAction } from '../../lib/systemAction';
@@ -51,6 +53,11 @@ const AdminNavbar = ({ secondary, message, routes, ...props }) => {
 
   // Services data reselected
   const { data: servicesStatus } = useSelector(servicesSelector, shallowEqual);
+
+  // Node chain, shown when it is not mainnet
+  const { data: dataNode } = useSelector(nodeSelector, shallowEqual);
+  const testChain =
+    dataNode?.chain && dataNode.chain !== 'main' ? dataNode.chain : null;
 
   // Miner actions
   const [startMiner] =
@@ -261,24 +268,31 @@ const AdminNavbar = ({ secondary, message, routes, ...props }) => {
               </BreadcrumbItem>
             </Breadcrumb>
 
-            <Text
-              color={mainText}
-              bg="inherit"
-              borderRadius="inherit"
-              fontWeight="bold"
-              fontSize="34px"
-              _hover={{ color: { mainText } }}
-              _active={{
-                bg: 'inherit',
-                transform: 'none',
-                borderColor: 'transparent',
-              }}
-              _focus={{
-                boxShadow: 'none',
-              }}
-            >
-              {currentRoute && currentRoute.name}
-            </Text>
+            <Flex align="center" gap={2}>
+              <Text
+                color={mainText}
+                bg="inherit"
+                borderRadius="inherit"
+                fontWeight="bold"
+                fontSize="34px"
+                _hover={{ color: { mainText } }}
+                _active={{
+                  bg: 'inherit',
+                  transform: 'none',
+                  borderColor: 'transparent',
+                }}
+                _focus={{
+                  boxShadow: 'none',
+                }}
+              >
+                {currentRoute && currentRoute.name}
+              </Text>
+              {testChain && (
+                <Badge colorScheme="orange" fontSize="0.65em" px={2} py={0.5} borderRadius="md">
+                  {testChain}
+                </Badge>
+              )}
+            </Flex>
           </Box>
 
           <Box

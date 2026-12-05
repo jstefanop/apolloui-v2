@@ -39,6 +39,56 @@ describe('isCompatibleBitcoinAddress (solo mining payout)', () => {
   });
 });
 
+describe('address checks per chain', () => {
+  // `<prefix><witness version>` then data: 39 characters from the version on for
+  // P2WPKH, 59 for P2WSH and P2TR.
+  const segwit = (prefix, version, length) => prefix + version + 'a'.repeat(length - 1);
+  const TESTNET_LEGACY = 'mipcBbFg9gMiCh81Kj8tqqdgoZub1ZJRfn';
+
+  it('accepts tb1q only on testnet4', () => {
+    const address = segwit('tb1', 'q', 39);
+    expect(isValidBitcoinAddress(address, 'testnet4')).toBe(true);
+    expect(isValidBitcoinAddress(address, 'regtest')).toBe(false);
+    expect(isValidBitcoinAddress(address, 'main')).toBe(false);
+  });
+
+  it('accepts bcrt1q only on regtest', () => {
+    const address = segwit('bcrt1', 'q', 39);
+    expect(isValidBitcoinAddress(address, 'regtest')).toBe(true);
+    expect(isValidBitcoinAddress(address, 'testnet4')).toBe(false);
+    expect(isValidBitcoinAddress(address, 'main')).toBe(false);
+  });
+
+  it('refuses mainnet addresses on test chains', () => {
+    for (const chain of ['testnet4', 'regtest']) {
+      expect(isValidBitcoinAddress(bech32(42), chain)).toBe(false);
+      expect(isValidBitcoinAddress(LEGACY, chain)).toBe(false);
+    }
+  });
+
+  it('takes test-chain legacy addresses only on test chains', () => {
+    expect(isValidBitcoinAddress(TESTNET_LEGACY, 'testnet4')).toBe(true);
+    expect(isValidBitcoinAddress(TESTNET_LEGACY, 'regtest')).toBe(true);
+    expect(isValidBitcoinAddress(TESTNET_LEGACY, 'main')).toBe(false);
+  });
+
+  it('refuses P2WSH and P2TR and accepts P2WPKH on every chain', () => {
+    for (const [chain, prefix] of [['main', 'bc1'], ['testnet4', 'tb1'], ['regtest', 'bcrt1']]) {
+      expect(isCompatibleBitcoinAddress(segwit(prefix, 'q', 39), chain)).toBe(true);
+      expect(isCompatibleBitcoinAddress(segwit(prefix, 'q', 59), chain)).toBe(false);
+      expect(isCompatibleBitcoinAddress(segwit(prefix, 'p', 59), chain)).toBe(false);
+    }
+  });
+
+  it('checks a missing or unknown chain as mainnet', () => {
+    for (const chain of [undefined, null, 'signet']) {
+      expect(isValidBitcoinAddress(bech32(42), chain)).toBe(true);
+      expect(isValidBitcoinAddress(segwit('tb1', 'q', 39), chain)).toBe(false);
+      expect(isCompatibleBitcoinAddress(bech32(62), chain)).toBe(false);
+    }
+  });
+});
+
 describe('RTL smoke', () => {
   it('renders a component into jsdom', () => {
     render(<div>hello apollo</div>);
