@@ -561,7 +561,33 @@
         },
         "solo_mining_warning": "Sie haben Solo-Mining aktiviert. Es wird empfohlen, Tor für Solo-Mining auszuschalten. Bitcoin-Nodes im Tor-Netzwerk verbreiten Blöcke langsamer, und es besteht eine höhere Chance, einen Block zu verwaisen.",
         "storage_note": "Die Einstellungen auf dieser Registerkarte werden trotzdem gespeichert und angewendet, sobald ein Laufwerk verfügbar ist.",
-        "restart_note": "Hinweis: Ihre Node wird neu gestartet, um dies anzuwenden."
+        "restart_note": "Hinweis: Ihre Node wird neu gestartet, um dies anzuwenden.",
+        "advanced": {
+          "title": "Erweitert",
+          "description": "Die Mempool-Richtlinien und die benutzerdefinierte Node-Konfiguration anzeigen."
+        },
+        "mempool_policy": {
+          "title": "Mempool-Richtlinien",
+          "description": "Legen Sie fest, welche Transaktionen Ihre Node weiterleitet und in ihre Blockvorlagen aufnimmt. Blöcke, die Sie solo minen, enthalten dann nicht, was diese Optionen ablehnen. Jede Option hat Vorrang vor derselben Einstellung in der benutzerdefinierten Konfiguration unten.",
+          "core28": "Standardwerte von Core 28",
+          "strict": "Strengere Filter",
+          "limit_op_return": {
+            "title": "OP_RETURN-Daten auf 80 Byte begrenzen",
+            "description": "Eine Transaktion nur weiterleiten und minen, wenn ihre OP_RETURN-Ausgaben zusammen höchstens 83 Byte groß sind (datacarriersize=83), das Limit vor Core 30."
+          },
+          "legacy_min_fees": {
+            "title": "Mindestgebühr 1 sat/vB",
+            "description": "Nur Transaktionen mit mindestens 1 sat/vB weiterleiten und minen, und für Ersetzungen eine Gebührenerhöhung von mindestens 1 sat/vB verlangen (minrelaytxfee, incrementalrelayfee und blockmintxfee auf 0.00001), die Standardwerte vor Core 30."
+          },
+          "reject_op_return": {
+            "title": "Alle OP_RETURN-Daten ablehnen",
+            "description": "Keine Transaktionen mit OP_RETURN-Datenausgaben weiterleiten oder minen (datacarrier=0)."
+          },
+          "reject_bare_multisig": {
+            "title": "Bare-Multisig-Ausgaben ablehnen",
+            "description": "Keine Transaktionen weiterleiten oder minen, die Bare-Multisig-Ausgaben erzeugen (permitbaremultisig=0)."
+          }
+        }
       },
       "system": {
         "title": "Systemeinstellungen",

@@ -35,6 +35,10 @@ export const GET_SETTINGS_QUERY = gql`
             nodeSoftware
             startdiff
             mindiff
+            nodeLimitOpReturn
+            nodeLegacyMinFees
+            nodeRejectOpReturn
+            nodeRejectBareMultisig
           }
         }
         error {
@@ -79,6 +83,10 @@ export const SET_SETTINGS_QUERY = gql`
             nodeSoftware
             startdiff
             mindiff
+            nodeLimitOpReturn
+            nodeLegacyMinFees
+            nodeRejectOpReturn
+            nodeRejectBareMultisig
           }
         }
         error {
@@ -121,6 +129,10 @@ export const initialState = {
           nodeSoftware: null,
           startdiff: null,
           mindiff: null,
+          nodeLimitOpReturn: null,
+          nodeLegacyMinFees: null,
+          nodeRejectOpReturn: null,
+          nodeRejectBareMultisig: null,
         },
       },
     },

@@ -350,6 +350,10 @@ const SettingsTab = () => {
       'nodeMaxConnections',
       'nodeAllowLan',
       'nodeSoftware',
+      'nodeLimitOpReturn',
+      'nodeLegacyMinFees',
+      'nodeRejectOpReturn',
+      'nodeRejectBareMultisig',
     ];
     const isEqual = _.isEqual(settings, currentSettings);
     
@@ -520,6 +524,10 @@ const SettingsTab = () => {
         nodeMaxConnections,
         nodeAllowLan,
         nodeSoftware,
+        nodeLimitOpReturn,
+        nodeLegacyMinFees,
+        nodeRejectOpReturn,
+        nodeRejectBareMultisig,
         powerLedOff,
         btcsig,
         startdiff,
@@ -574,6 +582,10 @@ const SettingsTab = () => {
         nodeMaxConnections,
         nodeAllowLan,
         nodeSoftware,
+        nodeLimitOpReturn,
+        nodeLegacyMinFees,
+        nodeRejectOpReturn,
+        nodeRejectBareMultisig,
         powerLedOff,
         btcsig,
         startdiff,
@@ -833,6 +845,7 @@ const SettingsTab = () => {
         value={{
           settings,
           setSettings,
+          currentSettings,
           errorForm,
           setErrorForm,
           isChanged,

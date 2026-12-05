@@ -561,7 +561,33 @@
         },
         "solo_mining_warning": "Tienes activada la minería solo. Se recomienda desactivar Tor para este modo. Los nodos Bitcoin en Tor propagan los blocos más lentamente, lo que aumenta el riesgo de bloques huérfanos.",
         "storage_note": "Los ajustes de esta pestaña se guardan igualmente y se aplicarán cuando haya una unidad disponible.",
-        "restart_note": "Nota: el nodo se reiniciará para aplicar los cambios."
+        "restart_note": "Nota: el nodo se reiniciará para aplicar los cambios.",
+        "advanced": {
+          "title": "Avanzado",
+          "description": "Mostrar las opciones de la política de mempool y la configuración personalizada del nodo."
+        },
+        "mempool_policy": {
+          "title": "Política de mempool",
+          "description": "Elige qué transacciones retransmite tu nodo y cuáles incluye en sus plantillas de bloque, de modo que los bloques que mines en solitario dejan fuera lo que estas opciones rechazan. Cada opción sustituye al mismo ajuste en la configuración personalizada de abajo.",
+          "core28": "Valores predeterminados de Core 28",
+          "strict": "Filtros más estrictos",
+          "limit_op_return": {
+            "title": "Limitar los datos OP_RETURN a 80 bytes",
+            "description": "Retransmitir y minar una transacción solo si sus salidas OP_RETURN suman 83 bytes o menos (datacarriersize=83), el límite anterior a Core 30."
+          },
+          "legacy_min_fees": {
+            "title": "Comisiones mínimas de 1 sat/vB",
+            "description": "Retransmitir y minar solo transacciones que paguen al menos 1 sat/vB, y exigir que los reemplazos suban la comisión al menos 1 sat/vB (minrelaytxfee, incrementalrelayfee y blockmintxfee en 0.00001), los valores predeterminados anteriores a Core 30."
+          },
+          "reject_op_return": {
+            "title": "Rechazar todos los datos OP_RETURN",
+            "description": "No retransmitir ni minar transacciones con salidas de datos OP_RETURN (datacarrier=0)."
+          },
+          "reject_bare_multisig": {
+            "title": "Rechazar salidas multifirma desnudas",
+            "description": "No retransmitir ni minar transacciones que creen salidas multifirma desnudas (permitbaremultisig=0)."
+          }
+        }
       },
       "system": {
         "title": "Configuración del sistema",

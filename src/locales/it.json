@@ -561,7 +561,33 @@
         },
         "solo_mining_warning": "Hai abilitato il solo mining, si consiglia di disabilitare Tor per il solo mining. I nodi Bitcoin sulla rete Tor propagano i blocchi più lentamente, aumentando la probabilità di orfani.",
         "storage_note": "Le impostazioni di questa scheda vengono comunque salvate e saranno applicate quando un disco sarà disponibile.",
-        "restart_note": "Nota: il nodo verrà riavviato per applicare le modifiche."
+        "restart_note": "Nota: il nodo verrà riavviato per applicare le modifiche.",
+        "advanced": {
+          "title": "Avanzate",
+          "description": "Mostra le opzioni della policy della mempool e la configurazione personalizzata del nodo."
+        },
+        "mempool_policy": {
+          "title": "Policy della mempool",
+          "description": "Scegli quali transazioni il nodo inoltra e inserisce nei suoi modelli di blocco, così i blocchi che mini in solo escludono ciò che queste opzioni rifiutano. Ogni opzione prevale sulla stessa impostazione nella configurazione personalizzata qui sotto.",
+          "core28": "Valori predefiniti di Core 28",
+          "strict": "Filtri più restrittivi",
+          "limit_op_return": {
+            "title": "Limita i dati OP_RETURN a 80 byte",
+            "description": "Inoltra e mina una transazione solo se le sue uscite OP_RETURN sommano 83 byte o meno (datacarriersize=83), il limite prima di Core 30."
+          },
+          "legacy_min_fees": {
+            "title": "Commissioni minime di 1 sat/vB",
+            "description": "Inoltra e mina solo transazioni che pagano almeno 1 sat/vB, e richiedi che le sostituzioni aumentino la commissione di almeno 1 sat/vB (minrelaytxfee, incrementalrelayfee e blockmintxfee a 0.00001), i valori predefiniti prima di Core 30."
+          },
+          "reject_op_return": {
+            "title": "Rifiuta tutti i dati OP_RETURN",
+            "description": "Non inoltrare né minare transazioni con uscite di dati OP_RETURN (datacarrier=0)."
+          },
+          "reject_bare_multisig": {
+            "title": "Rifiuta le uscite multisig nude",
+            "description": "Non inoltrare né minare transazioni che creano uscite multisig nude (permitbaremultisig=0)."
+          }
+        }
       },
       "system": {
         "title": "Impostazioni di sistema",

@@ -27,6 +27,21 @@ export const useNodeSettings = () => {
     description: intl.formatMessage({ id: 'settings.sections.node.allow_lan.description' }),
   });
 
+  // Mempool policy switches: settings field, locale key and group
+  const nodePolicySwitches = [
+    ['nodeLimitOpReturn', 'limit_op_return', 'core28'],
+    ['nodeLegacyMinFees', 'legacy_min_fees', 'core28'],
+    ['nodeRejectOpReturn', 'reject_op_return', 'strict'],
+    ['nodeRejectBareMultisig', 'reject_bare_multisig', 'strict'],
+  ].map(([id, key, group]) => ({
+    id,
+    group,
+    color: 'green',
+    title: intl.formatMessage({ id: `settings.sections.node.mempool_policy.${key}.title` }),
+    description: intl.formatMessage({ id: `settings.sections.node.mempool_policy.${key}.description` }),
+    selected: !!settings?.[id],
+  }));
+
   // Node software selection
   const [nodeSoftware, setNodeSoftware] = useState('core_31_3');
 
@@ -83,6 +98,13 @@ export const useNodeSettings = () => {
     const v = e.target.value === 'true' ? true : false;
     setNodeAllowLan({ ...nodeAllowLan, selected: !v });
     setSettings({ ...settings, nodeAllowLan: !v });
+  };
+
+  // Handle a mempool policy switch; the switch id is the settings field
+  const handleNodePolicySwitch = (e) => {
+    setErrorForm(null);
+    const { id, value } = e.target;
+    setSettings((s) => ({ ...s, [id]: value !== 'true' }));
   };
 
   // Handle Node Software change. Accepts either a value directly (badge selector)
@@ -148,9 +170,11 @@ export const useNodeSettings = () => {
     nodeSoftware,
     nodeMaxConnections,
     nodeUserConf,
+    nodePolicySwitches,
     errorDisallowedNodeConf,
     handleSwitchNodeTorMode,
     handleNodeAllowLan,
+    handleNodePolicySwitch,
     handleNodeSoftwareChange,
     handleNodeMaxConnections,
     handleUserConfChange,

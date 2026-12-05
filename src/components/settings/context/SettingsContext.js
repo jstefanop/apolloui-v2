@@ -4,6 +4,7 @@ import React, { createContext, useContext } from 'react';
 const defaultContextValue = {
   settings: { initial: true },
   setSettings: () => { },
+  currentSettings: undefined,
   errorForm: null,
   setErrorForm: () => { },
   isChanged: false,

@@ -81,6 +81,26 @@ describe('a choice made before the saved settings arrive', () => {
     expect(result.current.view.nodeAllowLan.selected).toBe(false);
   });
 
+  it('mempool policy switches: same', () => {
+    const { result } = mount(useNodeSettings);
+
+    act(() =>
+      result.current.view.handleNodePolicySwitch({ target: { id: 'nodeLegacyMinFees', value: 'false' } })
+    );
+    act(() => result.current.draft.loadSettings({ ...saved, nodeLimitOpReturn: true, nodeLegacyMinFees: false }));
+
+    const selected = Object.fromEntries(
+      result.current.view.nodePolicySwitches.map(({ id, selected }) => [id, selected])
+    );
+    expect(selected).toEqual({
+      nodeLimitOpReturn: true,
+      nodeLegacyMinFees: true,
+      nodeRejectOpReturn: false,
+      nodeRejectBareMultisig: false,
+    });
+    expect(result.current.draft.currentSettings.nodeLegacyMinFees).toBe(false);
+  });
+
   it('miner mode: same', () => {
     const { result } = mount(useMinerSettings);
 

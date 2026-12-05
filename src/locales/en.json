@@ -561,7 +561,33 @@
         },
         "solo_mining_warning": "You have solo mining enabled, it is suggested to turn off tor for solo mining. Bitcoin nodes over the tor network propagate blocks slower, and there is a higher chance of orphaning a block",
         "storage_note": "Settings on this tab are still saved and will apply once a drive is available.",
-        "restart_note": "Note: your node will be restarted to apply."
+        "restart_note": "Note: your node will be restarted to apply.",
+        "advanced": {
+          "title": "Advanced",
+          "description": "Show the mempool policy options and the custom node configuration."
+        },
+        "mempool_policy": {
+          "title": "Mempool policy",
+          "description": "Choose which transactions your node relays and puts in its block templates, so blocks you solo mine leave out what these reject. Each option overrides the same setting in the custom configuration below.",
+          "core28": "Core 28 defaults",
+          "strict": "Stricter filters",
+          "limit_op_return": {
+            "title": "Limit OP_RETURN data to 80 bytes",
+            "description": "Relay and mine a transaction only if its OP_RETURN outputs total 83 bytes or less (datacarriersize=83), the limit before Core 30."
+          },
+          "legacy_min_fees": {
+            "title": "1 sat/vB minimum fees",
+            "description": "Relay and mine only transactions paying at least 1 sat/vB, and require replacements to raise the fee by at least 1 sat/vB (minrelaytxfee, incrementalrelayfee and blockmintxfee set to 0.00001), the defaults before Core 30."
+          },
+          "reject_op_return": {
+            "title": "Reject all OP_RETURN data",
+            "description": "Do not relay or mine transactions with OP_RETURN data outputs (datacarrier=0)."
+          },
+          "reject_bare_multisig": {
+            "title": "Reject bare multisig outputs",
+            "description": "Do not relay or mine transactions that create bare multisig outputs (permitbaremultisig=0)."
+          }
+        }
       },
       "system": {
         "title": "System settings",

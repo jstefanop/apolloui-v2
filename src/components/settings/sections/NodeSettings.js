@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Box,
   Flex,
@@ -16,8 +16,9 @@ import {
   useColorModeValue,
 } from '@chakra-ui/react';
 import { useIntl } from 'react-intl';
-import { MdSettings, MdCheck } from 'react-icons/md';
+import { MdSettings, MdCheck, MdPolicy } from 'react-icons/md';
 import { NodeIcon } from '../../UI/Icons/NodeIcon';
+import PanelCard from '../../UI/PanelCard';
 import PanelCardNode from '../../UI/PanelCardNode';
 import SimpleCard from '../../UI/SimpleCard';
 import SimpleSwitchSettingsItem from '../../UI/SimpleSwitchSettingsItem';
@@ -31,20 +32,38 @@ import useNodeStorage from '../../../hooks/useNodeStorage';
 
 const NodeSettings = () => {
   const intl = useIntl();
-  const { settings, setIsModalConnectOpen } = useSettings();
+  const { settings, currentSettings, setIsModalConnectOpen } = useSettings();
   const {
     nodeTorMode,
     nodeAllowLan,
     nodeSoftware,
     nodeMaxConnections,
     nodeUserConf,
+    nodePolicySwitches,
     errorDisallowedNodeConf,
     handleSwitchNodeTorMode,
     handleNodeAllowLan,
+    handleNodePolicySwitch,
     handleNodeSoftwareChange,
     handleNodeMaxConnections,
     handleUserConfChange,
   } = useNodeSettings();
+
+  // Advanced is not saved. Until it is clicked it is open when the saved settings
+  // use a policy switch or a custom config; the saved ones, so the cards do not
+  // close while the user turns things off.
+  const [advanced, setAdvanced] = useState(null);
+  const showAdvanced =
+    advanced ??
+    (!!currentSettings?.nodeUserConf?.trim() ||
+      nodePolicySwitches.some(({ id }) => currentSettings?.[id]));
+  const advancedItem = {
+    id: 'nodeAdvanced',
+    color: 'green',
+    title: intl.formatMessage({ id: 'settings.sections.node.advanced.title' }),
+    description: intl.formatMessage({ id: 'settings.sections.node.advanced.description' }),
+    selected: showAdvanced,
+  };
 
   const textColor = useColorModeValue('brands.900', 'white');
   const sliderTextColor = useColorModeValue('secondaryGray.800', 'gray.300');
@@ -224,35 +243,87 @@ const NodeSettings = () => {
             />
           </InputGroup>
         </SimpleCard>
+
+        <Divider mb="10px" />
+
+        <SimpleSwitchSettingsItem
+          item={advancedItem}
+          textColor={textColor}
+          sliderTextColor={sliderTextColor}
+          handleSwitch={() => setAdvanced(!showAdvanced)}
+        />
       </PanelCardNode>
 
-      {/* Bitcoin Node Configuration Panel */}
-      <SimpleCard
-        title={intl.formatMessage({ id: 'settings.sections.node.node_config.title' })}
-        description={intl.formatMessage({ id: 'settings.sections.node.node_config.description' })}
-        textColor={textColor}
-        icon={MdSettings}
-        mb={'20px'}
-        bg={bgColor}
-      >
-        <Textarea
-          value={settings.nodeUserConf || ''}
-          onChange={handleUserConfChange}
-          mt="4"
-          minH="200px"
-        />
+      {showAdvanced && (
+        <Box>
+          {/* Mempool Policy Panel */}
+          <PanelCard
+            title={intl.formatMessage({ id: 'settings.sections.node.mempool_policy.title' })}
+            description={intl.formatMessage({ id: 'settings.sections.node.mempool_policy.description' })}
+            textColor={textColor}
+            icon={MdPolicy}
+            mb={'20px'}
+          >
+            {['core28', 'strict'].map((group, g) => (
+              <Box key={group}>
+                {g > 0 && <Divider mb="10px" />}
+                <Text
+                  px="24px"
+                  pt="16px"
+                  fontSize="xs"
+                  fontWeight="bold"
+                  color={swGroupLabel}
+                  textTransform="uppercase"
+                  letterSpacing="0.6px"
+                >
+                  {intl.formatMessage({ id: `settings.sections.node.mempool_policy.${group}` })}
+                </Text>
+                {nodePolicySwitches
+                  .filter((item) => item.group === group)
+                  .map((item, i) => (
+                    <Box key={item.id}>
+                      {i > 0 && <Divider mb="10px" />}
+                      <SimpleSwitchSettingsItem
+                        item={withRestartNote(item)}
+                        textColor={textColor}
+                        sliderTextColor={sliderTextColor}
+                        handleSwitch={handleNodePolicySwitch}
+                      />
+                    </Box>
+                  ))}
+              </Box>
+            ))}
+          </PanelCard>
 
-        {errorDisallowedNodeConf && (
-          <Alert mt="5" borderRadius={'10px'} status={'warning'}>
-            <AlertIcon />
-            <AlertDescription>
-              You inserted disallowed options which will be overwritten by the app: {JSON.stringify(
-                errorDisallowedNodeConf
-              )}
-            </AlertDescription>
-          </Alert>
-        )}
-      </SimpleCard>
+          {/* Bitcoin Node Configuration Panel */}
+          <SimpleCard
+            title={intl.formatMessage({ id: 'settings.sections.node.node_config.title' })}
+            description={intl.formatMessage({ id: 'settings.sections.node.node_config.description' })}
+            textColor={textColor}
+            icon={MdSettings}
+            mb={'20px'}
+            bg={bgColor}
+          >
+            <Textarea
+              value={settings.nodeUserConf || ''}
+              onChange={handleUserConfChange}
+              mt="4"
+              minH="200px"
+            />
+
+            {errorDisallowedNodeConf && (
+              <Alert mt="5" borderRadius={'10px'} status={'warning'}>
+                <AlertIcon />
+                <AlertDescription>
+                  You inserted disallowed options which will be overwritten by the app: {JSON.stringify(
+                    errorDisallowedNodeConf
+                  )}
+                </AlertDescription>
+              </Alert>
+            )}
+          </SimpleCard>
+        </Box>
+      )}
     </>
   );
 };

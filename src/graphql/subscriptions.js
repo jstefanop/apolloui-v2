@@ -169,6 +169,10 @@ export const SETTINGS_SUBSCRIPTION = gql`
           nodeSoftware
           startdiff
           mindiff
+          nodeLimitOpReturn
+          nodeLegacyMinFees
+          nodeRejectOpReturn
+          nodeRejectBareMultisig
         }
       }
       error {
