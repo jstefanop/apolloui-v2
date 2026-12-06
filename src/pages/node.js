@@ -249,8 +249,8 @@ const Node = () => {
   const isDataValid =
     !errorNode?.length && (connectionCount > 0 || blocksCount > 0);
 
-  // Determine if we have meaningful data (not just zeros)
-  const hasMeaningfulData = connectionCount > 0 || blocksCount > 0;
+  // The node has answered. A fresh chain answers with no blocks and no peers.
+  const hasMeaningfulData = !!timestamp;
 
   useEffect(() => {
     if (isDataValid && hasMeaningfulData) {
