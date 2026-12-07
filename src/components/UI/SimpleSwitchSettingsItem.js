@@ -156,6 +156,11 @@ const SimpleSwitchSettingsItem = ({
                           ? '°'
                           : ''}
                       </Text>
+                      {slider.badge && (
+                        <Badge variant="solid" colorScheme="gray" ms="14px">
+                          {slider.badge}
+                        </Badge>
+                      )}
                     </Flex>
                     <Button
                       onClick={() => handleCustomModeReset(slider.id)}

@@ -455,6 +455,7 @@
           "title": "Miner-Modus-Einstellungen",
           "description": "Spezifische Miner-Konfigurationen verwalten",
           "apollo_iii_only": "Nur Apollo III",
+          "usb_only": "Nur USB-Miner",
           "super_eco": {
             "title": "SUPER ECO",
             "description": "Super ECO steigert die Effizienz noch über den ECO-Modus hinaus für minimalen Stromverbrauch und Geräuschpegel. Nur auf Apollo III verfügbar."
