@@ -11,6 +11,7 @@ import {
   useToast,
 } from '@chakra-ui/react';
 import _ from 'lodash';
+import copy from 'copy-to-clipboard';
 import { useIntl } from 'react-intl';
 import { useSelector, shallowEqual } from 'react-redux';
 import Card from '../components/card/Card';
@@ -40,25 +41,16 @@ const System = () => {
   const iconColorReversed = useColorModeValue('brand.500', 'white');
   const toast = useToast();
 
+  // navigator.clipboard exists only on HTTPS pages, and the device serves the UI
+  // over plain HTTP; copy-to-clipboard falls back to execCommand there.
   const copyToClipboard = (text) => {
-    navigator.clipboard.writeText(text).then(
-      () => {
-        toast({
-          title: intl.formatMessage({ id: 'system.stats.copied' }),
-          status: 'success',
-          duration: 2000,
-          isClosable: true,
-        });
-      },
-      () => {
-        toast({
-          title: intl.formatMessage({ id: 'system.stats.copy_failed' }),
-          status: 'error',
-          duration: 2000,
-          isClosable: true,
-        });
-      }
-    );
+    const copied = copy(text);
+    toast({
+      title: intl.formatMessage({ id: copied ? 'system.stats.copied' : 'system.stats.copy_failed' }),
+      status: copied ? 'success' : 'error',
+      duration: 2000,
+      isClosable: true,
+    });
   };
 
   // Mcu data

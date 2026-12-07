@@ -23,6 +23,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { LOGS_READ_QUERY } from '../../graphql/logs';
 import { updateLogs } from '../../redux/slices/logsSlice';
 import { MdRefresh, MdContentCopy } from 'react-icons/md';
+import copy from 'copy-to-clipboard';
 import moment from 'moment';
 import { useDeviceType } from '../../contexts/DeviceConfigContext';
 
@@ -148,10 +149,11 @@ const LogsViewer = ({
     }
   }, [data]);
 
+  // navigator.clipboard exists only on HTTPS pages, and the device serves the UI
+  // over plain HTTP; copy-to-clipboard falls back to execCommand there.
   const handleCopyLogs = () => {
     const content = queryData?.Logs?.read?.result?.content;
-    if (content) {
-      navigator.clipboard.writeText(content);
+    if (content && copy(content)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
