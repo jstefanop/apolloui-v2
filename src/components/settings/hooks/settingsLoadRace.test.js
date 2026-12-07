@@ -81,6 +81,14 @@ describe('a choice made before the saved settings arrive', () => {
     expect(result.current.view.nodeAllowLan.selected).toBe(false);
   });
 
+  it('max connections with none saved: the backend default, 64', () => {
+    const { result } = mount(useNodeSettings);
+
+    act(() => result.current.draft.loadSettings({ ...saved, nodeMaxConnections: null }));
+
+    expect(result.current.view.nodeMaxConnections).toBe(64);
+  });
+
   it('mempool policy switches: same', () => {
     const { result } = mount(useNodeSettings);
 

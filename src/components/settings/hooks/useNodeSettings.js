@@ -3,6 +3,8 @@ import { useSettings } from '../context/SettingsContext';
 import { useIntl } from 'react-intl';
 import { MdShield } from 'react-icons/md';
 
+const DEFAULT_MAX_CONNECTIONS = 64;
+
 export const useNodeSettings = () => {
   const intl = useIntl();
   const { settings, setSettings, setErrorForm } = useSettings();
@@ -45,8 +47,8 @@ export const useNodeSettings = () => {
   // Node software selection
   const [nodeSoftware, setNodeSoftware] = useState('core_31_3');
 
-  // Node max connections
-  const [nodeMaxConnections, setNodeMaxConnections] = useState(32);
+  // Node max connections; 64 is what the backend writes when none is saved.
+  const [nodeMaxConnections, setNodeMaxConnections] = useState(DEFAULT_MAX_CONNECTIONS);
 
   // Node user configuration
   const [nodeUserConf, setNodeUserConf] = useState('');
@@ -79,7 +81,7 @@ export const useNodeSettings = () => {
 
     setNodeSoftware(settings.nodeSoftware || 'core_31_3');
 
-    setNodeMaxConnections(settings.nodeMaxConnections || 32);
+    setNodeMaxConnections(settings.nodeMaxConnections || DEFAULT_MAX_CONNECTIONS);
 
     setNodeUserConf(settings.nodeUserConf || '');
   }, [settings]);
