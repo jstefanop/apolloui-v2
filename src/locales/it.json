@@ -56,7 +56,8 @@
           "title": "Arresto del pool solo",
           "description": "Tutto ciò che sta minando su questo device sta per essere disconnesso."
         }
-      }
+      },
+      "hashrate_history": "Storico dell’hashrate in solo"
     },
     "metrics": {
       "no_data": "Ancora nessun dato",
@@ -149,7 +150,9 @@
     },
     "panel": {
       "connect_tooltip": "Connetti al tuo nodo",
-      "connect_tooltip_loading": "Per connetterti al tuo nodo devi prima abilitare le connessioni LAN e attendere la disponibilità del nodo."
+      "connect_tooltip_loading": "Per connetterti al tuo nodo devi prima abilitare le connessioni LAN e attendere la disponibilità del nodo.",
+      "credentials": "Usa questi dati per connetterti al tuo nodo Bitcoin.",
+      "address": "Indirizzo"
     },
     "error": {
       "unknown": "Errore sconosciuto",
@@ -184,7 +187,8 @@
       "current_block": "Blocco corrente",
       "blockchain_size": "Dimensione blockchain",
       "disk_free": "Spazio libero del nodo"
-    }
+    },
+    "stale_data": "dati in ritardo"
   },
   "miner": {
     "title": "Miner Apollo {hashrate}",
@@ -435,7 +439,8 @@
       "save_pool_done": "Pool \"{name}\" aggiunto alla tua lista",
       "saved_miner_stopped": "Impostazioni salvate. Il miner è fermo: verranno applicate quando lo avvii.",
       "saved_solo_stopped": "Impostazioni salvate. Il pool solo è fermo: verranno applicate quando lo avvii.",
-      "save_pool_hint": "I pool salvati compaiono nella lista qui sopra e in quella del pool di backup."
+      "save_pool_hint": "I pool salvati compaiono nella lista qui sopra e in quella del pool di backup.",
+      "saved": "Impostazioni salvate."
     },
     "tabs": {
       "pools": "Pool",
@@ -455,6 +460,7 @@
           "title": "Impostazioni modalità miner",
           "description": "Gestisci le configurazioni specifiche del miner",
           "apollo_iii_only": "Solo Apollo III",
+          "usb_only": "Solo miner USB",
           "super_eco": {
             "title": "SUPER ECO",
             "description": "Super ECO spinge l'efficienza ancora oltre la modalità ECO, per il minor consumo e rumore. Disponibile solo su Apollo III."
@@ -494,7 +500,9 @@
               "slider_description": "L'Apollo III usa algoritmi avanzati per regolare il voltaggio e ottenere la migliore efficienza.",
               "min": "5 TH/s",
               "max": "20 TH/s"
-            }
+            },
+            "power_warning": "L’alimentatore FutureBit APU-200 è limitato al 75% della potenza. Superando questo limite, il sistema si spegnerà. Proseguendo, accetti che FutureBit non copra in garanzia l’uso oltre il 75% della potenza e confermi di usare un alimentatore ATX esterno da almeno 300 W per unità con ENTRAMBI i connettori a 6 pin collegati.",
+            "accept": "Ho letto e accetto"
           }
         },
         "fan": {
@@ -543,7 +551,6 @@
         "connect": "Connetti",
         "software": {
           "title": "Software del Nodo",
-          "description": "Scegli tra Bitcoin Core e Bitcoin Knots",
           "default": "Predefinito"
         },
         "tor_mode": {
@@ -558,11 +565,38 @@
         "extra_options": "Opzioni extra",
         "node_config": {
           "title": "Configurazione nodo Bitcoin",
-          "description": "Aggiungi righe di configurazione aggiuntive al file bitcoin.conf. (Nota: questa sezione è per utenti avanzati, non viene effettuata alcuna validazione. Consulta la documentazione di Bitcoin Core per le opzioni valide.)"
+          "description": "Aggiungi righe di configurazione aggiuntive al file bitcoin.conf. (Nota: questa sezione è per utenti avanzati, non viene effettuata alcuna validazione. Consulta la documentazione di Bitcoin Core per le opzioni valide.)",
+          "disallowed": "L’app sovrascriverà queste opzioni non consentite: {options}"
         },
         "solo_mining_warning": "Hai abilitato il solo mining, si consiglia di disabilitare Tor per il solo mining. I nodi Bitcoin sulla rete Tor propagano i blocchi più lentamente, aumentando la probabilità di orfani.",
         "storage_note": "Le impostazioni di questa scheda vengono comunque salvate e saranno applicate quando un disco sarà disponibile.",
-        "restart_note": "Nota: il nodo verrà riavviato per applicare le modifiche."
+        "restart_note": "Nota: il nodo verrà riavviato per applicare le modifiche.",
+        "advanced": {
+          "title": "Avanzate",
+          "description": "Mostra le opzioni della policy della mempool e la configurazione personalizzata del nodo."
+        },
+        "mempool_policy": {
+          "title": "Policy della mempool",
+          "description": "Scegli quali transazioni il nodo inoltra e inserisce nei suoi modelli di blocco, così i blocchi che mini in solo escludono ciò che queste opzioni rifiutano. Ogni opzione prevale sulla stessa impostazione nella configurazione personalizzata qui sotto.",
+          "core28": "Valori predefiniti di Core 28",
+          "strict": "Filtri più restrittivi",
+          "limit_op_return": {
+            "title": "Limita i dati OP_RETURN a 80 byte",
+            "description": "Inoltra e mina una transazione solo se le sue uscite OP_RETURN sommano 83 byte o meno (datacarriersize=83), il limite prima di Core 30."
+          },
+          "legacy_min_fees": {
+            "title": "Commissioni minime di 1 sat/vB",
+            "description": "Inoltra e mina solo transazioni che pagano almeno 1 sat/vB, e richiedi che le sostituzioni aumentino la commissione di almeno 1 sat/vB (minrelaytxfee, incrementalrelayfee e blockmintxfee a 0.00001), i valori predefiniti prima di Core 30."
+          },
+          "reject_op_return": {
+            "title": "Rifiuta tutti i dati OP_RETURN",
+            "description": "Non inoltrare né minare transazioni con uscite di dati OP_RETURN (datacarrier=0)."
+          },
+          "reject_bare_multisig": {
+            "title": "Rifiuta le uscite multisig nude",
+            "description": "Non inoltrare né minare transazioni che creano uscite multisig nude (permitbaremultisig=0)."
+          }
+        }
       },
       "system": {
         "title": "Impostazioni di sistema",
@@ -629,7 +663,13 @@
         "restore": {
           "title": "Impostazioni di ripristino",
           "description": "Ripristina tutte le configurazioni da un file di backup",
-          "button": "RIPRISTINA"
+          "button": "RIPRISTINA",
+          "drop": "Rilascia qui il file di backup",
+          "choose": "Trascina qui un file di backup o fai clic per selezionarlo.",
+          "ready": "Ora puoi ripristinare le impostazioni.",
+          "action": "Ripristina",
+          "done": "Impostazioni ripristinate. Riavvia il miner e il nodo.",
+          "partial": "Impostazioni ripristinate. Pool salvati che non è stato possibile ripristinare: {count}. Riavvia il miner e il nodo."
         },
         "format": {
           "title": "Formatta SSD del Nodo",
@@ -690,7 +730,7 @@
     "description": "Questo è un risultato straordinario nel mondo del mining di Bitcoin. Hai minato con successo un intero blocco e guadagnato la ricompensa completa!",
     "reset": {
       "title": "Reset del flag blocco trovato",
-      "description": "La notifica del blocco trovato è stata resettata",
+      "description": "La notifica del blocco trovato è stata resettata. Il solo mining si sta riavviando per contare un nuovo miglior share.",
       "error": "Errore durante il reset del flag blocco trovato: {error}",
       "loading": "Reset in corso...",
       "button": "Conferma e Reset"
@@ -766,7 +806,9 @@
     "description": "Inserisci la tua password per accedere!",
     "password_label": "Password",
     "password_placeholder": "Min. 8 caratteri",
-    "button": "Accedi"
+    "button": "Accedi",
+    "invalid_password": "Password non valida",
+    "error": "Si è verificato un errore"
   },
   "setup": {
     "welcome": {
@@ -825,7 +867,9 @@
       "username_label": "Nome utente",
       "username_placeholder": "futurebit.worker1",
       "password_label": "Password",
-      "password_placeholder": "x"
+      "password_placeholder": "x",
+      "custom": "Configura un pool personalizzato",
+      "invalid_url": "URL del pool non valido"
     },
     "complete": {
       "title": "La tua configurazione è completa!",
@@ -837,7 +881,8 @@
     "common": {
       "previous": "Precedente",
       "next": "Avanti"
-    }
+    },
+    "error": "Si è verificato un errore durante la configurazione"
   },
   "footer": {
     "support": "Supporto",
@@ -998,6 +1043,12 @@
       "failedErased": "Formattazione non riuscita dopo la cancellazione del disco. Il nodo non può ripartire finché una formattazione non viene completata — controlla i log e riprova.",
       "failedUntouched": "Formattazione non riuscita. Il disco non è stato modificato — controlla i log prima di riprovare.",
       "incomplete": "La formattazione non è stata completata — controlla i log prima di riprovare."
+    },
+    "dialog": {
+      "confirm": "Formattare l’SSD del nodo? Tutti i dati su questa unità verranno cancellati.",
+      "running": "La formattazione dell’SSD richiede alcuni minuti. Al termine il nodo si riavvierà automaticamente.",
+      "loading": "Formattazione in corso",
+      "action": "Sì, formatta"
     }
   },
   "page_title": {
@@ -1103,5 +1154,23 @@
       "24hours": "Ultime 24 ore",
       "30days": "Ultimi 30 giorni"
     }
+  },
+  "common": {
+    "error": "Errore",
+    "now": "Ora"
+  },
+  "logs": {
+    "miner": "Miner Bitcoin",
+    "node": "Nodo Bitcoin",
+    "select": "Registro da mostrare",
+    "lines": "Righe",
+    "line_count": "Numero di righe da mostrare",
+    "auto_refresh": "Aggiornamento automatico",
+    "refresh": "Aggiorna registri",
+    "copy": "Copia registri",
+    "copied": "Copiato!",
+    "error": "Errore durante il caricamento dei registri: {error}",
+    "empty": "Nessun registro da mostrare",
+    "last_updated": "Ultimo aggiornamento: {timestamp}"
   }
 }

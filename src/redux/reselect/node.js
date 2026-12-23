@@ -59,6 +59,7 @@ function buildNodeStats(nodeStats) {
     const networkInfo = nodeStats?.networkInfo || {};
     return {
       timestamp: nodeStats.timestamp,
+      chain: blockchainInfo.chain,
       blocksCount: blockchainInfo.blocks,
       blockTime: blockchainInfo.blockTime,
       blockHeader: blockchainInfo.headers,

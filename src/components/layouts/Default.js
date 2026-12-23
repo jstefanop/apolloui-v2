@@ -19,7 +19,7 @@ import { updateMcuStats } from '../../redux/slices/mcuSlice';
 import { updateSettings } from '../../redux/slices/settingsSlice';
 import { updateServicesStatus } from '../../redux/slices/servicesSlice';
 import { settingsSelector } from '../../redux/reselect/settings';
-import { minerSelector } from '../../redux/reselect/miner';
+import { soloSelector } from '../../redux/reselect/solo';
 import { isAuthError } from '../../redux/utils/errorUtils';
 import { useDeviceType } from '../../contexts/DeviceConfigContext';
 import { getRoutes } from '../../routes';
@@ -265,9 +265,8 @@ const Layout = ({ children }) => {
     data: { nodeEnableSoloMining },
   } = useSelector(settingsSelector, shallowEqual);
 
-  const { data: minerData } = useSelector(minerSelector, shallowEqual);
-  // data.stats can be `false` when there are errors, so use optional access
-  const blockFound = minerData?.stats?.blockFound ?? null;
+  const { data: soloData } = useSelector(soloSelector, shallowEqual);
+  const blockFound = soloData?.blockFound ?? null;
 
   routes = routes.filter((route) => {
     if (route.path === '/solo-mining' && deviceType !== 'solo-node' && !nodeEnableSoloMining) return false;

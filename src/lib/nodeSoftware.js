@@ -1,23 +1,17 @@
 /**
  * Single source of truth for node software options.
  * When the backend adds a new version, add an entry here; no locale changes needed.
- * `vendor` groups the option (Bitcoin Core vs Knots) and `version` drives both the
- * displayed label and the newest-first ordering in the selector UI.
+ * `vendor` groups the option and `version` drives both the displayed label and
+ * the newest-first ordering in the selector UI.
  */
 export const NODE_SOFTWARE_OPTIONS = [
-  { value: 'core_25_1', vendor: 'core', version: '25.1' },
-  { value: 'core_28_1', vendor: 'core', version: '28.1', isDefault: true },
-  { value: 'core_29_2', vendor: 'core', version: '29.2' },
-  { value: 'core_31_0', vendor: 'core', version: '31.0' },
-  { value: 'knots_29_2', vendor: 'knots', version: '29.2' },
-  { value: 'knots_29_3', vendor: 'knots', version: '29.3' },
+  { value: 'core_30_5', vendor: 'core', version: '30.5' },
+  { value: 'core_31_3', vendor: 'core', version: '31.3', isDefault: true },
+  { value: 'core_32_1', vendor: 'core', version: '32.1' },
 ];
 
 /** Display order and labels of the vendor groups. */
-export const NODE_SOFTWARE_VENDORS = [
-  { id: 'core', label: 'Bitcoin Core' },
-  { id: 'knots', label: 'Bitcoin Knots' },
-];
+export const NODE_SOFTWARE_VENDORS = [{ id: 'core', label: 'Bitcoin Core' }];
 
 const vendorLabel = (vendor) =>
   (NODE_SOFTWARE_VENDORS.find((v) => v.id === vendor) || {}).label || vendor;
@@ -44,7 +38,6 @@ export function getNodeSoftwareLabel(value) {
   const option = NODE_SOFTWARE_OPTIONS.find((o) => o.value === value);
   if (option) return `${vendorLabel(option.vendor)} ${option.version}`;
   if (value.startsWith('core_')) return 'Bitcoin Core';
-  if (value.startsWith('knots_')) return 'Bitcoin Knots';
   return value;
 }
 

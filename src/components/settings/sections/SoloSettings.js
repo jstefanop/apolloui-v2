@@ -142,10 +142,10 @@ const SoloSettings = () => {
   const handleSoloMiningChange = (e) => {
     setErrorForm(null);
 
-    if (!isValidBitcoinAddress(e.target.value))
+    if (!isValidBitcoinAddress(e.target.value, dataNode?.chain))
       setErrorForm(intl.formatMessage({ id: 'settings.sections.solo.invalid_address' }));
 
-    if (!isCompatibleBitcoinAddress(e.target.value))
+    if (!isCompatibleBitcoinAddress(e.target.value, dataNode?.chain))
       setErrorForm(intl.formatMessage({ id: 'settings.sections.solo.incompatible_address' }));
 
     const poolChanged = {

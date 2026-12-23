@@ -13,6 +13,7 @@ import {
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
+import { useIntl } from 'react-intl';
 import { useDropzone } from 'react-dropzone';
 
 const baseStyle = {
@@ -44,6 +45,7 @@ const rejectStyle = {
 };
 
 const ModalRestore = ({ isOpen, onClose, onUpload, onRestore }) => {
+  const intl = useIntl();
   const [restoreError, setRestoreError] = useState(null);
   const [restoreReady, setRestoreReady] = useState(false);
 
@@ -111,19 +113,16 @@ const ModalRestore = ({ isOpen, onClose, onUpload, onRestore }) => {
     <Modal isOpen={isOpen} onClose={onClose}>
       <ModalOverlay />
       <ModalContent>
-        <ModalHeader>Restore backup configuration</ModalHeader>
+        <ModalHeader>{intl.formatMessage({ id: 'settings.sections.extra.restore.title' })}</ModalHeader>
         <ModalCloseButton />
         <ModalBody>
           <div {...getRootProps({ style })}>
             <input {...getInputProps()} />
-            {isDragActive ? (
-              <p>Drop the files here ...</p>
-            ) : (
-              <p>
-                Drag &apos;n&apos; drop some files here, or click to select
-                files
-              </p>
-            )}
+            <p>
+              {intl.formatMessage({
+                id: isDragActive ? 'settings.sections.extra.restore.drop' : 'settings.sections.extra.restore.choose',
+              })}
+            </p>
           </div>
 
           {fileRejections.length > 0 && (
@@ -145,7 +144,7 @@ const ModalRestore = ({ isOpen, onClose, onUpload, onRestore }) => {
           {restoreReady && (
             <Flex mt="5">
               <Text color="green">
-                You can now proceed to restore your settings.
+                {intl.formatMessage({ id: 'settings.sections.extra.restore.ready' })}
               </Text>
             </Flex>
           )}
@@ -153,11 +152,11 @@ const ModalRestore = ({ isOpen, onClose, onUpload, onRestore }) => {
 
         <ModalFooter>
           <Button variant="ghost" mr={3} onClick={onClose}>
-            Close
+            {intl.formatMessage({ id: 'update.button.close' })}
           </Button>
           {restoreReady && (
             <Button colorScheme="orange" onClick={onRestore}>
-              Restore
+              {intl.formatMessage({ id: 'settings.sections.extra.restore.action' })}
             </Button>
           )}
         </ModalFooter>

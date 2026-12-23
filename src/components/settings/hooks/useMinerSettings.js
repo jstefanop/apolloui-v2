@@ -19,6 +19,8 @@ export const useMinerSettings = () => {
   const { settings, setSettings, setErrorForm } = useSettings();
   const { minerFamily, isHybrid } = useDeviceConfig();
   const isApolloIii = minerFamily === 'apollo-iii';
+  // USB boards on an Apollo III take the Apollo I/II voltage and frequency.
+  const hasLegacyBoards = !isApolloIii || isHybrid;
 
   // Built with useMemo, not useRef: the miner family is only known once
   // /api/config answers, so the controls have to be able to change once it does.
@@ -62,17 +64,18 @@ export const useMinerSettings = () => {
         color: 'brand',
         icon: RiUserSettingsFill,
         title: intl.formatMessage({ id: 'settings.sections.miner.modes.custom.title' }),
-        // The Apollo III warning is about heat and noise, not about exceeding a
-        // power supply — the board will not let itself be over-volted.
-        alertBadge: isApolloIii
-          ? undefined
-          : intl.formatMessage({ id: 'settings.sections.miner.modes.custom.warning' }),
+        // The over-volting warning is for Apollo I/II boards: the Apollo III will
+        // not let itself be over-volted, its custom mode is about heat and noise.
+        alertBadge: hasLegacyBoards
+          ? intl.formatMessage({ id: 'settings.sections.miner.modes.custom.warning' })
+          : undefined,
         selected: false,
-          description: isApolloIii
-          ? intl.formatMessage({ id: 'settings.sections.miner.modes.custom.hashrate.description' })
-          : intl.formatMessage({ id: 'settings.sections.miner.modes.custom.warning_description' }),
-        sliders: isApolloIii
-          ? [
+          description: hasLegacyBoards
+          ? intl.formatMessage({ id: 'settings.sections.miner.modes.custom.warning_description' })
+          : intl.formatMessage({ id: 'settings.sections.miner.modes.custom.hashrate.description' }),
+        sliders: [
+          ...(isApolloIii
+            ? [
               // One target hashrate: the board picks the voltage to reach it, so
               // there is nothing else meaningful to expose.
               {
@@ -80,6 +83,9 @@ export const useMinerSettings = () => {
                 unit: ' TH/s',
                 title: intl.formatMessage({ id: 'settings.sections.miner.modes.custom.hashrate.title' }),
                 description: intl.formatMessage({ id: 'settings.sections.miner.modes.custom.hashrate.slider_description' }),
+                badge: isHybrid
+                  ? intl.formatMessage({ id: 'settings.sections.miner.modes.apollo_iii_only' })
+                  : undefined,
                 min: 5,
                 max: 20,
                 step: 1,
@@ -92,11 +98,16 @@ export const useMinerSettings = () => {
                 },
               },
             ]
-          : [
+            : []),
+          ...(hasLegacyBoards
+            ? [
               {
                 id: 'voltage',
                 title: intl.formatMessage({ id: 'settings.sections.miner.modes.custom.power.title' }),
                 description: intl.formatMessage({ id: 'settings.sections.miner.modes.custom.power.description' }),
+                badge: isHybrid
+                  ? intl.formatMessage({ id: 'settings.sections.miner.modes.usb_only' })
+                  : undefined,
                 min: 30,
                 max: 95,
                 step: 1,
@@ -115,6 +126,9 @@ export const useMinerSettings = () => {
                 id: 'frequency',
                 title: intl.formatMessage({ id: 'settings.sections.miner.modes.custom.frequency.title' }),
                 description: intl.formatMessage({ id: 'settings.sections.miner.modes.custom.frequency.description' }),
+                badge: isHybrid
+                  ? intl.formatMessage({ id: 'settings.sections.miner.modes.usb_only' })
+                  : undefined,
                 min: 25,
                 max: 60,
                 step: 1,
@@ -127,10 +141,12 @@ export const useMinerSettings = () => {
                   60: intl.formatMessage({ id: 'settings.sections.miner.modes.custom.frequency.max' }),
                 },
               },
-            ],
+            ]
+            : []),
+        ],
       },
     ],
-    [intl, isApolloIii]
+    [intl, isApolloIii, isHybrid, hasLegacyBoards]
   );
 
   // Apollo III runs one PID loop against a target temperature; Apollo I/II take a
@@ -260,9 +276,8 @@ export const useMinerSettings = () => {
           mode.selected = mode.id === settings.minerMode;
 
           if (mode.id === 'custom') {
-            if (isApolloIii) {
-              mode.minerHashrate = settings.minerHashrate;
-            } else {
+            if (isApolloIii) mode.minerHashrate = settings.minerHashrate;
+            if (hasLegacyBoards) {
               mode.frequency = settings.frequency;
               mode.voltage = settings.voltage;
             }
@@ -303,7 +318,7 @@ export const useMinerSettings = () => {
         selected: !settings.powerLedOff,
       };
     });
-  }, [settings, minerInitialModes, fanInitialMode, isApolloIii, isHybrid, intl]);
+  }, [settings, minerInitialModes, fanInitialMode, isApolloIii, isHybrid, hasLegacyBoards, intl]);
 
   const customAwaitsHashrate = useRef(false);
   useEffect(() => {

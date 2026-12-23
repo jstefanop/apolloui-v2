@@ -249,8 +249,8 @@ const Node = () => {
   const isDataValid =
     !errorNode?.length && (connectionCount > 0 || blocksCount > 0);
 
-  // Determine if we have meaningful data (not just zeros)
-  const hasMeaningfulData = connectionCount > 0 || blocksCount > 0;
+  // The node has answered. A fresh chain answers with no blocks and no peers.
+  const hasMeaningfulData = !!timestamp;
 
   useEffect(() => {
     if (isDataValid && hasMeaningfulData) {
@@ -373,9 +373,9 @@ const Node = () => {
                 <AlertIcon boxSize="40px" mr={4} />
                 <AlertTitle fontSize="xl">
                   {errorNodeType === 'info' ? (
-                    <FormattedMessage id="node.error.info.title" defaultMessage="Node Status" />
+                    <FormattedMessage id="overview.node.title" />
                   ) : (
-                    <FormattedMessage id="node.error.warning.title" defaultMessage="Error" />
+                    <FormattedMessage id="common.error" />
                   )}
                 </AlertTitle>
               </Flex>
@@ -519,7 +519,7 @@ const Node = () => {
                     {isStaleData && (
                       <Badge colorScheme="orange" fontSize="0.65em" px={2} py={0.5} borderRadius="md">
                         <FormattedMessage
-                          id="node.warning.stale_data"
+                          id="node.stale_data"
                           defaultMessage="data delayed"
                         />
                       </Badge>

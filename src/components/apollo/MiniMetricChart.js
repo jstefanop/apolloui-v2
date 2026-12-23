@@ -197,7 +197,7 @@ const MiniMetricChart = React.memo(({
             pointerEvents="none"
           >
             <Text fontSize="xs" color={timeColor}>{startLabel}</Text>
-            <Text fontSize="xs" color={timeColor}>Now</Text>
+            <Text fontSize="xs" color={timeColor}><FormattedMessage id="common.now" /></Text>
           </Flex>
         </Box>
       )}

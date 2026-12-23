@@ -5,6 +5,7 @@ const initialState = {
         stats: {
           timestamp: null,
           blockchainInfo: {
+            chain: null,
             blocks: null,
             blockTime: null,
             headers: null,

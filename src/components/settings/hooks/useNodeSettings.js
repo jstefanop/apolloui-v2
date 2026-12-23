@@ -3,6 +3,8 @@ import { useSettings } from '../context/SettingsContext';
 import { useIntl } from 'react-intl';
 import { MdShield } from 'react-icons/md';
 
+const DEFAULT_MAX_CONNECTIONS = 64;
+
 export const useNodeSettings = () => {
   const intl = useIntl();
   const { settings, setSettings, setErrorForm } = useSettings();
@@ -27,11 +29,26 @@ export const useNodeSettings = () => {
     description: intl.formatMessage({ id: 'settings.sections.node.allow_lan.description' }),
   });
 
-  // Node software selection
-  const [nodeSoftware, setNodeSoftware] = useState('core_28_1');
+  // Mempool policy switches: settings field, locale key and group
+  const nodePolicySwitches = [
+    ['nodeLimitOpReturn', 'limit_op_return', 'core28'],
+    ['nodeLegacyMinFees', 'legacy_min_fees', 'core28'],
+    ['nodeRejectOpReturn', 'reject_op_return', 'strict'],
+    ['nodeRejectBareMultisig', 'reject_bare_multisig', 'strict'],
+  ].map(([id, key, group]) => ({
+    id,
+    group,
+    color: 'green',
+    title: intl.formatMessage({ id: `settings.sections.node.mempool_policy.${key}.title` }),
+    description: intl.formatMessage({ id: `settings.sections.node.mempool_policy.${key}.description` }),
+    selected: !!settings?.[id],
+  }));
 
-  // Node max connections
-  const [nodeMaxConnections, setNodeMaxConnections] = useState(32);
+  // Node software selection
+  const [nodeSoftware, setNodeSoftware] = useState('core_31_3');
+
+  // Node max connections; 64 is what the backend writes when none is saved.
+  const [nodeMaxConnections, setNodeMaxConnections] = useState(DEFAULT_MAX_CONNECTIONS);
 
   // Node user configuration
   const [nodeUserConf, setNodeUserConf] = useState('');
@@ -62,9 +79,9 @@ export const useNodeSettings = () => {
       selected: settings.nodeAllowLan || false,
     }));
 
-    setNodeSoftware(settings.nodeSoftware || 'core_28_1');
+    setNodeSoftware(settings.nodeSoftware || 'core_31_3');
 
-    setNodeMaxConnections(settings.nodeMaxConnections || 32);
+    setNodeMaxConnections(settings.nodeMaxConnections || DEFAULT_MAX_CONNECTIONS);
 
     setNodeUserConf(settings.nodeUserConf || '');
   }, [settings]);
@@ -83,6 +100,13 @@ export const useNodeSettings = () => {
     const v = e.target.value === 'true' ? true : false;
     setNodeAllowLan({ ...nodeAllowLan, selected: !v });
     setSettings({ ...settings, nodeAllowLan: !v });
+  };
+
+  // Handle a mempool policy switch; the switch id is the settings field
+  const handleNodePolicySwitch = (e) => {
+    setErrorForm(null);
+    const { id, value } = e.target;
+    setSettings((s) => ({ ...s, [id]: value !== 'true' }));
   };
 
   // Handle Node Software change. Accepts either a value directly (badge selector)
@@ -148,9 +172,11 @@ export const useNodeSettings = () => {
     nodeSoftware,
     nodeMaxConnections,
     nodeUserConf,
+    nodePolicySwitches,
     errorDisallowedNodeConf,
     handleSwitchNodeTorMode,
     handleNodeAllowLan,
+    handleNodePolicySwitch,
     handleNodeSoftwareChange,
     handleNodeMaxConnections,
     handleUserConfChange,

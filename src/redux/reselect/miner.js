@@ -125,6 +125,11 @@ export const minerSelector = createSelector(
 
 
 
+      // With USB boards on an Apollo III the averages describe the internal
+      // miner alone: its chips and fans run on a different scale.
+      const internalBoards = _.filter(boards, { version: 'v3' });
+      const averagedBoards = internalBoards.length ? internalBoards : boards;
+
       const maxBoardDate = _.maxBy(boards, 'date');
 
       const maxBoardByShareTime = _.maxBy(boards, 'lastShareTimeX');
@@ -213,14 +218,14 @@ export const minerSelector = createSelector(
       // above guards the same expression; the aggregate did not.
       if (!isFinite(avgBoardEfficiency)) avgBoardEfficiency = 0;
 
-      let avgBoardTemp = _.meanBy(boards, (hb) => {
+      let avgBoardTemp = _.meanBy(averagedBoards, (hb) => {
         if (hb.status) return hb.temperature;
         return null;
       });
 
       if (isNaN(avgBoardTemp)) avgBoardTemp = 0;
 
-      let avgBoardErrors = _.chain(boards)
+      let avgBoardErrors = _.chain(averagedBoards)
         .filter((hb) => {
           return hb.status;
         })
@@ -245,21 +250,21 @@ export const minerSelector = createSelector(
 
       if (isNaN(totalBoardAccepted)) totalBoardAccepted = 0;
 
-      let avgChipSpeed = _.meanBy(boards, (hb) => {
+      let avgChipSpeed = _.meanBy(averagedBoards, (hb) => {
         if (hb.status && hb.chipSpeed) return hb.chipSpeed;
         return 0;
       });
 
       if (isNaN(avgChipSpeed)) avgChipSpeed = 0;
 
-      let avgFanSpeed = _.meanBy(boards, (hb) => {
+      let avgFanSpeed = _.meanBy(averagedBoards, (hb) => {
         if (hb.status && hb.fanSpeed) return hb.fanSpeed;
         return 0;
       });
 
       if (isNaN(avgFanSpeed)) avgFanSpeed = 0;
 
-      let avgVoltage = _.meanBy(boards, (hb) => {
+      let avgVoltage = _.meanBy(averagedBoards, (hb) => {
         if (hb.status && hb.voltage) return hb.voltage;
         return 0;
       });
@@ -282,7 +287,7 @@ export const minerSelector = createSelector(
         return 0;
       });
 
-      let avgDiff = _.meanBy(boards, (hb) => {
+      let avgDiff = _.meanBy(averagedBoards, (hb) => {
         if (hb.status && hb.diff) return hb.diff;
         return 0;
       });

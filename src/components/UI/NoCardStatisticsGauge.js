@@ -121,7 +121,7 @@ const NoCardStatisticsGauge = React.memo(({
               <GaugeArc
                 percent={parseFloat(roundedPercentage) || 0}
                 color={gaugeColor}
-                label={legendValue}
+                label={legendValue || `${roundedPercentage}%`}
                 id={id}
               />
             </Box>

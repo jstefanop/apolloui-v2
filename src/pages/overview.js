@@ -442,13 +442,13 @@ const Overview = () => {
         ) : errorServices && errorServices.length > 0 ? (
           <Alert borderRadius={'10px'} status="error">
             <AlertIcon />
-            <AlertTitle>Error</AlertTitle>
+            <AlertTitle><FormattedMessage id="common.error" /></AlertTitle>
             <AlertDescription>
               {errorServices.map((err, idx) => (
                 <div key={idx}>
                   {typeof err === 'string'
                     ? err
-                    : err?.message || err?.code || 'Unknown error'}
+                    : err?.message || err?.code || intl.formatMessage({ id: 'node.error.unknown' })}
                 </div>
               ))}
             </AlertDescription>
@@ -877,7 +877,7 @@ const Overview = () => {
                   <Flex m="2" justify="space-between" align="center">
                     <Text fontSize="lg" fontWeight="800">
                       <FormattedMessage
-                        id="overview.solo.hashrate.chart.title"
+                        id="overview.solo.hashrate_history"
                         defaultMessage="Solo Hashrate History"
                       />
                     </Text>

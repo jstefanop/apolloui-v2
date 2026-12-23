@@ -74,6 +74,13 @@ describe('nodeSelector — the stale fallback', () => {
     expect(out.data.stale).toBeUndefined();
   });
 
+  it('passes the chain through', () => {
+    const out = nodeSelector(
+      state({ data: { Node: { stats: { result: { stats: { timestamp: 2, blockchainInfo: { chain: 'testnet4', blocks: 120000 } } } } } } })
+    );
+    expect(out.data).toMatchObject({ chain: 'testnet4', blocksCount: 120000 });
+  });
+
   it('does not keep stats it never had', () => {
     const s = state({ error: refused });
     s.node.lastKnownData = null;

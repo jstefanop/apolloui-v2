@@ -56,7 +56,8 @@
           "title": "Solo-Pool wird gestoppt",
           "description": "Alles, was auf diesem Gerät mint, wird gleich getrennt."
         }
-      }
+      },
+      "hashrate_history": "Solo-Hashrate im Zeitverlauf"
     },
     "metrics": {
       "no_data": "Noch keine Daten",
@@ -149,7 +150,9 @@
     },
     "panel": {
       "connect_tooltip": "Mit Ihrer Node verbinden",
-      "connect_tooltip_loading": "Um sich mit Ihrer Node zu verbinden, müssen Sie zuerst die LAN-Verbindungen zulassen und auf die Verfügbarkeit der Node warten."
+      "connect_tooltip_loading": "Um sich mit Ihrer Node zu verbinden, müssen Sie zuerst die LAN-Verbindungen zulassen und auf die Verfügbarkeit der Node warten.",
+      "credentials": "Verwenden Sie diese Angaben, um sich mit Ihrem Bitcoin-Node zu verbinden.",
+      "address": "Adresse"
     },
     "error": {
       "unknown": "Unbekannter Fehler",
@@ -184,7 +187,8 @@
       "current_block": "Aktueller Block",
       "blockchain_size": "Blockchain-Größe",
       "disk_free": "Freier Speicher des Nodes"
-    }
+    },
+    "stale_data": "Daten verzögert"
   },
   "miner": {
     "title": "Apollo Miner {hashrate}",
@@ -435,7 +439,8 @@
       "save_pool_done": "Pool „{name}“ zur Liste hinzugefügt",
       "saved_miner_stopped": "Einstellungen gespeichert. Der Miner ist gestoppt: Sie gelten, sobald Sie ihn starten.",
       "saved_solo_stopped": "Einstellungen gespeichert. Der Solo-Pool ist gestoppt: Sie gelten, sobald Sie ihn starten.",
-      "save_pool_hint": "Gespeicherte Pools erscheinen in der Liste oben und in der Liste des Backup-Pools."
+      "save_pool_hint": "Gespeicherte Pools erscheinen in der Liste oben und in der Liste des Backup-Pools.",
+      "saved": "Einstellungen gespeichert."
     },
     "tabs": {
       "pools": "Pools",
@@ -455,6 +460,7 @@
           "title": "Miner-Modus-Einstellungen",
           "description": "Spezifische Miner-Konfigurationen verwalten",
           "apollo_iii_only": "Nur Apollo III",
+          "usb_only": "Nur USB-Miner",
           "super_eco": {
             "title": "SUPER ECO",
             "description": "Super ECO steigert die Effizienz noch über den ECO-Modus hinaus für minimalen Stromverbrauch und Geräuschpegel. Nur auf Apollo III verfügbar."
@@ -494,7 +500,9 @@
               "slider_description": "Der Apollo III verwendet fortschrittliche Algorithmen, um die Spannung für beste Effizienz anzupassen.",
               "min": "5 TH/s",
               "max": "20 TH/s"
-            }
+            },
+            "power_warning": "Das FutureBit APU-200 Netzteil ist auf 75 % Leistung begrenzt. Bei höherer Leistung schaltet sich das System ab. Wenn Sie fortfahren, akzeptieren Sie, dass FutureBit bei über 75 % Leistung keine Garantieansprüche anerkennt. Sie bestätigen außerdem, dass Sie ein externes ATX-Netzteil mit mindestens 300 W pro Gerät verwenden und BEIDE 6-poligen Stecker angeschlossen sind.",
+            "accept": "Gelesen und akzeptiert"
           }
         },
         "fan": {
@@ -543,7 +551,6 @@
         "connect": "Verbinden",
         "software": {
           "title": "Node-Software",
-          "description": "Wählen Sie zwischen Bitcoin Core und Bitcoin Knots",
           "default": "Standard"
         },
         "tor_mode": {
@@ -558,11 +565,38 @@
         "extra_options": "Zusätzliche Optionen",
         "node_config": {
           "title": "Bitcoin-Node-Konfiguration",
-          "description": "Fügen Sie zusätzliche Konfigurationszeilen zur bitcoin.conf-Datei hinzu. (Hinweis: Dieser Abschnitt ist für fortgeschrittene Benutzer und es wird keine Validierung durchgeführt. Bitte überprüfen Sie die Bitcoin Core-Dokumentation für gültige Optionen.)"
+          "description": "Fügen Sie zusätzliche Konfigurationszeilen zur bitcoin.conf-Datei hinzu. (Hinweis: Dieser Abschnitt ist für fortgeschrittene Benutzer und es wird keine Validierung durchgeführt. Bitte überprüfen Sie die Bitcoin Core-Dokumentation für gültige Optionen.)",
+          "disallowed": "Die App überschreibt diese unzulässigen Optionen: {options}"
         },
         "solo_mining_warning": "Sie haben Solo-Mining aktiviert. Es wird empfohlen, Tor für Solo-Mining auszuschalten. Bitcoin-Nodes im Tor-Netzwerk verbreiten Blöcke langsamer, und es besteht eine höhere Chance, einen Block zu verwaisen.",
         "storage_note": "Die Einstellungen auf dieser Registerkarte werden trotzdem gespeichert und angewendet, sobald ein Laufwerk verfügbar ist.",
-        "restart_note": "Hinweis: Ihre Node wird neu gestartet, um dies anzuwenden."
+        "restart_note": "Hinweis: Ihre Node wird neu gestartet, um dies anzuwenden.",
+        "advanced": {
+          "title": "Erweitert",
+          "description": "Die Mempool-Richtlinien und die benutzerdefinierte Node-Konfiguration anzeigen."
+        },
+        "mempool_policy": {
+          "title": "Mempool-Richtlinien",
+          "description": "Legen Sie fest, welche Transaktionen Ihre Node weiterleitet und in ihre Blockvorlagen aufnimmt. Blöcke, die Sie solo minen, enthalten dann nicht, was diese Optionen ablehnen. Jede Option hat Vorrang vor derselben Einstellung in der benutzerdefinierten Konfiguration unten.",
+          "core28": "Standardwerte von Core 28",
+          "strict": "Strengere Filter",
+          "limit_op_return": {
+            "title": "OP_RETURN-Daten auf 80 Byte begrenzen",
+            "description": "Eine Transaktion nur weiterleiten und minen, wenn ihre OP_RETURN-Ausgaben zusammen höchstens 83 Byte groß sind (datacarriersize=83), das Limit vor Core 30."
+          },
+          "legacy_min_fees": {
+            "title": "Mindestgebühr 1 sat/vB",
+            "description": "Nur Transaktionen mit mindestens 1 sat/vB weiterleiten und minen, und für Ersetzungen eine Gebührenerhöhung von mindestens 1 sat/vB verlangen (minrelaytxfee, incrementalrelayfee und blockmintxfee auf 0.00001), die Standardwerte vor Core 30."
+          },
+          "reject_op_return": {
+            "title": "Alle OP_RETURN-Daten ablehnen",
+            "description": "Keine Transaktionen mit OP_RETURN-Datenausgaben weiterleiten oder minen (datacarrier=0)."
+          },
+          "reject_bare_multisig": {
+            "title": "Bare-Multisig-Ausgaben ablehnen",
+            "description": "Keine Transaktionen weiterleiten oder minen, die Bare-Multisig-Ausgaben erzeugen (permitbaremultisig=0)."
+          }
+        }
       },
       "system": {
         "title": "Systemeinstellungen",
@@ -629,7 +663,13 @@
         "restore": {
           "title": "Einstellungen wiederherstellen",
           "description": "Alle Konfigurationen aus einer Sicherungsdatei wiederherstellen",
-          "button": "WIEDERHERSTELLEN"
+          "button": "WIEDERHERSTELLEN",
+          "drop": "Sicherungsdatei hier ablegen",
+          "choose": "Sicherungsdatei hierher ziehen oder zum Auswählen klicken.",
+          "ready": "Sie können Ihre Einstellungen jetzt wiederherstellen.",
+          "action": "Wiederherstellen",
+          "done": "Einstellungen wiederhergestellt. Starten Sie Miner und Node neu.",
+          "partial": "Einstellungen wiederhergestellt. Nicht wiederhergestellte Pools: {count}. Starten Sie Miner und Node neu."
         },
         "format": {
           "title": "Node-SSD formatieren",
@@ -690,7 +730,7 @@
     "description": "Dies ist eine außergewöhnliche Leistung in der Welt des Bitcoin-Minings. Sie haben erfolgreich einen ganzen Block gemined und die volle Belohnung erhalten!",
     "reset": {
       "title": "Zurücksetzen des Block-gefunden-Flags",
-      "description": "Die Benachrichtigung über den gefundenen Block wurde zurückgesetzt",
+      "description": "Die Benachrichtigung über den gefundenen Block wurde zurückgesetzt. Solo-Mining wird neu gestartet, damit ein neuer bester Share gezählt werden kann.",
       "error": "Fehler beim Zurücksetzen des Block-gefunden-Flags: {error}",
       "loading": "Zurücksetzen läuft...",
       "button": "Bestätigen und Zurücksetzen"
@@ -766,7 +806,9 @@
     "description": "Geben Sie Ihr Passwort ein, um sich anzumelden!",
     "password_label": "Passwort",
     "password_placeholder": "Min. 8 Zeichen",
-    "button": "Anmelden"
+    "button": "Anmelden",
+    "invalid_password": "Ungültiges Passwort",
+    "error": "Ein Fehler ist aufgetreten"
   },
   "setup": {
     "welcome": {
@@ -825,7 +867,9 @@
       "username_label": "Benutzername",
       "username_placeholder": "futurebit.worker1",
       "password_label": "Passwort",
-      "password_placeholder": "x"
+      "password_placeholder": "x",
+      "custom": "Eigenen Pool einrichten",
+      "invalid_url": "Ungültige Pool-URL"
     },
     "complete": {
       "title": "Ihr Setup ist abgeschlossen!",
@@ -837,7 +881,8 @@
     "common": {
       "previous": "Zurück",
       "next": "Weiter"
-    }
+    },
+    "error": "Bei der Einrichtung ist ein Fehler aufgetreten"
   },
   "footer": {
     "support": "Support",
@@ -998,6 +1043,12 @@
       "failedErased": "Formatierung fehlgeschlagen, nachdem der Datenträger gelöscht wurde. Der Node kann erst starten, wenn eine Formatierung abgeschlossen ist — prüfen Sie die Logs und versuchen Sie es erneut.",
       "failedUntouched": "Formatierung fehlgeschlagen. Der Datenträger wurde nicht verändert — prüfen Sie die Logs, bevor Sie es erneut versuchen.",
       "incomplete": "Die Formatierung wurde nicht abgeschlossen — prüfen Sie die Logs, bevor Sie es erneut versuchen."
+    },
+    "dialog": {
+      "confirm": "SSD des Nodes formatieren? Alle Daten auf diesem Laufwerk werden gelöscht.",
+      "running": "Das Formatieren der SSD dauert einige Minuten. Danach startet der Node automatisch neu.",
+      "loading": "Wird formatiert",
+      "action": "Ja, formatieren"
     }
   },
   "page_title": {
@@ -1103,5 +1154,23 @@
       "24hours": "Letzte 24 Stunden",
       "30days": "Letzte 30 Tage"
     }
+  },
+  "common": {
+    "error": "Fehler",
+    "now": "Jetzt"
+  },
+  "logs": {
+    "miner": "Bitcoin-Miner",
+    "node": "Bitcoin-Node",
+    "select": "Protokoll auswählen",
+    "lines": "Zeilen",
+    "line_count": "Anzahl der angezeigten Zeilen",
+    "auto_refresh": "Automatisch aktualisieren",
+    "refresh": "Protokolle aktualisieren",
+    "copy": "Protokolle kopieren",
+    "copied": "Kopiert!",
+    "error": "Fehler beim Laden der Protokolle: {error}",
+    "empty": "Keine Protokolle vorhanden",
+    "last_updated": "Zuletzt aktualisiert: {timestamp}"
   }
 }

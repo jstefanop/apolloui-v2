@@ -196,7 +196,7 @@ const PoolSettings = () => {
           id="poolPreset"
           isRequired={true}
           fontSize="sm"
-          label="Select a pool *"
+          label={intl.formatMessage({ id: 'settings.sections.pool.select_pool' })}
           onChange={handlePoolPreset}
           value={pool?.key ?? ''}
           disabled={settings.nodeEnableSoloMining}
@@ -204,7 +204,7 @@ const PoolSettings = () => {
           <option value=""></option>
           {poolOptions.map((item) => (
             <option value={item.key} key={item.key}>
-              {item.name}
+              {item.isCustom ? intl.formatMessage({ id: 'setup.pool.custom' }) : item.name}
             </option>
           ))}
         </Select>
@@ -335,7 +335,7 @@ const PoolSettings = () => {
             id="backupPoolPreset"
             isRequired={true}
             fontSize="sm"
-            label="Select a backup pool *"
+            label={intl.formatMessage({ id: 'settings.sections.pool.backup.title' })}
             onChange={handleBackupPoolPreset}
             value={backupPreset?.key ?? ''}
             disabled={settings.nodeEnableSoloMining}
@@ -343,7 +343,7 @@ const PoolSettings = () => {
             <option value=""></option>
             {poolOptions.map((item) => (
               <option value={item.key} key={item.key}>
-                {item.name}
+                {item.isCustom ? intl.formatMessage({ id: 'setup.pool.custom' }) : item.name}
               </option>
             ))}
           </Select>

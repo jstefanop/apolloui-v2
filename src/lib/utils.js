@@ -176,15 +176,28 @@ export const convertTemp = (celsius, unit, addUnit) => {
   return parseFloat(temp.toFixed(2));
 };
 
-export const isValidBitcoinAddress = (address) => {
+// Address prefixes per chain the node reports: the first character of a legacy
+// address and the bech32 prefix. An unknown chain is checked as mainnet.
+const ADDRESS_PREFIXES = {
+  main: { legacy: '13', bech32: 'bc1' },
+  testnet4: { legacy: 'mn2', bech32: 'tb1' },
+  regtest: { legacy: 'mn2', bech32: 'bcrt1' },
+};
+
+const addressPrefixes = (chain) =>
+  ADDRESS_PREFIXES[chain] || ADDRESS_PREFIXES.main;
+
+export const isValidBitcoinAddress = (address, chain = 'main') => {
   // Separate the main address from the additional string if it exists
   const [mainAddress, additionalString] = address.split('.');
+  const { legacy, bech32 } = addressPrefixes(chain);
 
   // Regex for valid Bitcoin addresses:
-  // - '1' or '3': legacy and segwit (P2PKH, P2SH)
-  // - 'bc1': bech32 (P2WPKH, P2WSH, P2TR)
-  const addressRegex =
-    /^(1|3)[a-zA-HJ-NP-Z0-9]{25,34}$|^(bc1)[a-zA-HJ-NP-Z0-9]{39,60}$/;
+  // - legacy and segwit (P2PKH, P2SH)
+  // - bech32 (P2WPKH, P2WSH, P2TR)
+  const addressRegex = new RegExp(
+    `^[${legacy}][a-zA-HJ-NP-Z0-9]{25,34}$|^${bech32}[a-zA-HJ-NP-Z0-9]{39,60}$`
+  );
 
   // Validate the main address
   if (!addressRegex.test(mainAddress)) {
@@ -219,21 +232,23 @@ export const isTaprootAddress = (address) => {
   return true;
 };
 
-export const isCompatibleBitcoinAddress = (address) => {
+export const isCompatibleBitcoinAddress = (address, chain = 'main') => {
   // Separate the main address from the additional string if it exists
   const [mainAddress, additionalString] = address.split('.');
+  const { bech32 } = addressPrefixes(chain);
+  const dataLength = mainAddress.length - bech32.length;
 
   // Validate the main address
-  if (mainAddress.startsWith('bc1q')) {
+  if (mainAddress.startsWith(`${bech32}q`)) {
     // P2WPKH (Bech32)
-    if (mainAddress.length === 42) {
+    if (dataLength === 39) {
       return true;
       // P2WSH (Bech32)
-    } else if (mainAddress.length === 62) {
+    } else if (dataLength === 59) {
       return false;
     }
     // P2TR (Taproot)
-  } else if (mainAddress.startsWith('bc1p') && mainAddress.length === 62) {
+  } else if (mainAddress.startsWith(`${bech32}p`) && dataLength === 59) {
     return false;
   }
 
