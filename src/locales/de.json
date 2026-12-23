@@ -716,7 +716,7 @@
     "description": "Dies ist eine außergewöhnliche Leistung in der Welt des Bitcoin-Minings. Sie haben erfolgreich einen ganzen Block gemined und die volle Belohnung erhalten!",
     "reset": {
       "title": "Zurücksetzen des Block-gefunden-Flags",
-      "description": "Die Benachrichtigung über den gefundenen Block wurde zurückgesetzt",
+      "description": "Die Benachrichtigung über den gefundenen Block wurde zurückgesetzt. Solo-Mining wird neu gestartet, damit ein neuer bester Share gezählt werden kann.",
       "error": "Fehler beim Zurücksetzen des Block-gefunden-Flags: {error}",
       "loading": "Zurücksetzen läuft...",
       "button": "Bestätigen und Zurücksetzen"

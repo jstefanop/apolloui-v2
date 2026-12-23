@@ -716,7 +716,7 @@
     "description": "Questo è un risultato straordinario nel mondo del mining di Bitcoin. Hai minato con successo un intero blocco e guadagnato la ricompensa completa!",
     "reset": {
       "title": "Reset del flag blocco trovato",
-      "description": "La notifica del blocco trovato è stata resettata",
+      "description": "La notifica del blocco trovato è stata resettata. Il solo mining si sta riavviando per contare un nuovo miglior share.",
       "error": "Errore durante il reset del flag blocco trovato: {error}",
       "loading": "Reset in corso...",
       "button": "Conferma e Reset"

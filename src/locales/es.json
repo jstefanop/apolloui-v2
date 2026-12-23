@@ -716,7 +716,7 @@
     "description": "¡Este es un logro extraordinario en el mundo de la minería de Bitcoin! Has minado exitosamente un bloque completo y ganado la recompensa total.",
     "reset": {
       "title": "Reiniciar notificación de bloque encontrado",
-      "description": "La notificación de bloque encontrado ha sido reiniciada",
+      "description": "La notificación de bloque encontrado se ha borrado. La minería SOLO se está reiniciando para contar un nuevo mejor share.",
       "error": "Error al reiniciar la notificación: {error}",
       "loading": "Reiniciando...",
       "button": "Confirmar y reiniciar"

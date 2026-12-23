@@ -716,7 +716,7 @@
     "description": "This is an extraordinary achievement in the Bitcoin mining world. You have successfully mined an entire block and earned the full reward!",
     "reset": {
       "title": "Reset block found flag",
-      "description": "The block found notification has been reset",
+      "description": "The block found notification has been cleared. Solo mining is restarting so it can count a new best share.",
       "error": "Error while resetting block found flag: {error}",
       "loading": "Resetting...",
       "button": "Confirm and Reset"
