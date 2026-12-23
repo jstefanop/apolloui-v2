@@ -65,6 +65,7 @@ import usePoolProfiles from '../../hooks/usePoolProfiles';
 import useSettingsDraft from '../../hooks/useSettingsDraft';
 import { poolFieldsChanged, suggestPoolName } from '../../lib/poolOptions';
 import { buildPoolsInput } from '../../lib/poolsInput';
+import { NODE_SOFTWARE_OPTIONS } from '../../lib/nodeSoftware';
 import { savePendingPools } from '../../lib/savePendingPools';
 import { applyTimezone } from '../../lib/applyTimezone';
 import { runSteps } from '../../lib/callFailure';
@@ -444,6 +445,11 @@ const SettingsTab = () => {
       pools.forEach((element) => {
         delete element.__typename;
       });
+      // The API refuses the whole input over a node version it no longer ships,
+      // and an older backup can name one. Left out, the installed version stays.
+      if (!NODE_SOFTWARE_OPTIONS.some(({ value }) => value === settings.nodeSoftware)) {
+        delete settings.nodeSoftware;
+      }
 
       // A failed write stops the restore: reporting "Restore done" over a
       // configuration that was only half written is worse than an error.
