@@ -315,8 +315,9 @@ const NodeSettings = () => {
               <Alert mt="5" borderRadius={'10px'} status={'warning'}>
                 <AlertIcon />
                 <AlertDescription>
-                  You inserted disallowed options which will be overwritten by the app: {JSON.stringify(
-                    errorDisallowedNodeConf
+                  {intl.formatMessage(
+                    { id: 'settings.sections.node.node_config.disallowed' },
+                    { options: JSON.stringify(errorDisallowedNodeConf) }
                   )}
                 </AlertDescription>
               </Alert>

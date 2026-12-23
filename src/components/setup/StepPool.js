@@ -100,7 +100,7 @@ const StepPool = ({
                   <option value=""></option>
                   {presetPools.map((item, i) => (
                     <option value={i} key={i}>
-                      {item.name}
+                      {item.id === 'custom' ? intl.formatMessage({ id: 'setup.pool.custom' }) : item.name}
                     </option>
                   ))}
                 </Select>

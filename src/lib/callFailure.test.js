@@ -132,9 +132,9 @@ describe('serviceFailureIdOf, from the payload of start/stop/restart', () => {
     expect(serviceFailureIdOf(payload('Node', 'start', 'not a path'))).toBeNull();
   });
 
-  it('every id it can produce exists in all four locales', () => {
+  it('every id it can produce exists in all supported locales', () => {
     const { flattenMessages } = require('./utils');
-    const locales = ['en', 'it', 'de', 'es'].map((l) => flattenMessages(require(`../locales/${l}.json`)));
+    const locales = Object.values(require('../locales')).map(({ messages }) => flattenMessages(messages));
     for (const service of ['miner', 'node', 'solo']) {
       for (const action of ['start', 'stop', 'restart']) {
         for (const messages of locales) expect(messages[`service_error.${service}.${action}`]).toBeTruthy();

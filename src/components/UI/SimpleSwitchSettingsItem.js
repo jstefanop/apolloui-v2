@@ -12,6 +12,7 @@ import {
   Badge,
 } from '@chakra-ui/react';
 import { MdUndo, MdOutlineWarningAmber } from 'react-icons/md';
+import { FormattedMessage } from 'react-intl';
 import SliderTooltip from './SliderTooltip';
 import Card from '../card/Card';
 
@@ -221,7 +222,7 @@ const SimpleSwitchSettingsItem = ({
                       mr={'2'}
                     />{' '}
                     <Text fontSize={'xl'} fontWeight={'600'} color={'white'}>
-                      Warning
+                      <FormattedMessage id="overview.warning.title" />
                     </Text>
                   </Flex>
                   <Text
@@ -229,15 +230,10 @@ const SimpleSwitchSettingsItem = ({
                     fontWeight="600"
                     mb={'1.5'}
                   >
-                    The FutureBit APU-200 Power Supply is limited to 75% power,
-                    going beyond this will cause your system to shutdown. You
-                    accept that Futurebit will not cover any warranty claims
-                    past 75% power, and that you are using an external ATX power
-                    supply that is capable of at least 300 watts per unit and
-                    BOTH 6 pin connectors are plugged in
+                    <FormattedMessage id="settings.sections.miner.modes.custom.power_warning" />
                   </Text>
                   <Checkbox>
-                    <Text>I have read and accept</Text>
+                    <Text><FormattedMessage id="settings.sections.miner.modes.custom.accept" /></Text>
                   </Checkbox>
                 </Card>
               )}

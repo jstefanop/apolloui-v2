@@ -56,7 +56,8 @@
           "title": "Stopping the solo pool",
           "description": "Anything mining to this device is about to be disconnected."
         }
-      }
+      },
+      "hashrate_history": "Solo Hashrate History"
     },
     "metrics": {
       "no_data": "No data yet",
@@ -149,7 +150,9 @@
     },
     "panel": {
       "connect_tooltip": "Connect to your node",
-      "connect_tooltip_loading": "To connect to your node you need to enable the Allow LAN connections in settings first, and wait for the availability of the node."
+      "connect_tooltip_loading": "To connect to your node you need to enable the Allow LAN connections in settings first, and wait for the availability of the node.",
+      "credentials": "Use these details to connect to your Bitcoin node.",
+      "address": "Address"
     },
     "error": {
       "unknown": "Unknown error",
@@ -184,7 +187,8 @@
       "current_block": "Node Current Block",
       "blockchain_size": "Blockchain Size",
       "disk_free": "Node Disk Free"
-    }
+    },
+    "stale_data": "data delayed"
   },
   "miner": {
     "title": "Apollo Miner {hashrate}",
@@ -435,7 +439,8 @@
       "save_pool_done": "Pool \"{name}\" added to your list",
       "saved_miner_stopped": "Settings saved. The miner is stopped: they will apply when you start it.",
       "saved_solo_stopped": "Settings saved. The solo pool is stopped: they will apply when you start it.",
-      "save_pool_hint": "Saved pools appear in the list above, and in the backup pool list."
+      "save_pool_hint": "Saved pools appear in the list above, and in the backup pool list.",
+      "saved": "Settings saved."
     },
     "tabs": {
       "pools": "Pools",
@@ -495,7 +500,9 @@
               "slider_description": "The Apollo III uses advanced algorithms to adjust voltage for best efficiency.",
               "min": "5 TH/s",
               "max": "20 TH/s"
-            }
+            },
+            "power_warning": "The FutureBit APU-200 power supply is limited to 75% power. Exceeding this limit will shut down your system. By continuing, you acknowledge that FutureBit will not cover warranty claims above 75% power and confirm that you are using an external ATX power supply rated for at least 300 W per unit with BOTH 6-pin connectors plugged in.",
+            "accept": "I have read and accept"
           }
         },
         "fan": {
@@ -558,7 +565,8 @@
         "extra_options": "Extra options",
         "node_config": {
           "title": "Bitcoin node configuration",
-          "description": "Add additional configuration lines to the bitcoin.conf file. (Note: this section is for advanced users, and no validation is performed. Please check Bitcoin Core documentation for valid options.)"
+          "description": "Add additional configuration lines to the bitcoin.conf file. (Note: this section is for advanced users, and no validation is performed. Please check Bitcoin Core documentation for valid options.)",
+          "disallowed": "The app will overwrite these unsupported options: {options}"
         },
         "solo_mining_warning": "You have solo mining enabled, it is suggested to turn off tor for solo mining. Bitcoin nodes over the tor network propagate blocks slower, and there is a higher chance of orphaning a block",
         "storage_note": "Settings on this tab are still saved and will apply once a drive is available.",
@@ -655,7 +663,13 @@
         "restore": {
           "title": "Restore settings",
           "description": "Restore all configurations from a backup file",
-          "button": "RESTORE"
+          "button": "RESTORE",
+          "drop": "Drop the backup file here",
+          "choose": "Drag a backup file here or click to select one.",
+          "ready": "You can now restore your settings.",
+          "action": "Restore",
+          "done": "Settings restored. Restart your miner and node.",
+          "partial": "Settings restored. Saved pools that could not be restored: {count}. Restart your miner and node."
         },
         "format": {
           "title": "Format Node SSD",
@@ -792,7 +806,9 @@
     "description": "Enter your password to sign in!",
     "password_label": "Password",
     "password_placeholder": "Min. 8 characters",
-    "button": "Sign In"
+    "button": "Sign In",
+    "invalid_password": "Invalid password",
+    "error": "Something went wrong"
   },
   "setup": {
     "welcome": {
@@ -851,7 +867,9 @@
       "username_label": "Username",
       "username_placeholder": "futurebit.worker1",
       "password_label": "Password",
-      "password_placeholder": "x"
+      "password_placeholder": "x",
+      "custom": "Setup Custom Pool",
+      "invalid_url": "Invalid pool URL"
     },
     "complete": {
       "title": "Your Setup is complete!",
@@ -863,7 +881,8 @@
     "common": {
       "previous": "Previous",
       "next": "Next"
-    }
+    },
+    "error": "An error occurred during setup"
   },
   "footer": {
     "support": "Support",
@@ -1024,6 +1043,12 @@
       "failedErased": "Format failed after the disk was erased. The node cannot start until a format completes — check the logs and retry.",
       "failedUntouched": "Format failed. The disk was not changed — check the logs before retrying.",
       "incomplete": "Format did not complete — check the logs before retrying."
+    },
+    "dialog": {
+      "confirm": "Format the node SSD? All data on this drive will be erased.",
+      "running": "Formatting the SSD takes a few minutes. The node will restart automatically when it’s done.",
+      "loading": "Formatting",
+      "action": "Yes, format SSD"
     }
   },
   "page_title": {
@@ -1129,5 +1154,23 @@
       "24hours": "Last 24 hours",
       "30days": "Last 30 days"
     }
+  },
+  "common": {
+    "error": "Error",
+    "now": "Now"
+  },
+  "logs": {
+    "miner": "Bitcoin Miner",
+    "node": "Bitcoin Node",
+    "select": "Log to display",
+    "lines": "Lines",
+    "line_count": "Number of lines to display",
+    "auto_refresh": "Auto-refresh",
+    "refresh": "Refresh logs",
+    "copy": "Copy logs",
+    "copied": "Copied!",
+    "error": "Error loading logs: {error}",
+    "empty": "No logs to display",
+    "last_updated": "Last updated: {timestamp}"
   }
 }

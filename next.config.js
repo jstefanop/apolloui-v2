@@ -1,3 +1,5 @@
+const locales = require('./src/locales');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -14,7 +16,7 @@ const nextConfig = {
     unoptimized: true,
   },
   i18n: {
-    locales: ['en', 'it', 'de', 'es'],
+    locales: Object.keys(locales),
     defaultLocale: 'en'
   },
   async redirects() {

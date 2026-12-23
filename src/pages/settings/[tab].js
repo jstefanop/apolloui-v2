@@ -483,8 +483,8 @@ const SettingsTab = () => {
       dispatch(
         sendFeedback({
           message: poolsNotRestored
-            ? `Restore done, but ${poolsNotRestored} saved pool(s) could not be restored. Please remember to restart your miner and node.`
-            : 'Restore done! Please remember to restart your miner and node.',
+            ? intl.formatMessage({ id: 'settings.sections.extra.restore.partial' }, { count: poolsNotRestored })
+            : intl.formatMessage({ id: 'settings.sections.extra.restore.done' }),
           type: poolsNotRestored ? 'error' : 'success',
         })
       );
@@ -710,7 +710,7 @@ const SettingsTab = () => {
         const savedId = savedMessageIdFor(restartSkipped);
         dispatch(
           sendFeedback({
-            message: savedId ? intl.formatMessage({ id: savedId }) : 'Settings saved.',
+            message: intl.formatMessage({ id: savedId || 'settings.actions.saved' }),
             type: 'success',
           })
         );
@@ -759,7 +759,7 @@ const SettingsTab = () => {
         <Flex>
           <AlertIcon />
           <Flex direction="column">
-            <AlertTitle mr="12px">Error</AlertTitle>
+            <AlertTitle mr="12px">{intl.formatMessage({ id: 'common.error' })}</AlertTitle>
             <AlertDescription>
               {(errorQuerySettings || errorQueryPools).message}
             </AlertDescription>

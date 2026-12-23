@@ -12,29 +12,32 @@ import {
   VStack,
   Code,
 } from '@chakra-ui/react';
+import { useIntl } from 'react-intl';
+
 const ModalConnectNode = ({ isOpen, onClose, pass, address }) => {
+  const intl = useIntl();
   return (
     <Modal size="3xl" isOpen={isOpen} onClose={onClose}>
       <ModalOverlay />
       <ModalContent>
-        <ModalHeader>Connect to your Bitcoin Node</ModalHeader>
+        <ModalHeader>{intl.formatMessage({ id: 'node.panel.connect_tooltip' })}</ModalHeader>
         <ModalCloseButton />
         <ModalBody>
           <Text mb={'5'}>
-            Use following data to connect to your Bitcoin node:
+            {intl.formatMessage({ id: 'node.panel.credentials' })}
           </Text>
           <Flex>
             <VStack spacing={2} align="stretch">
-              <Code>Address: {address}</Code>
-              <Code>Username: futurebit</Code>
-              <Code>Password: {pass}</Code>
+              <Code>{intl.formatMessage({ id: 'node.panel.address' })}: {address}</Code>
+              <Code>{intl.formatMessage({ id: 'setup.pool.username_label' })}: futurebit</Code>
+              <Code>{intl.formatMessage({ id: 'signin.password_label' })}: {pass}</Code>
             </VStack>
           </Flex>
         </ModalBody>
 
         <ModalFooter>
           <Button colorScheme="blue" onClick={onClose}>
-            Close
+            {intl.formatMessage({ id: 'update.button.close' })}
           </Button>
         </ModalFooter>
       </ModalContent>

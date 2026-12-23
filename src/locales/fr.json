@@ -1,0 +1,1176 @@
+{
+  "overview": {
+    "title": "Vue d’ensemble d’Apollo",
+    "warning": {
+      "title": "Avertissement",
+      "description": "Impossible de récupérer les données du serveur."
+    },
+    "hashrate": {
+      "title": "Taux de hachage sur 24 h",
+      "chart": {
+        "title": "Indicateurs du mineur"
+      }
+    },
+    "temperatures": {
+      "miner": "Température du mineur",
+      "system": "Température du système",
+      "hardware_errors": "Erreurs matérielles"
+    },
+    "node": {
+      "title": "État du nœud",
+      "pending": "En attente… Veuillez patienter.",
+      "connections": "Connexions",
+      "blocks": "Blocs",
+      "blockchain_size": "Taille de la blockchain"
+    },
+    "system": {
+      "title": "Système",
+      "cpu_usage": "Utilisation du processeur",
+      "memory_usage": "Utilisation de la mémoire",
+      "disk_usage": "Espace utilisé sur le disque système",
+      "cores": "cœurs"
+    },
+    "solo": {
+      "title": "État du minage en solo",
+      "hashrate": "Taux de hachage en solo",
+      "best_share": "Meilleure part en solo",
+      "daily_chance": "Probabilité par jour",
+      "pending": "En attente… Veuillez patienter.",
+      "offline": "Le service de minage en solo est hors ligne.",
+      "unknown": "État du service de minage en solo inconnu.",
+      "start": "Démarrer le pool solo",
+      "state": {
+        "starting": {
+          "title": "Démarrage du pool solo",
+          "description": "Le pool acceptera les connexions dans quelques secondes."
+        },
+        "off": {
+          "title": "Le pool solo est arrêté",
+          "description": "Démarrez le pool pour permettre aux mineurs de se connecter à cet appareil."
+        },
+        "unknown": {
+          "title": "État du pool solo inconnu",
+          "description": "L’appareil n’a pas indiqué si le pool est en marche."
+        },
+        "stopping": {
+          "title": "Arrêt du pool solo",
+          "description": "Tous les mineurs connectés à ce pool vont être déconnectés."
+        }
+      },
+      "hashrate_history": "Historique du taux de hachage en solo"
+    },
+    "metrics": {
+      "no_data": "Aucune donnée pour le moment",
+      "load_error": "Impossible de charger l’historique"
+    }
+  },
+  "node": {
+    "title": {
+      "syncing": "Synchronisation des blocs…",
+      "up_to_date": "Le nœud est à jour",
+      "pre_sync": "Présynchronisation",
+      "last_block": "Dernier bloc il y a {time} min"
+    },
+    "status": {
+      "error": {
+        "title": "Erreur du service du nœud",
+        "description": "Le service du nœud a rencontré une erreur. Vérifiez la configuration du système ou contactez l’assistance."
+      },
+      "unavailable": {
+        "title": "État du nœud indisponible",
+        "description": "Impossible de récupérer l’état du nœud. Réessayez plus tard."
+      },
+      "stopping": {
+        "title": "Arrêt du nœud",
+        "description": "Le nœud s’arrête. Veuillez patienter."
+      },
+      "stop_delay": {
+        "title": "L’arrêt prend plus de temps que prévu",
+        "description": "Le nœud met plus de temps que prévu à s’arrêter. Patientez encore quelques minutes ou vérifiez la connexion."
+      },
+      "starting": {
+        "title": "Démarrage du nœud",
+        "description": "Le nœud démarre. Veuillez patienter."
+      },
+      "start_delay": {
+        "title": "Le démarrage prend plus de temps que prévu",
+        "description": "Le nœud met plus de temps que prévu à démarrer. Patientez encore quelques minutes ou vérifiez la connexion."
+      },
+      "offline": {
+        "title": "Le nœud est hors ligne",
+        "description": "Le nœud est hors ligne. Vous pouvez le démarrer depuis le menu du haut."
+      },
+      "connection_issue": {
+        "title": "Problème de connexion au nœud",
+        "description": "Le nœud est hors ligne alors qu’il devrait être en ligne. Vérifiez la connexion ou essayez de le redémarrer."
+      },
+      "unexpected": {
+        "title": "État inattendu du nœud",
+        "description": "Le nœud reste en ligne malgré la demande d’arrêt. Vérifiez son état ou redémarrez-le."
+      },
+      "online": {
+        "message": "Votre nœud est <strong>en ligne</strong> et fonctionne correctement."
+      },
+      "unknown": {
+        "title": "État du nœud inconnu",
+        "description": "Le système n’a pas encore pu déterminer l’état du service du nœud. Patientez encore quelques minutes."
+      }
+    },
+    "table": {
+      "address": "ADRESSE",
+      "client": "CLIENT",
+      "status": "ÉTAT",
+      "title": "Dernières connexions"
+    },
+    "stats": {
+      "connections": "Connexions",
+      "network_hashrate": "Taux de hachage du réseau",
+      "difficulty": "Difficulté",
+      "blocks": "Blocs",
+      "blockchain_size": "Taille de la blockchain",
+      "remaining_space": "Espace disponible",
+      "last_block": "Minutes depuis le dernier bloc",
+      "node_address": "Adresse locale du nœud",
+      "node_version": "Version du nœud Bitcoin",
+      "configured": "Version configurée : {version}",
+      "percentage_completed": "Progression : {percentage} %",
+      "processing_queue": "Traitement de la file d’attente…",
+      "initializing": "Initialisation…",
+      "synched": "Synchronisation à 100 %",
+      "synching": "Synchronisation à {percentage} %",
+      "details": "Détails",
+      "connect": "Se connecter",
+      "connections_in_out": "Connexions entrantes et sortantes",
+      "in": "Entrantes : {count}",
+      "out": "Sortantes : {count}",
+      "total_connections": "Nombre total de connexions",
+      "verification_progress": "Progression de la vérification",
+      "accepted_shares": "Parts acceptées",
+      "rejected_shares": "Parts rejetées"
+    },
+    "panel": {
+      "connect_tooltip": "Se connecter à votre nœud",
+      "connect_tooltip_loading": "Pour vous connecter à votre nœud, activez d’abord « Autoriser les connexions depuis le réseau local » dans les paramètres, puis attendez que le nœud soit disponible.",
+      "credentials": "Utilisez ces informations pour vous connecter à votre nœud Bitcoin.",
+      "address": "Adresse"
+    },
+    "error": {
+      "unknown": "Erreur inconnue",
+      "stats": "Impossible de récupérer les statistiques du nœud. Erreur : {error}",
+      "connection_refused": "Connexion refusée. Votre nœud est arrêté.",
+      "bad_response": "Réponse incorrecte. Nouvelle tentative dans quelques secondes…",
+      "waiting_response": "En attente de la réponse du nœud…",
+      "starting_up": "Votre nœud démarre…"
+    },
+    "latest_blocks": "Derniers blocs",
+    "block": {
+      "height": "Hauteur",
+      "time": "Heure",
+      "size": "Taille",
+      "txs": "Transactions",
+      "fees": "Frais",
+      "miner": "Mineur"
+    },
+    "storage": {
+      "no-drive": "Aucun SSD détecté. Installez-en un pour que le nœud Bitcoin puisse stocker la blockchain et démarrer.",
+      "not-installed": "Aucun disque installé pour le nœud. L’Apollo III Standard n’intègre pas de nœud Bitcoin. Les fonctions de nœud et de minage en solo sont donc indisponibles.",
+      "unformatted": "Un SSD non formaté a été détecté. Pour activer le nœud, formatez-le dans Paramètres → Options.",
+      "not-mounted": "Le SSD n’est pas monté, ce qui empêche le démarrage du nœud. Essayez de redémarrer l’appareil ou formatez le disque dans Paramètres → Options.",
+      "foreign": "Le dossier du nœud ne se trouve pas sur le SSD. Corrigez son emplacement pour que le nœud puisse démarrer. Le formatage du disque rétablit l’emplacement par défaut.",
+      "low": {
+        "title": "Le disque du nœud est presque plein",
+        "description": "Il ne reste que {free} sur le SSD. La blockchain grossit d’environ 10 Go par mois. Si le disque se remplit, le nœud s’arrêtera jusqu’à ce que vous libériez de l’espace. Libérez de l’espace ou utilisez un disque de plus grande capacité."
+      }
+    },
+    "widget": {
+      "connections": "Connexions du nœud",
+      "current_block": "Bloc actuel du nœud",
+      "blockchain_size": "Taille de la blockchain",
+      "disk_free": "Espace libre sur le disque du nœud"
+    },
+    "stale_data": "données en retard"
+  },
+  "miner": {
+    "title": "Mineur Apollo {hashrate}",
+    "stats": {
+      "hashrate": "Taux de hachage",
+      "power": "Puissance",
+      "efficiency": "Efficacité",
+      "temperature": "Température",
+      "fan_speed": "Vitesse du ventilateur",
+      "voltage": "Intensité",
+      "errors": "Erreurs",
+      "pool_hashrate": "Taux de hachage du pool",
+      "difficulty": "Difficulté",
+      "shares": {
+        "sent": "Parts envoyées",
+        "accepted": "Parts acceptées",
+        "rejected": "Parts rejetées"
+      },
+      "last_share": "Dernière part",
+      "uptime": "Durée de fonctionnement",
+      "mode": "Mode",
+      "fan": {
+        "high": "Seuil haut du ventilateur",
+        "low": "Seuil bas du ventilateur"
+      },
+      "frequency": "Fréquence",
+      "chip_speed": "Vitesse des puces",
+      "boards": {
+        "active": "Cartes actives",
+        "total": "Nombre total de cartes",
+        "average": "Moyenne"
+      },
+      "pools": {
+        "active": "Pools actifs",
+        "total": "Nombre total de pools"
+      },
+      "target_hashrate": "Taux de hachage cible"
+    },
+    "units": {
+      "rpm": "tr/min",
+      "wth": "W/TH",
+      "a": "A",
+      "percent": "%",
+      "n_a": "N/D"
+    },
+    "device_presets": "Préréglages de l’appareil",
+    "show_all_data": "Afficher toutes les données",
+    "boards_averages": "Moyennes des cartes",
+    "total_pools_hashboards": "Total des pools et des cartes de hachage",
+    "hashboards": "Cartes de hachage",
+    "pools": "Pools",
+    "solo_mining": "Pool solo",
+    "enabled": "ACTIVÉ",
+    "auto": "AUTO",
+    "status": {
+      "error": {
+        "title": "Erreur du service de minage",
+        "description": "Le service de minage a rencontré une erreur. Vérifiez la configuration du système ou essayez de redémarrer le mineur depuis le menu du haut."
+      },
+      "unavailable": {
+        "title": "État du mineur indisponible",
+        "description": "Impossible de récupérer l’état du mineur. Réessayez plus tard."
+      },
+      "stopping": {
+        "title": "Arrêt du mineur",
+        "description": "Le mineur s’arrête. Veuillez patienter."
+      },
+      "stop_delay": {
+        "title": "L’arrêt prend plus de temps que prévu",
+        "description": "Le mineur met plus de temps que prévu à s’arrêter. Patientez encore quelques minutes ou vérifiez la connexion."
+      },
+      "starting": {
+        "title": "Démarrage du mineur",
+        "description": "Le mineur démarre. Veuillez patienter."
+      },
+      "start_delay": {
+        "title": "Le démarrage prend plus de temps que prévu",
+        "description": "Le mineur met plus de temps que prévu à démarrer. Patientez encore quelques minutes ou vérifiez la connexion."
+      },
+      "offline": {
+        "tag": "Hors ligne",
+        "title": "Le mineur est hors ligne",
+        "description": "Le mineur est hors ligne. Vous pouvez le démarrer depuis le menu du haut."
+      },
+      "connection_issue": {
+        "title": "Problème de connexion au mineur",
+        "description": "Le mineur est hors ligne alors qu’il devrait être en ligne. Vérifiez la connexion ou essayez de le redémarrer."
+      },
+      "unexpected": {
+        "title": "État inattendu du mineur",
+        "description": "Le mineur reste en ligne malgré la demande d’arrêt. Vérifiez son état ou redémarrez-le."
+      },
+      "online": {
+        "message": "Votre mineur est <strong>en ligne</strong> et fonctionne correctement."
+      },
+      "pending": "En attente",
+      "unknown": {
+        "title": "État du mineur inconnu",
+        "description": "Le système n’a pas encore pu déterminer l’état du service de minage. Patientez encore quelques minutes."
+      }
+    },
+    "hashrate": {
+      "current": "Taux de hachage du mineur",
+      "average": "Moyenne sur 1 h"
+    },
+    "power": {
+      "usage": "Puissance consommée",
+      "watts_per_th": "Watts par TH/s"
+    }
+  },
+  "solo_mining": {
+    "title": "Mineur Apollo {hashrate}",
+    "node_not_synced": {
+      "title": "Nœud non synchronisé",
+      "description": "Attendez la fin de la synchronisation du nœud avant d’utiliser votre pool solo. Vous pouvez suivre sa progression sur la page Nœud."
+    },
+    "banner": {
+      "title": "Minage en solo sur le réseau local",
+      "description": "Pour connecter un mineur Bitcoin de votre réseau local à votre pool solo, indiquez l’URL {address}:3333 et saisissez votre adresse Bitcoin comme nom d’utilisateur.",
+      "connect": "Se connecter"
+    },
+    "stats": {
+      "accepted_shares": "Parts acceptées",
+      "rejected_shares": "Parts rejetées",
+      "last_share": "Dernière part",
+      "uptime": "Durée de fonctionnement",
+      "best_share_ever": "Meilleure part à ce jour",
+      "best_share_session": "Session en cours"
+    },
+    "info": {
+      "title": "Minage en solo",
+      "daily_chance": "Probabilité de trouver un bloc en solo par jour",
+      "per_block_chance": "Probabilité de trouver le prochain bloc",
+      "monthly_chance": "Probabilité de trouver un bloc en solo par mois",
+      "yearly_chance": "Probabilité de trouver un bloc en solo par an",
+      "per_block_chance_title": "Prochain bloc",
+      "monthly_chance_title": "Par mois",
+      "yearly_chance_title": "Par an",
+      "other_chances": "Autres périodes",
+      "users": "Utilisateurs",
+      "workers": "Workers",
+      "idle": "Inactifs"
+    },
+    "users": {
+      "title": "Utilisateurs du pool solo",
+      "waiting": "En attente de la mise à jour des statistiques…",
+      "show_all_data": "Afficher toutes les données",
+      "no_active_workers": "Aucun worker actif",
+      "active": "Actifs"
+    },
+    "status": {
+      "error": {
+        "title": "Erreur du service de minage en solo",
+        "description": "Le service de minage en solo a rencontré une erreur. Vérifiez la configuration du système ou essayez de redémarrer ce service depuis le menu du haut."
+      },
+      "solo_unavailable": {
+        "title": "Service de minage en solo indisponible",
+        "description": "Impossible de récupérer l’état du service de minage en solo. Réessayez plus tard."
+      },
+      "solo_stopping": {
+        "title": "Arrêt du service de minage en solo",
+        "description": "Le service de minage en solo s’arrête. Veuillez patienter."
+      },
+      "solo_stop_delay": {
+        "title": "Arrêt du service de minage en solo plus long que prévu",
+        "description": "Le service de minage en solo met plus de temps que prévu à s’arrêter. Patientez encore quelques minutes ou vérifiez la connexion."
+      },
+      "solo_starting": {
+        "title": "Démarrage du service de minage en solo",
+        "description": "Le service de minage en solo démarre. Veuillez patienter."
+      },
+      "solo_start_delay": {
+        "title": "Démarrage du service de minage en solo plus long que prévu",
+        "description": "Le service de minage en solo met plus de temps que prévu à démarrer. Patientez encore quelques minutes ou vérifiez la connexion."
+      },
+      "solo_offline": {
+        "title": "Le service de minage en solo est hors ligne",
+        "description": "Le service de minage en solo est hors ligne. Vous pouvez le démarrer depuis le menu du haut."
+      },
+      "solo_connection_issue": {
+        "title": "Problème de connexion au service de minage en solo",
+        "description": "Le service de minage en solo est hors ligne alors qu’il devrait être en ligne. Vérifiez la connexion ou essayez de le redémarrer."
+      },
+      "solo_unexpected": {
+        "title": "État inattendu du service de minage en solo",
+        "description": "Le service de minage en solo reste en ligne malgré la demande d’arrêt. Vérifiez son état ou redémarrez-le."
+      },
+      "waiting_share": {
+        "title": "En attente de la première part",
+        "description": "Veuillez patienter jusqu’à la réception de la première part."
+      },
+      "ck_pool_disconnected": {
+        "title": "CK Pool déconnecté",
+        "description": "Vérifiez la connexion à votre nœud et l’état de CK Pool."
+      },
+      "node_not_synced": {
+        "title": "Nœud non synchronisé",
+        "description": "Le minage en solo nécessite un nœud synchronisé. Vérifiez que votre nœud fonctionne correctement."
+      },
+      "online": {
+        "message": "Votre service de minage en solo est <strong>en ligne</strong> et fonctionne correctement."
+      },
+      "solo_unknown": {
+        "title": "État du service de minage en solo inconnu",
+        "description": "Le système n’a pas encore pu déterminer l’état du service de minage en solo. Patientez encore quelques minutes."
+      }
+    }
+  },
+  "system": {
+    "title": "Système Apollo OS",
+    "dashboard": "Tableau de bord",
+    "memory_stats": "Statistiques de la mémoire",
+    "stats": {
+      "architecture": "Architecture",
+      "hostname": "Nom d’hôte",
+      "operating_system": "Système d’exploitation",
+      "system_uptime": "Durée de fonctionnement du système",
+      "active_wifi": "Réseau Wi-Fi actif",
+      "ethernet": "Ethernet",
+      "network_data": "Données réseau",
+      "connected": "Connecté",
+      "disconnected": "Déconnecté",
+      "cpu_usage": "Utilisation du processeur",
+      "memory_usage": "Utilisation de la mémoire",
+      "system_disk_usage": "Espace utilisé sur le disque système",
+      "node_disk_usage": "Espace utilisé sur le disque du nœud",
+      "cores": "cœurs",
+      "copied": "Adresse IP copiée dans le presse-papiers",
+      "copy_failed": "Impossible de copier l’adresse IP",
+      "temperature": "Température",
+      "load_average": "Charge moyenne",
+      "memory_total": "Mémoire totale",
+      "memory_used": "Mémoire utilisée",
+      "memory_available": "Mémoire disponible",
+      "memory_cache": "Mémoire cache",
+      "available": "Disponible"
+    }
+  },
+  "settings": {
+    "title": "Paramètres d’Apollo OS",
+    "actions": {
+      "discard": "Annuler",
+      "save": "Enregistrer",
+      "save_restart": "Enregistrer et relancer",
+      "saving": "Enregistrement…",
+      "save_pool": "Ajouter le pool à la liste",
+      "save_pool_name": "Nom du pool",
+      "save_pool_done": "Le pool « {name} » a été ajouté à votre liste",
+      "saved_miner_stopped": "Paramètres enregistrés. Ils s’appliqueront au prochain démarrage du mineur, actuellement arrêté.",
+      "saved_solo_stopped": "Paramètres enregistrés. Ils s’appliqueront au prochain démarrage du pool solo, actuellement arrêté.",
+      "save_pool_hint": "Les pools enregistrés apparaissent dans la liste ci-dessus et dans la liste des pools de secours.",
+      "saved": "Paramètres enregistrés."
+    },
+    "tabs": {
+      "pools": "Pools",
+      "miner": "Mineur",
+      "solo": "Solo",
+      "node": "Nœud",
+      "system": "Système",
+      "logs": "Journaux",
+      "extra": "Options"
+    },
+    "sections": {
+      "miner": {
+        "title": "Paramètres du mineur",
+        "description": "Configurez votre mineur",
+        "connect": "Se connecter",
+        "modes": {
+          "title": "Modes de minage",
+          "description": "Réglez les paramètres propres à chaque mineur",
+          "apollo_iii_only": "Apollo III uniquement",
+          "usb_only": "Mineurs USB uniquement",
+          "super_eco": {
+            "title": "SUPER ÉCO",
+            "description": "Le mode SUPER ÉCO offre une efficacité encore supérieure au mode ÉCO pour réduire au minimum la consommation et le bruit. Disponible uniquement sur l’Apollo III."
+          },
+          "eco": {
+            "title": "ÉCO",
+            "description": "Le mode ÉCO est le mode basse consommation par défaut. Il offre une très bonne efficacité et un faible niveau sonore pour miner au quotidien sur votre bureau."
+          },
+          "balanced": {
+            "title": "ÉQUILIBRÉ",
+            "description": "Le mode ÉQUILIBRÉ offre un bon compromis entre taux de hachage, efficacité et niveau sonore."
+          },
+          "turbo": {
+            "title": "TURBO",
+            "description": "Le mode TURBO offre le taux de hachage le plus élevé, avec l’efficacité la plus faible. Ce mode est réservé aux utilisateurs expérimentés. Surveillez la température du mineur pour éviter toute surchauffe. Le ventilateur peut devenir bruyant."
+          },
+          "custom": {
+            "title": "PERSONNALISÉ",
+            "description": "Le mode PERSONNALISÉ vous permet de régler la fréquence et la tension. Ce mode est recommandé uniquement aux utilisateurs expérimentés.",
+            "warning": "ATTENTION",
+            "warning_description": "Les préréglages ci-dessus sont optimisés pour l’Apollo et couvrent de nombreux usages. En mode personnalisé, vous risquez d’endommager votre appareil. FutureBit décline toute responsabilité en cas de dommages causés par une fréquence ou une tension excessive.",
+            "power": {
+              "title": "Puissance",
+              "description": "Réglez la puissance de votre mineur ou rétablissez la valeur par défaut.",
+              "min": "Min.",
+              "max": "Max."
+            },
+            "frequency": {
+              "title": "Fréquence",
+              "description": "Réglez la fréquence de votre mineur ou rétablissez la valeur par défaut.",
+              "min": "Min.",
+              "max": "Max."
+            },
+            "hashrate": {
+              "title": "Taux de hachage cible",
+              "description": "Définissez le taux de hachage visé. Plus il est élevé, plus le mineur dégage de chaleur et fait de bruit.",
+              "slider_description": "L’Apollo III utilise des algorithmes avancés pour ajuster la tension et optimiser l’efficacité.",
+              "min": "5 TH/s",
+              "max": "20 TH/s"
+            },
+            "power_warning": "L’alimentation FutureBit APU-200 est limitée à 75 % de puissance. Au-delà, votre système s’éteindra. En continuant, vous acceptez que FutureBit ne couvre aucune demande de garantie au-delà de 75 % de puissance. Vous confirmez aussi que vous utilisez une alimentation ATX externe d’au moins 300 W par appareil et que les DEUX connecteurs à 6 broches sont branchés.",
+            "accept": "J’ai lu et j’accepte"
+          }
+        },
+        "fan": {
+          "title": "Ventilateur du mineur",
+          "description": "Réglez la vitesse du ventilateur ou activez le mode automatique.",
+          "auto": {
+            "description": "Désactivez le mode Auto pour modifier les réglages par défaut."
+          },
+          "low": {
+            "title": "Température de démarrage du ventilateur",
+            "description": "Le ventilateur démarre lorsque la température atteint ce seuil.",
+            "min": "Min.",
+            "max": "Max."
+          },
+          "high": {
+            "title": "Température de passage à la vitesse maximale",
+            "description": "Le ventilateur tourne à sa vitesse maximale lorsque la température atteint ce seuil.",
+            "min": "Min.",
+            "max": "Max."
+          },
+          "target": {
+            "title": "Température cible",
+            "description": "Le ventilateur accélère automatiquement pour maintenir les cartes à cette température. Une température plus basse améliore l’efficacité et augmente le bruit. Une température plus élevée réduit le bruit et l’efficacité.",
+            "min": "40 °C",
+            "max": "80 °C"
+          },
+          "override": {
+            "title": "Commande manuelle du ventilateur",
+            "description": "Faites tourner le ventilateur à vitesse fixe en désactivant le réglage automatique.",
+            "speed": {
+              "title": "Vitesse du ventilateur",
+              "description": "Rapport cyclique fixe. ATTENTION ! Ce réglage désactive la régulation automatique de la température. Une vitesse trop faible peut entraîner une surchauffe des cartes. Réservé aux utilisateurs expérimentés.",
+              "min": "10 %",
+              "max": "100 %"
+            }
+          }
+        },
+        "power_led": {
+          "title": "Voyant d’état en façade",
+          "description": "Allumez ou éteignez le voyant d’état en façade. Le mineur redémarrera pour appliquer ce réglage."
+        }
+      },
+      "node": {
+        "title": "Paramètres du nœud Bitcoin",
+        "description": "Configurez votre nœud Bitcoin",
+        "connect": "Se connecter",
+        "software": {
+          "title": "Logiciel du nœud",
+          "default": "Par défaut"
+        },
+        "tor_mode": {
+          "title": "Mode Tor",
+          "description": "Connectez votre nœud Bitcoin au réseau Tor pour renforcer la sécurité et l’anonymat."
+        },
+        "allow_lan": {
+          "title": "Autoriser les connexions depuis le réseau local",
+          "description": "Autorisez les connexions à votre nœud Bitcoin depuis votre réseau local pour y connecter des portefeuilles et services externes."
+        },
+        "max_connections": "Nombre maximal de connexions",
+        "extra_options": "Options supplémentaires",
+        "node_config": {
+          "title": "Configuration du nœud Bitcoin",
+          "description": "Ajoutez des lignes de configuration au fichier bitcoin.conf. Cette section s’adresse aux utilisateurs expérimentés. Les valeurs saisies ne sont pas vérifiées. Consultez la documentation de Bitcoin Core pour connaître les options valides.",
+          "disallowed": "L’application remplacera ces options non autorisées : {options}"
+        },
+        "solo_mining_warning": "Le minage en solo est activé. Nous vous recommandons de désactiver Tor. Sur ce réseau, les nœuds Bitcoin diffusent les blocs plus lentement, ce qui augmente le risque qu’un bloc devienne orphelin.",
+        "storage_note": "Les paramètres de cet onglet restent enregistrés et s’appliqueront dès qu’un disque sera disponible.",
+        "restart_note": "Le nœud redémarrera pour appliquer ces réglages.",
+        "advanced": {
+          "title": "Paramètres avancés",
+          "description": "Affichez les règles du mempool et la configuration personnalisée du nœud."
+        },
+        "mempool_policy": {
+          "title": "Règles du mempool",
+          "description": "Choisissez les transactions que votre nœud relaie et inclut dans ses modèles de blocs. Les transactions rejetées seront exclues des blocs que vous minez en solo. Chaque option est prioritaire sur le réglage correspondant dans la configuration personnalisée ci-dessous.",
+          "core28": "Réglages par défaut de Core 28",
+          "strict": "Filtres plus stricts",
+          "limit_op_return": {
+            "title": "Limiter les données OP_RETURN à 80 octets",
+            "description": "Ne relayez et ne minez que les transactions dont les sorties OP_RETURN totalisent au maximum 83 octets (datacarriersize=83), la limite en vigueur avant Core 30."
+          },
+          "legacy_min_fees": {
+            "title": "Frais minimaux de 1 sat/vB",
+            "description": "Ne relayez et ne minez que les transactions payant au moins 1 sat/vB. Exigez une hausse d’au moins 1 sat/vB pour tout remplacement. Ces réglages reprennent les valeurs par défaut antérieures à Core 30 (minrelaytxfee, incrementalrelayfee et blockmintxfee à 0.00001)."
+          },
+          "reject_op_return": {
+            "title": "Rejeter toutes les données OP_RETURN",
+            "description": "Ne relayez et ne minez aucune transaction comportant des sorties de données OP_RETURN (datacarrier=0)."
+          },
+          "reject_bare_multisig": {
+            "title": "Rejeter les sorties multisignatures nues",
+            "description": "Ne relayez et ne minez aucune transaction créant des sorties multisignatures nues (permitbaremultisig=0)."
+          }
+        }
+      },
+      "system": {
+        "title": "Paramètres système",
+        "description": "Configurez votre système",
+        "temperature_unit": "Unité de température",
+        "temperature_description": "Choisissez l’unité souhaitée",
+        "power_led": "Voyant d’alimentation",
+        "api_access": "Accès à l’API",
+        "custom_approval": "Approbation personnalisée",
+        "wifi": {
+          "title": "Paramètres Wi-Fi",
+          "description": "Configurez votre connexion Wi-Fi",
+          "scan": {
+            "title": "Rechercher des réseaux Wi-Fi",
+            "description": "Lancez la recherche de réseaux Wi-Fi disponibles. Sélectionnez un nom de réseau (SSID) et entrez votre mot de passe Wi-Fi. Le bouton de déconnexion supprime toutes les connexions Wi-Fi enregistrées. En cas de difficulté, configurez sur votre routeur un réseau 2,4 GHz avec un SSID distinct et le mode de sécurité WPA2 uniquement.",
+            "button": "RECHERCHER"
+          }
+        },
+        "password": {
+          "title": "Écran de verrouillage",
+          "description": "Modifiez le mot de passe d’accès au tableau de bord",
+          "password": "Mot de passe",
+          "verify_password": "Confirmer le mot de passe",
+          "password_placeholder": "Mot de passe de l’écran de verrouillage",
+          "verify_password_placeholder": "Confirmez le mot de passe de l’écran de verrouillage",
+          "show": "Afficher",
+          "hide": "Masquer",
+          "error": {
+            "required": "Le mot de passe doit contenir au moins 8 caractères",
+            "match": "Les mots de passe doivent être identiques"
+          }
+        },
+        "sidebar": {
+          "left": {
+            "visibility": "Afficher la barre latérale gauche",
+            "extended": "Déployer la barre latérale gauche"
+          },
+          "right": {
+            "visibility": "Afficher la barre latérale droite"
+          }
+        },
+        "logs": {
+          "title": "Journaux système",
+          "description": "Consultez et suivez les journaux des différents composants du système."
+        },
+        "timezone": {
+          "title": "Fuseau horaire",
+          "description": "Le fuseau horaire de l’appareil détermine les heures affichées dans les journaux et les graphiques. Vérifiez qu’il est correct.",
+          "current": "Fuseau horaire de l’appareil : {timezone}. Heure locale : {time}",
+          "use_browser": "Utiliser le fuseau horaire du navigateur ({timezone})",
+          "reboot_needed": "Le fuseau horaire est défini. Les services déjà lancés utilisent encore l’ancien fuseau dans leurs journaux. Redémarrez le système pour appliquer le nouveau fuseau partout.",
+          "reboot_now": "Redémarrer maintenant",
+          "reboot_confirm": "Oui, redémarrer",
+          "reboot_cancel": "Plus tard",
+          "rebooting": "Redémarrage du système en cours. Comptez environ une minute."
+        }
+      },
+      "extra": {
+        "backup": {
+          "title": "Sauvegarder les paramètres",
+          "description": "Créez un fichier de sauvegarde des paramètres du tableau de bord, du mineur et des pools.",
+          "button": "SAUVEGARDER"
+        },
+        "restore": {
+          "title": "Restaurer les paramètres",
+          "description": "Restaurez tous les paramètres à partir d’un fichier de sauvegarde.",
+          "button": "RESTAURER",
+          "drop": "Déposez le fichier de sauvegarde ici",
+          "choose": "Faites glisser un fichier de sauvegarde ici ou cliquez pour le sélectionner.",
+          "ready": "Vous pouvez maintenant restaurer vos paramètres.",
+          "action": "Restaurer",
+          "done": "Paramètres restaurés. Redémarrez votre mineur et votre nœud.",
+          "partial": "Paramètres restaurés. Nombre de pools enregistrés qui n’ont pas pu être restaurés : {count}. Redémarrez votre mineur et votre nœud."
+        },
+        "format": {
+          "title": "Formater le SSD du nœud",
+          "description": "Cet outil vous permet de formater et de configurer le SSD NVMe de votre nœud.",
+          "button": "FORMATER"
+        }
+      },
+      "pool": {
+        "title": "Paramètres des pools",
+        "description": "Configurez les pools de votre mineur",
+        "select_pool": "Sélectionner un pool",
+        "learn_more": "En savoir plus sur ce pool",
+        "url": {
+          "title": "URL",
+          "placeholder": "stratum.slushpool.com:3333"
+        },
+        "username": {
+          "title": "Nom d’utilisateur",
+          "placeholder": "futurebit.worker"
+        },
+        "password": {
+          "title": "Mot de passe",
+          "placeholder": "x"
+        },
+        "backup": {
+          "title": "Pool de secours",
+          "description": "Si le pool principal devient inaccessible, le mineur bascule sur ce pool de secours.",
+          "apollo_iii_only": "Apollo III uniquement"
+        }
+      },
+      "solo": {
+        "title": "Paramètres du minage en solo",
+        "description": "Minez directement sur votre nœud Bitcoin",
+        "mining_mode": "Minage en solo",
+        "mining_mode_description": "Activez le minage en solo pour miner directement sur votre propre nœud Bitcoin. Le nœud redémarrera pour appliquer ce réglage.",
+        "wallet_info": "Saisissez l’adresse de votre portefeuille pour recevoir vos gains de minage en solo. Si vous trouvez un bloc, la totalité de la récompense sera versée à cette adresse. N’utilisez JAMAIS l’adresse d’une plateforme d’échange. Utilisez uniquement une adresse Bitcoin dont vous avez le contrôle exclusif. Si vous avez reçu une FutureBit Satscard avec votre appareil, approchez-la d’un téléphone compatible NFC pour afficher l’adresse de paiement, puis copiez-la et collez-la ci-dessous.",
+        "wallet_address": "Adresse du portefeuille",
+        "wallet_placeholder": "Adresse Bitcoin de paiement",
+        "tor_warning": "Tor est activé. Nous vous recommandons de le désactiver pour le minage en solo. Sur le réseau Tor, les nœuds Bitcoin diffusent les blocs plus lentement, ce qui augmente le risque qu’un bloc devienne orphelin.",
+        "cannot_enable": "Impossible d’activer le minage en solo",
+        "node_not_synced": "Votre nœud Bitcoin est arrêté ou n’a pas fini de se synchroniser. Attendez la fin de la synchronisation pour activer le minage en solo.",
+        "btc_signature": "Signature BTC",
+        "btc_signature_placeholder": "VotreNom",
+        "btc_signature_info": "Cette signature sera visible dans le bloc si vous en trouvez un en solo. Vous pouvez conserver la valeur par défaut ou laisser un message ou une signature que tout le monde pourra voir.",
+        "startdiff": "Difficulté initiale",
+        "startdiff_info": "Réglez la difficulté initiale pour les mineurs qui se connectent au pool solo. Ce réglage est utile si le taux de hachage est très faible ou très élevé.",
+        "mindiff": "Difficulté minimale",
+        "mindiff_info": "Augmentez ce seuil pour empêcher la difficulté variable de descendre en dessous. Cela permet de limiter le nombre de parts par seconde en cas de location de puissance de calcul ou de taux de hachage élevé.",
+        "info_label": "Plus d’informations sur {field}",
+        "invalid_address": "Saisissez une adresse Bitcoin valide",
+        "incompatible_address": "Attention ! Les adresses Bitcoin P2WSH et P2TR ne sont pas prises en charge pour le minage en solo. Saisissez une autre adresse Bitcoin."
+      }
+    }
+  },
+  "block_found": {
+    "congratulations": "FÉLICITATIONS !",
+    "message": "Votre mineur a trouvé un bloc Bitcoin !",
+    "description": "C’est un exploit dans le monde du minage de Bitcoin. Vous avez miné un bloc entier et gagné la totalité de la récompense !",
+    "reset": {
+      "title": "Réinitialiser l’alerte de bloc trouvé",
+      "description": "La notification de bloc trouvé a été effacée. Le minage en solo redémarre pour enregistrer votre prochain record de difficulté.",
+      "error": "Impossible de réinitialiser l’alerte de bloc trouvé. Erreur : {error}",
+      "loading": "Réinitialisation…",
+      "button": "Confirmer et réinitialiser"
+    }
+  },
+  "status_transition": {
+    "miner": {
+      "stopping": {
+        "title": "Arrêt du mineur",
+        "description": "Le mineur s’arrête. Veuillez patienter."
+      },
+      "starting": {
+        "title": "Démarrage du mineur",
+        "description": "Le mineur démarre. Veuillez patienter."
+      },
+      "online": {
+        "title": "Le mineur est en ligne",
+        "description": "Le mineur est en ligne et fonctionne correctement."
+      },
+      "offline": {
+        "title": "Le mineur est hors ligne",
+        "description": "Le mineur s’est arrêté correctement."
+      }
+    },
+    "node": {
+      "stopping": {
+        "title": "Arrêt du nœud",
+        "description": "Le nœud s’arrête. Veuillez patienter."
+      },
+      "starting": {
+        "title": "Démarrage du nœud",
+        "description": "Le nœud démarre. Veuillez patienter."
+      },
+      "online": {
+        "title": "Le nœud est en ligne",
+        "description": "Le nœud est en ligne et fonctionne correctement."
+      },
+      "offline": {
+        "title": "Le nœud est hors ligne",
+        "description": "Le nœud s’est arrêté correctement."
+      }
+    },
+    "solo": {
+      "stopping": {
+        "title": "Arrêt du service de minage en solo",
+        "description": "Le service de minage en solo s’arrête. Veuillez patienter."
+      },
+      "starting": {
+        "title": "Démarrage du service de minage en solo",
+        "description": "Le service de minage en solo démarre. Veuillez patienter."
+      },
+      "online": {
+        "title": "Le service de minage en solo est en ligne",
+        "description": "Le service de minage en solo est en ligne et fonctionne correctement."
+      },
+      "offline": {
+        "title": "Le service de minage en solo est hors ligne",
+        "description": "Le service de minage en solo s’est arrêté correctement."
+      }
+    }
+  },
+  "routes": {
+    "overview": "Vue d’ensemble",
+    "miner": "Mineur",
+    "soloMining": "Pool solo",
+    "node": "Nœud",
+    "system": "Système",
+    "settings": "Paramètres"
+  },
+  "signin": {
+    "title": "Bienvenue dans Apollo OS 2",
+    "heading": "Connexion",
+    "description": "Saisissez votre mot de passe pour vous connecter.",
+    "password_label": "Mot de passe",
+    "password_placeholder": "8 caractères minimum",
+    "button": "Se connecter",
+    "invalid_password": "Mot de passe incorrect",
+    "error": "Une erreur est survenue"
+  },
+  "setup": {
+    "welcome": {
+      "title": "Un nœud. Un mineur. Une personne.",
+      "subtitle": "Bienvenue.",
+      "button": "Démarrer la configuration"
+    },
+    "password": {
+      "title": "Définissez le mot de passe de verrouillage et du système",
+      "password_label": "Mot de passe",
+      "password_placeholder": "8 caractères minimum",
+      "verify_label": "Confirmer le mot de passe",
+      "verify_placeholder": "Confirmez votre mot de passe",
+      "required": "Tous les champs sont obligatoires",
+      "too_short": "Le mot de passe doit contenir au moins 8 caractères",
+      "mismatch": "Les mots de passe ne correspondent pas"
+    },
+    "mining_type": {
+      "title": "Choisissez votre mode de minage",
+      "solo_warning": {
+        "title": "Le minage en solo nécessite un nœud synchronisé",
+        "description": "Vous pouvez configurer le minage en solo dès maintenant. Le minage commencera une fois votre nœud entièrement synchronisé."
+      },
+      "solo": {
+        "title": "Minage en solo",
+        "description": "Vous êtes en concurrence avec tout le réseau pour trouver un bloc Bitcoin et en toucher toute la récompense en BTC. Tant que vous ne trouvez pas de bloc, vous ne recevez rien. Les chances de réussite sont faibles, d’où le surnom de « minage à la loterie ». C’est le mode de minage qui décentralise le plus le réseau Bitcoin. Avec des millions de mineurs en solo, des blocs seraient trouvés en solo chaque jour et Bitcoin resterait à l’abri de la censure !"
+      },
+      "pool": {
+        "title": "Minage en pool",
+        "description": "Vous associez votre puissance de calcul à celle d’autres mineurs dans un pool pour trouver un bloc. À chaque bloc trouvé, le pool répartit la récompense au prorata de la puissance fournie par chacun. Vous accumulez ainsi des satoshis chaque jour. C’est le mode de minage le moins décentralisé, car le pool contrôle la création des blocs. La plupart des pools imposent un seuil de paiement. Il faut parfois plusieurs mois de minage pour l’atteindre."
+      },
+      "disclaimer": {
+        "title": "Avertissement juridique sur le minage en solo",
+        "part1": "L’Apollo II offre des fonctionnalités avancées de minage en solo. Vous pouvez notamment lancer votre propre pool solo Stratum d’un simple clic dans l’interface. Ces fonctions ont été conçues pour leur simplicité et leur efficacité. Le minage en solo comporte toutefois des risques que vous devez connaître. Il est particulièrement sensible aux conditions du réseau. La congestion du réseau Bitcoin, la latence et le débit montant peuvent compromettre la transmission d’un bloc miné en solo au réseau Bitcoin.",
+        "part2": "Du fait de la décentralisation du réseau Bitcoin et de la concurrence entre mineurs, un bloc que vous minez peut devenir orphelin et être rejeté par le réseau, en particulier lorsque la latence est élevée ou le débit insuffisant. FutureBit a conçu l’Apollo II pour limiter ces risques au niveau de l’appareil. Le résultat du minage en solo dépend aussi de facteurs qui échappent à notre contrôle.",
+        "part3": "En utilisant l’Apollo II pour miner en solo, vous reconnaissez et acceptez que FutureBit ne soit pas responsable des blocs perdus ou devenus orphelins en raison de problèmes matériels, de problèmes logiciels ou des conditions du réseau, notamment la latence et la stabilité de la connexion. FutureBit décline toute responsabilité pour les pertes ou dommages liés au minage en solo. Vous minez en solo à vos propres risques. Pour des performances optimales, nous vous recommandons une connexion Ethernet stable et à haut débit.",
+        "accept": "Accepter",
+        "cancel": "Annuler"
+      }
+    },
+    "wallet": {
+      "title": "Indiquez l’adresse de votre portefeuille",
+      "description": "Saisissez l’adresse de votre portefeuille pour recevoir vos gains de minage en solo. Si vous trouvez un bloc, la totalité de la récompense sera versée à cette adresse. N’utilisez JAMAIS l’adresse d’une plateforme d’échange. Utilisez uniquement une adresse Bitcoin dont vous avez le contrôle exclusif. Si vous avez reçu une FutureBit Satscard avec votre appareil, approchez-la d’un téléphone compatible NFC pour afficher l’adresse de paiement, puis copiez-la et collez-la ci-dessous. Le minage en solo ne commencera qu’une fois votre nœud entièrement synchronisé, ce qui peut prendre plusieurs jours.",
+      "address_label": "Adresse du portefeuille",
+      "address_placeholder": "Adresse Bitcoin de paiement",
+      "error": {
+        "invalid_address": "Saisissez une adresse Bitcoin valide",
+        "incompatible_address": "Les adresses Bitcoin P2WSH et P2TR ne sont pas prises en charge pour le minage en solo"
+      }
+    },
+    "pool": {
+      "title": "Configurez votre pool de minage",
+      "select_label": "Sélectionner un pool",
+      "url_label": "URL",
+      "url_placeholder": "stratum+tcp://ss.antpool.com:3333",
+      "username_label": "Nom d’utilisateur",
+      "username_placeholder": "futurebit.worker1",
+      "password_label": "Mot de passe",
+      "password_placeholder": "x",
+      "custom": "Configurer un pool personnalisé",
+      "invalid_url": "URL du pool non valide"
+    },
+    "complete": {
+      "title": "Configuration terminée !",
+      "subtitle": "Vous pouvez commencer à miner du bitcoin !",
+      "button": "Démarrer le minage",
+      "button_solo": "Démarrer le Solo Node",
+      "warming_up": "Mise en route…"
+    },
+    "common": {
+      "previous": "Précédent",
+      "next": "Suivant"
+    },
+    "error": "Une erreur est survenue pendant la configuration"
+  },
+  "footer": {
+    "support": "Assistance",
+    "shop": "Boutique",
+    "website": "Site web",
+    "made_with_love": "Apollo OS v{version} conçu avec amour par",
+    "futurebit": "FutureBit"
+  },
+  "utils": {
+    "units": {
+      "trillions": "billions",
+      "billions": "milliards",
+      "millions": "millions",
+      "units": "unités"
+    },
+    "about": "Environ"
+  },
+  "action": {
+    "miner": {
+      "stop": {
+        "title": "Arrêt du mineur",
+        "description": "Votre mineur s’arrêtera dans quelques secondes."
+      },
+      "start": {
+        "title": "Démarrage du mineur",
+        "description": "Votre mineur sera bientôt disponible. Veuillez patienter."
+      },
+      "restart": {
+        "title": "Redémarrage du mineur",
+        "description": "Votre mineur sera bientôt disponible. Veuillez patienter."
+      }
+    },
+    "node": {
+      "stop": {
+        "title": "Arrêt du nœud Bitcoin",
+        "description": "Votre nœud s’arrêtera dans quelques secondes."
+      },
+      "start": {
+        "title": "Démarrage du nœud Bitcoin",
+        "description": "Votre nœud sera bientôt disponible. Veuillez patienter."
+      }
+    },
+    "solo": {
+      "stop": {
+        "title": "Arrêt du pool solo",
+        "description": "Votre pool solo s’arrêtera dans quelques secondes."
+      },
+      "start": {
+        "title": "Démarrage du pool solo",
+        "description": "Votre pool solo sera bientôt disponible. Veuillez patienter."
+      },
+      "restart": {
+        "title": "Redémarrage du pool solo",
+        "description": "Votre pool solo sera bientôt disponible. Veuillez patienter."
+      }
+    },
+    "system": {
+      "reboot": {
+        "title": "Redémarrage du système",
+        "description": "Votre système redémarre. Attendez au moins 1 minute avant de consulter à nouveau les statistiques."
+      },
+      "shutdown": {
+        "title": "Arrêt du système",
+        "description": "Votre système s’arrête. Vous devrez le rallumer manuellement. À bientôt !"
+      }
+    }
+  },
+  "system_action": {
+    "cancel": "Annuler",
+    "reboot": {
+      "confirm_title": "Redémarrer le système",
+      "confirm_description": "Voulez-vous vraiment redémarrer le système ? Tous les services seront temporairement indisponibles.",
+      "loading_title": "Redémarrage du système",
+      "loading_description": "Veuillez patienter pendant le redémarrage du système. Comptez environ {seconds} secondes.",
+      "button": "Redémarrer"
+    },
+    "shutdown": {
+      "confirm_title": "Éteindre le système",
+      "confirm_description": "Voulez-vous vraiment éteindre le système ? Vous devrez rallumer l’appareil manuellement.",
+      "loading_title": "Arrêt en cours",
+      "loading_description": "Le système s’arrête. Patientez {seconds} secondes.",
+      "complete_title": "À bientôt !",
+      "complete_description": "Le système est éteint. Vous pouvez débrancher l’alimentation en toute sécurité.",
+      "button": "Éteindre"
+    }
+  },
+  "backend_offline": {
+    "title": "Service API hors ligne",
+    "description": "Impossible de joindre le service API d’Apollo. Vérifiez que le service fonctionne et que votre appareil se trouve sur le même réseau que l’Apollo.",
+    "reconnecting": "Tentative de reconnexion…",
+    "troubleshooting": "Dépannage",
+    "tip_service": "Vérifiez que le service API d’Apollo fonctionne",
+    "tip_network": "Vérifiez que votre appareil est connecté au réseau local",
+    "tip_reboot": "Essayez de redémarrer votre appareil",
+    "retry": "Réessayer maintenant",
+    "retrying": "Nouvelle tentative…"
+  },
+  "device_starting": {
+    "title": "Démarrage en cours",
+    "description": "Votre Apollo démarre. Cette page s’actualisera automatiquement dès qu’il sera prêt."
+  },
+  "service_error": {
+    "miner": {
+      "start": "Impossible de démarrer le mineur.",
+      "stop": "Impossible d’arrêter le mineur.",
+      "restart": "Impossible de redémarrer le mineur."
+    },
+    "node": {
+      "start": "Impossible de démarrer le nœud Bitcoin.",
+      "stop": "Impossible d’arrêter le nœud Bitcoin.",
+      "restart": "Impossible de redémarrer le nœud Bitcoin."
+    },
+    "solo": {
+      "start": "Impossible de démarrer le pool solo.",
+      "stop": "Impossible d’arrêter le pool solo.",
+      "restart": "Impossible de redémarrer le pool solo."
+    }
+  },
+  "update": {
+    "title": {
+      "check_failed": "Impossible de rechercher des mises à jour",
+      "available": "La nouvelle version v{version} est disponible !",
+      "current": "Aucune mise à jour disponible pour la version v{version}"
+    },
+    "description": {
+      "check_failed": "Impossible de déterminer la dernière version disponible. Fermez cette fenêtre et réessayez.",
+      "available": "Installez la dernière version pour profiter des nouvelles fonctionnalités et des correctifs. La mise à jour peut prendre de 15 à 30 minutes. Le système redémarrera ensuite. N’éteignez SURTOUT PAS l’appareil avant la fin du redémarrage. Une fois le système redémarré, fermez ou actualisez cette page.",
+      "current": "La version installée est identique ou supérieure à la dernière version publiée."
+    },
+    "status": {
+      "updating": "Mise à jour… {progress} %",
+      "done": "Terminé !",
+      "error": "Erreur : {error}"
+    },
+    "error": {
+      "start_failed": "Une erreur est survenue pendant la mise à jour",
+      "stopped": "La mise à jour a été interrompue. L’appareil n’a pas été mis à jour. Consultez les journaux."
+    },
+    "button": {
+      "update": "Mettre à jour",
+      "hide": "Masquer",
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "reload": "Recharger l’application",
+      "retry": "Réessayer"
+    }
+  },
+  "format": {
+    "navbar": {
+      "running": "Formatage… {progress} %",
+      "success": "Formatage terminé",
+      "failed": "Échec du formatage"
+    },
+    "toast": {
+      "started": "Début du formatage du disque…",
+      "startFailed": "Impossible de lancer le formatage",
+      "success": "Formatage terminé ! Votre système est prêt.",
+      "failedErased": "Le formatage a échoué après l’effacement du disque. Le nœud ne pourra démarrer qu’une fois le formatage terminé. Consultez les journaux et réessayez.",
+      "failedUntouched": "Le formatage a échoué. Le disque est resté intact. Consultez les journaux avant de réessayer.",
+      "incomplete": "Le formatage n’a pas abouti. Consultez les journaux avant de réessayer."
+    },
+    "dialog": {
+      "confirm": "Formater le SSD du nœud ? Toutes les données de ce disque seront effacées.",
+      "running": "Le formatage du SSD prend quelques minutes. Le nœud redémarrera automatiquement une fois le formatage terminé.",
+      "loading": "Formatage en cours",
+      "action": "Oui, formater"
+    }
+  },
+  "page_title": {
+    "overview": "Vue d’ensemble",
+    "miner": "Mineur",
+    "node": "Nœud",
+    "system": "Système",
+    "settings": "Paramètres",
+    "solo_mining": "Minage en solo",
+    "apps": "Applications",
+    "signout": "Déconnexion",
+    "signin": "Connexion",
+    "setup": "Configuration",
+    "not_found": "Page introuvable",
+    "default": "Apollo",
+    "node_syncing": "Synchronisation"
+  },
+  "wifi": {
+    "connectedTo": "Connecté à « {ssid} »",
+    "notConnected": "Non connecté",
+    "notConnected.hint": "Sélectionnez un réseau ci-dessous pour vous y connecter",
+    "available": "Réseaux disponibles",
+    "saved": "Réseaux enregistrés",
+    "noNetworks": "Aucun réseau trouvé",
+    "noAdapter": "Cet appareil ne dispose pas d’adaptateur Wi-Fi",
+    "adapter": {
+      "label": "Adaptateur",
+      "builtin": "intégré",
+      "usb": "USB"
+    },
+    "network": {
+      "hidden": "Réseau masqué",
+      "saved": "enregistré",
+      "active": "Connecté",
+      "hiddenHint": "nom requis"
+    },
+    "security": {
+      "open": "ouvert"
+    },
+    "status": {
+      "connecting": "Connexion en cours…"
+    },
+    "action": {
+      "connect": "Se connecter",
+      "disconnect": "Se déconnecter",
+      "forget": "Oublier",
+      "refresh": "Actualiser",
+      "cancel": "Annuler",
+      "addHidden": "+ Rejoindre un réseau masqué…",
+      "scan": "Rechercher des réseaux"
+    },
+    "password": {
+      "title": "Se connecter à « {ssid} »",
+      "label": "Mot de passe",
+      "placeholder": "Mot de passe du réseau",
+      "show": "Afficher",
+      "hide": "Masquer",
+      "ssidLabel": "Nom du réseau",
+      "ssidPlaceholder": "Nom exact du réseau masqué",
+      "isHidden": "Ce réseau ne diffuse pas son nom",
+      "replacing": "Ce réseau est enregistré. Tout mot de passe saisi ici remplacera le mot de passe enregistré.",
+      "required": "Saisissez le mot de passe du réseau"
+    },
+    "confirm": {
+      "disconnect": {
+        "title": "Se déconnecter de « {ssid} » ?",
+        "body": "L’appareil se déconnectera de ce réseau. Le mot de passe restera enregistré pour que vous puissiez vous reconnecter sans le saisir à nouveau."
+      },
+      "forget": {
+        "title": "Oublier « {ssid} » ?",
+        "body": "Le mot de passe enregistré sera supprimé. Vous devrez le saisir à nouveau pour vous reconnecter à ce réseau."
+      },
+      "selfLockout": "Vous accédez à cette page par ce réseau. Si vous continuez, vous perdrez l’accès à l’appareil et devrez peut-être intervenir directement sur place pour le rétablir."
+    },
+    "toast": {
+      "connected": "Connecté à « {ssid} »"
+    },
+    "error": {
+      "failed": "Impossible de se connecter au réseau",
+      "ssid-not-found": "Ce réseau est hors de portée",
+      "activation-failed": "Échec de la connexion. Vérifiez le mot de passe et réessayez.",
+      "bad-passphrase": "Mot de passe incorrect",
+      "timeout": "Le réseau a mis trop de temps à répondre",
+      "not-confirmed": "La connexion au réseau n’a pas abouti",
+      "no-ip-address": "Connexion établie, mais aucune adresse IP n’a été attribuée",
+      "not-authorized": "Vous n’avez pas l’autorisation de modifier le réseau",
+      "no-wifi-interface": "Aucun adaptateur Wi-Fi disponible",
+      "not-a-wifi-interface": "Cet adaptateur n’est pas un adaptateur Wi-Fi",
+      "not-a-wifi-profile": "Ce réseau enregistré n’est pas un réseau Wi-Fi",
+      "disconnect-failed": "Impossible de se déconnecter du réseau",
+      "forget-failed": "Impossible de supprimer le réseau enregistré",
+      "unreachable": "Aucune réponse. L’appareil a peut-être rejoint l’autre réseau. Rechargez cette page à sa nouvelle adresse."
+    },
+    "scan": {
+      "hint": "La recherche active la radio Wi-Fi et prend quelques secondes."
+    },
+    "band": "{band} GHz",
+    "band.auto": "Auto"
+  },
+  "chart": {
+    "interval": {
+      "6hours": "6 dernières heures",
+      "24hours": "24 dernières heures",
+      "30days": "30 derniers jours"
+    }
+  },
+  "common": {
+    "error": "Erreur",
+    "now": "Maintenant"
+  },
+  "logs": {
+    "miner": "Mineur Bitcoin",
+    "node": "Nœud Bitcoin",
+    "select": "Journal à afficher",
+    "lines": "Lignes",
+    "line_count": "Nombre de lignes à afficher",
+    "auto_refresh": "Actualisation automatique",
+    "refresh": "Actualiser les journaux",
+    "copy": "Copier les journaux",
+    "copied": "Copié !",
+    "error": "Erreur lors du chargement des journaux : {error}",
+    "empty": "Aucun journal à afficher",
+    "last_updated": "Dernière actualisation : {timestamp}"
+  }
+}

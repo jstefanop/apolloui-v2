@@ -47,9 +47,9 @@ export default function Footer() {
           </Link>
         </Text>
       </Text>
-      <Flex alignItems="center" gap="20px">
+      <Flex alignItems="center" justifyContent="center" flexWrap="wrap" gap="20px">
         <LanguageSelector />
-        <List display="flex">
+        <List display="flex" flexWrap="wrap" justifyContent="center">
           {config.footerLinks.map((item, index) => {
             return (
               <ListItem

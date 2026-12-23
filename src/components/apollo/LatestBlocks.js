@@ -13,6 +13,7 @@ import {
   Tooltip,
 } from '@chakra-ui/react';
 import { useEffect, useState, useRef } from 'react';
+import { FormattedMessage } from 'react-intl';
 import { useQuery } from '@apollo/client';
 import moment from 'moment';
 import Confetti from '../UI/Confetti';
@@ -224,7 +225,7 @@ const LatestBlocks = () => {
     return (
       <Alert status="warning" borderRadius="10px" mb="5">
         <AlertIcon />
-        <AlertTitle>Error</AlertTitle>
+        <AlertTitle><FormattedMessage id="common.error" /></AlertTitle>
         <AlertDescription>
           {errorMessage || 'Failed to fetch blocks. Trying again in 1 minute.'}
         </AlertDescription>

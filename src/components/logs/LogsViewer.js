@@ -18,6 +18,7 @@ import {
   Flex,
   Text,
 } from '@chakra-ui/react';
+import { useIntl } from 'react-intl';
 import { useLazyQuery } from '@apollo/client';
 import { useDispatch, useSelector } from 'react-redux';
 import { LOGS_READ_QUERY } from '../../graphql/logs';
@@ -29,9 +30,9 @@ import { useDeviceType } from '../../contexts/DeviceConfigContext';
 
 export const LOG_TYPES = [
   { value: 'CKPOOL', label: 'Apollo Solo' },
-  { value: 'MINER', label: 'Bitcoin Miner' },
-  { value: 'NODE', label: 'Bitcoin Node' },
-  { value: 'SYSLOG', label: 'System' },
+  { value: 'MINER', labelId: 'logs.miner' },
+  { value: 'NODE', labelId: 'logs.node' },
+  { value: 'SYSLOG', labelId: 'routes.system' },
 ];
 
 const LogsViewer = ({ 
@@ -42,6 +43,7 @@ const LogsViewer = ({
   showHeader = true,
   height = '400px'
 }) => {
+  const intl = useIntl();
   const deviceType = useDeviceType();
   
   // Filter log types based on device type
@@ -168,7 +170,7 @@ const LogsViewer = ({
     <Box>
       {showHeader && (
         <Flex mb={4} gap={2} flexWrap="wrap">
-          <Tooltip label="Log to display">
+          <Tooltip label={intl.formatMessage({ id: 'logs.select' })}>
             <Select
               value={logType}
               onChange={(e) => setLogType(e.target.value)}
@@ -177,13 +179,13 @@ const LogsViewer = ({
             >
               {availableLogTypes.map((type) => (
                 <option key={type.value} value={type.value}>
-                  {type.label}
+                  {type.labelId ? intl.formatMessage({ id: type.labelId }) : type.label}
                 </option>
               ))}
             </Select>
           </Tooltip>
 
-          <Tooltip label="Number of lines to display">
+          <Tooltip label={intl.formatMessage({ id: 'logs.line_count' })}>
             <NumberInput
               min={10}
               max={1000}
@@ -194,7 +196,7 @@ const LogsViewer = ({
               mr={2}
             >
               <NumberInputField
-                placeholder="Lines"
+                placeholder={intl.formatMessage({ id: 'logs.lines' })}
                 color={inputTextColor}
                 _placeholder={{
                   color: placeholderColor,
@@ -209,7 +211,7 @@ const LogsViewer = ({
 
           <FormControl display="flex" alignItems="center" width="auto">
             <FormLabel htmlFor="auto-refresh" mb="0" mr={2}>
-              Auto-refresh
+              {intl.formatMessage({ id: 'logs.auto_refresh' })}
             </FormLabel>
             <Switch
               id="auto-refresh"
@@ -218,20 +220,20 @@ const LogsViewer = ({
             />
           </FormControl>
 
-          <Tooltip label="Refresh logs now">
+          <Tooltip label={intl.formatMessage({ id: 'logs.refresh' })}>
             <IconButton
               icon={isLoadingLogs ? <Spinner size="sm" /> : <MdRefresh />}
               onClick={fetchLogs}
               isLoading={isLoadingLogs}
-              aria-label="Refresh logs"
+              aria-label={intl.formatMessage({ id: 'logs.refresh' })}
             />
           </Tooltip>
 
-          <Tooltip label={copied ? 'Copied!' : 'Copy logs'}>
+          <Tooltip label={intl.formatMessage({ id: copied ? 'logs.copied' : 'logs.copy' })}>
             <IconButton
               icon={<MdContentCopy />}
               onClick={handleCopyLogs}
-              aria-label="Copy logs"
+              aria-label={intl.formatMessage({ id: 'logs.copy' })}
               ml="auto"
             />
           </Tooltip>
@@ -255,7 +257,7 @@ const LogsViewer = ({
         )}
 
         {error && (
-          <Text color="red.500">Error loading logs: {error.message}</Text>
+          <Text color="red.500">{intl.formatMessage({ id: 'logs.error' }, { error: error.message })}</Text>
         )}
 
         <Code
@@ -265,13 +267,13 @@ const LogsViewer = ({
           fontSize="sm"
           display="block"
         >
-          {logContent || 'No logs to display'}
+          {logContent || intl.formatMessage({ id: 'logs.empty' })}
         </Code>
       </Box>
 
       {showHeader && timestamp && (
         <Text fontSize="sm" color="gray.500" mt={2}>
-          Last updated: {timestamp}
+          {intl.formatMessage({ id: 'logs.last_updated' }, { timestamp })}
         </Text>
       )}
     </Box>

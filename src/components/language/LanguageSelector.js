@@ -2,7 +2,6 @@ import React from 'react';
 import Image from 'next/image';
 import {
   Box,
-  Link,
   Menu,
   MenuButton,
   MenuList,
@@ -14,18 +13,12 @@ import {
 } from '@chakra-ui/react';
 import { FaGlobe } from 'react-icons/fa';
 import { useRouter } from 'next/router';
+import locales from '../../locales';
 
-const languages = [
-  // English uses a globe — the app ships in English by default for any locale,
-  // so a country flag (UK / US) would be misleading.
-  { code: 'en', name: 'English', icon: FaGlobe },
-  { code: 'it', name: 'Italiano', flag: '/flags/it.svg' },
-  { code: 'de', name: 'Deutsch', flag: '/flags/de.svg' },
-  { code: 'es', name: 'Español', flag: '/flags/es.svg' },
-];
+const languages = Object.entries(locales).map(([code, { name }]) => ({ code, name }));
 
 const LanguageIcon = ({ lang, size = 20 }) => {
-  if (lang.icon) {
+  if (lang.code === 'en') {
     return (
       <Box
         width={`${size}px`}
@@ -37,7 +30,7 @@ const LanguageIcon = ({ lang, size = 20 }) => {
         justifyContent="center"
         color="gray.500"
       >
-        <Icon as={lang.icon} boxSize={`${size}px`} />
+        <Icon as={FaGlobe} boxSize={`${size}px`} />
       </Box>
     );
   }
@@ -50,7 +43,7 @@ const LanguageIcon = ({ lang, size = 20 }) => {
       flexShrink={0}
       boxShadow="0 0 0 1px rgba(0,0,0,0.1)"
     >
-      <Image src={lang.flag} alt={lang.name} width={size} height={size} />
+      <Image src={`/flags/${lang.code}.svg`} alt="" width={size} height={size} />
     </Box>
   );
 };
@@ -60,28 +53,25 @@ export default function LanguageSelector() {
   const menuBg = useColorModeValue('white', 'gray.800');
   const menuHoverBg = useColorModeValue('gray.300', 'gray.700');
   const router = useRouter();
-  const [selectedLanguage, setSelectedLanguage] = React.useState(
-    languages.find(lang => lang.code === router.locale) || languages[0]
-  );
+  const selectedLanguage = languages.find(lang => lang.code === router.locale) || languages[0];
 
   const handleLanguageChange = (lang) => {
-    setSelectedLanguage(lang);
-    router.push(router.pathname, router.asPath, { locale: lang.code });
+    const { pathname, query, asPath } = router;
+    router.push({ pathname, query }, asPath, { locale: lang.code });
   };
 
   return (
     <Menu>
       <MenuButton
-        as={Link}
         color={textColor}
-        _hover={{ textDecoration: 'none' }}
+        type="button"
       >
         <HStack spacing={2}>
           <LanguageIcon lang={selectedLanguage} />
-          <Text>{selectedLanguage.name}</Text>
+          <Text lang={selectedLanguage.code}>{selectedLanguage.name}</Text>
         </HStack>
       </MenuButton>
-      <MenuList bg={menuBg}>
+      <MenuList bg={menuBg} maxH="70vh" overflowY="auto">
         {languages.map((lang) => (
           <MenuItem
             key={lang.code}
@@ -91,11 +81,11 @@ export default function LanguageSelector() {
           >
             <HStack spacing={2}>
               <LanguageIcon lang={lang} />
-              <Text>{lang.name}</Text>
+              <Text lang={lang.code}>{lang.name}</Text>
             </HStack>
           </MenuItem>
         ))}
       </MenuList>
     </Menu>
   );
-} 
+}

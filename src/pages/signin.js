@@ -48,10 +48,10 @@ const SignIn = () => {
     if (error) {
       switch (error) {
         case 'CredentialsSignin':
-          setError('Invalid password');
+          setError(intl.formatMessage({ id: 'signin.invalid_password' }));
           break;
         default:
-          setError('Something went wrong');
+          setError(intl.formatMessage({ id: 'signin.error' }));
       }
       setLoading(false);
       return;

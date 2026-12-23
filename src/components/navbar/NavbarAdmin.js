@@ -261,7 +261,7 @@ const AdminNavbar = ({ secondary, message, routes, ...props }) => {
             <Breadcrumb>
               <BreadcrumbItem color={secondaryText} fontSize="sm">
                 {currentRoute && routeName !== 'overview' ? (
-                  <Link href="/overview">Overview</Link>
+                  <Link href="/overview">{intl.formatMessage({ id: 'routes.overview' })}</Link>
                 ) : (
                   <Text>Apollo System</Text>
                 )}

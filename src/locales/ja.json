@@ -1,0 +1,1176 @@
+{
+  "overview": {
+    "title": "Apollo の概要",
+    "warning": {
+      "title": "警告",
+      "description": "サーバーからデータを取得できません。"
+    },
+    "hashrate": {
+      "title": "過去24時間のハッシュレート",
+      "chart": {
+        "title": "マイナーの統計"
+      }
+    },
+    "temperatures": {
+      "miner": "マイナー温度",
+      "system": "システム温度",
+      "hardware_errors": "ハードウェアエラー"
+    },
+    "node": {
+      "title": "ノードの状態",
+      "pending": "処理中です。しばらくお待ちください。",
+      "connections": "接続数",
+      "blocks": "ブロック数",
+      "blockchain_size": "ブロックチェーンのサイズ"
+    },
+    "system": {
+      "title": "システム",
+      "cpu_usage": "CPU 使用率",
+      "memory_usage": "メモリ使用率",
+      "disk_usage": "システムディスク使用率",
+      "cores": "コア"
+    },
+    "solo": {
+      "title": "ソロマイニングの状態",
+      "hashrate": "ソロのハッシュレート",
+      "best_share": "ソロの最高シェア難易度",
+      "daily_chance": "1日あたりのブロック発見確率",
+      "pending": "処理中です。しばらくお待ちください。",
+      "offline": "ソロマイニングサービスはオフラインです。",
+      "unknown": "ソロマイニングサービスの状態が不明です。",
+      "start": "ソロプールを起動",
+      "state": {
+        "starting": {
+          "title": "ソロプールを起動中",
+          "description": "プールが接続を受け付けるまで数秒かかります。"
+        },
+        "off": {
+          "title": "ソロプールは停止中です",
+          "description": "プールを起動するまで、どのマイナーもこのデバイスに接続してマイニングできません。"
+        },
+        "unknown": {
+          "title": "ソロプールの状態が不明です",
+          "description": "プールが稼働中かどうか、デバイスからまだ応答がありません。"
+        },
+        "stopping": {
+          "title": "ソロプールの停止処理中",
+          "description": "このデバイスに接続しているすべてのマイナーがまもなく切断されます。"
+        }
+      },
+      "hashrate_history": "ソロマイニングのハッシュレート履歴"
+    },
+    "metrics": {
+      "no_data": "データはまだありません",
+      "load_error": "履歴を読み込めませんでした"
+    }
+  },
+  "node": {
+    "title": {
+      "syncing": "ブロックを同期中…",
+      "up_to_date": "ノードは最新の状態です",
+      "pre_sync": "事前同期",
+      "last_block": "前回のブロックから{time}分"
+    },
+    "status": {
+      "error": {
+        "title": "ノードサービスのエラー",
+        "description": "ノードサービスでエラーが発生しています。システム設定を確認するか、サポートにお問い合わせください。"
+      },
+      "unavailable": {
+        "title": "ノードの状態を取得できません",
+        "description": "ノードの状態を取得できませんでした。しばらくしてからもう一度お試しください。"
+      },
+      "stopping": {
+        "title": "ノードの停止処理中",
+        "description": "ノードを停止しています。しばらくお待ちください。"
+      },
+      "stop_delay": {
+        "title": "停止に時間がかかっています",
+        "description": "ノードの停止に通常より時間がかかっています。あと数分お待ちいただくか、接続を確認してください。"
+      },
+      "starting": {
+        "title": "ノードを起動中",
+        "description": "ノードを起動しています。しばらくお待ちください。"
+      },
+      "start_delay": {
+        "title": "起動に時間がかかっています",
+        "description": "ノードの起動に通常より時間がかかっています。あと数分お待ちいただくか、接続を確認してください。"
+      },
+      "offline": {
+        "title": "ノードはオフラインです",
+        "description": "ノードは現在オフラインです。必要に応じて上部のメニューから起動できます。"
+      },
+      "connection_issue": {
+        "title": "ノードの接続に問題があります",
+        "description": "ノードがオンラインになるはずですが、現在オフラインです。接続を確認するか、再起動をお試しください。"
+      },
+      "unexpected": {
+        "title": "ノードが想定外の状態です",
+        "description": "停止を要求しましたが、ノードはまだオンラインです。状態を確認するか、再起動してください。"
+      },
+      "online": {
+        "message": "ノードは<strong>オンライン</strong>で正常に稼働しています。"
+      },
+      "unknown": {
+        "title": "ノードの状態が不明です",
+        "description": "ノードサービスの状態がまだわかりません。システムが状態を確認するまで、あと数分お待ちください。"
+      }
+    },
+    "table": {
+      "address": "アドレス",
+      "client": "クライアント",
+      "status": "状態",
+      "title": "最近の接続"
+    },
+    "stats": {
+      "connections": "接続数",
+      "network_hashrate": "ネットワークのハッシュレート",
+      "difficulty": "難易度",
+      "blocks": "ブロック数",
+      "blockchain_size": "ブロックチェーンのサイズ",
+      "remaining_space": "空き容量",
+      "last_block": "前回のブロックからの経過時間（分）",
+      "node_address": "ローカルノードのアドレス",
+      "node_version": "ビットコインノードのバージョン",
+      "configured": "設定済みのバージョン {version}",
+      "percentage_completed": "進捗 {percentage}%",
+      "processing_queue": "キューを処理中…",
+      "initializing": "初期化中…",
+      "synched": "100% 同期済み",
+      "synching": "{percentage}% 同期済み",
+      "details": "詳細",
+      "connect": "接続",
+      "connections_in_out": "接続数（受信／送信）",
+      "in": "受信 {count}",
+      "out": "送信 {count}",
+      "total_connections": "合計接続数",
+      "verification_progress": "検証の進捗",
+      "accepted_shares": "承認されたシェア",
+      "rejected_shares": "拒否されたシェア"
+    },
+    "panel": {
+      "connect_tooltip": "自分のノードに接続",
+      "connect_tooltip_loading": "ノードに接続するには、まず設定で「LAN からの接続を許可」を有効にし、ノードが利用可能になるまでお待ちください。",
+      "credentials": "以下の情報を使って Bitcoin ノードに接続してください。",
+      "address": "アドレス"
+    },
+    "error": {
+      "unknown": "不明なエラー",
+      "stats": "ノードの統計取得中にエラーが発生しました（{error}）",
+      "connection_refused": "接続を拒否されました。ノードが稼働していません。",
+      "bad_response": "応答が無効です。数秒後に再試行します…",
+      "waiting_response": "ノードの応答を待っています…",
+      "starting_up": "ノードを起動しています…"
+    },
+    "latest_blocks": "最新のブロック",
+    "block": {
+      "height": "ブロック高",
+      "time": "時刻",
+      "size": "サイズ",
+      "txs": "トランザクション数",
+      "fees": "手数料",
+      "miner": "マイナー"
+    },
+    "storage": {
+      "no-drive": "SSD が検出されませんでした。ビットコインノードにはブロックチェーンを保存する SSD が必要です。SSD を取り付けるとノードを有効にできます。",
+      "not-installed": "ノード用のドライブがありません。Apollo III Standard はビットコインノードを搭載していないため、ノードとソロマイニングは利用できません。",
+      "unformatted": "SSD が見つかりましたが、まだフォーマットされていません。「設定」→「その他」でフォーマットするとノードを有効にできます。",
+      "not-mounted": "SSD がマウントされていないため、ノードを起動できません。再起動を試すか、「設定」→「その他」でドライブをフォーマットしてください。",
+      "foreign": "ノードのフォルダーが SSD 上にありません。修正するまでノードは起動しません。ドライブをフォーマットすると初期状態に戻せます。",
+      "low": {
+        "title": "ノード用ドライブの空き容量が不足しています",
+        "description": "SSD の空き容量は残り {free} です。ブロックチェーンは毎月約 10 GB ずつ増え、ドライブがいっぱいになると空き容量を確保するまでノードは停止します。空き容量を確保するか、容量の大きいドライブに移行してください。"
+      }
+    },
+    "widget": {
+      "connections": "ノードの接続数",
+      "current_block": "ノードの現在のブロック",
+      "blockchain_size": "ブロックチェーンのサイズ",
+      "disk_free": "ノード用ディスクの空き容量"
+    },
+    "stale_data": "データ遅延"
+  },
+  "miner": {
+    "title": "Apollo マイナー {hashrate}",
+    "stats": {
+      "hashrate": "ハッシュレート",
+      "power": "消費電力",
+      "efficiency": "電力効率",
+      "temperature": "温度",
+      "fan_speed": "ファン回転数",
+      "voltage": "電流",
+      "errors": "エラー",
+      "pool_hashrate": "プールのハッシュレート",
+      "difficulty": "難易度",
+      "shares": {
+        "sent": "送信したシェア",
+        "accepted": "承認されたシェア",
+        "rejected": "拒否されたシェア"
+      },
+      "last_share": "直近のシェア",
+      "uptime": "稼働時間",
+      "mode": "モード",
+      "fan": {
+        "high": "ファンの最高回転数",
+        "low": "ファンの最低回転数"
+      },
+      "frequency": "周波数",
+      "chip_speed": "チップ速度",
+      "boards": {
+        "active": "稼働中のボード数",
+        "total": "合計ボード数",
+        "average": "平均"
+      },
+      "pools": {
+        "active": "稼働中のプール数",
+        "total": "合計プール数"
+      },
+      "target_hashrate": "目標ハッシュレート"
+    },
+    "units": {
+      "rpm": "rpm",
+      "wth": "W/TH",
+      "a": "A",
+      "percent": "%",
+      "n_a": "該当なし"
+    },
+    "device_presets": "デバイスのプリセット",
+    "show_all_data": "すべてのデータを表示",
+    "boards_averages": "ボードの平均値",
+    "total_pools_hashboards": "プールとハッシュボードの合計",
+    "hashboards": "ハッシュボード",
+    "pools": "プール",
+    "solo_mining": "ソロプール",
+    "enabled": "有効",
+    "auto": "自動",
+    "status": {
+      "error": {
+        "title": "マイナーサービスのエラー",
+        "description": "マイナーサービスでエラーが発生しています。システム設定を確認するか、上部のメニューからマイナーを再起動してみてください。"
+      },
+      "unavailable": {
+        "title": "マイナーの状態を取得できません",
+        "description": "マイナーの状態を取得できませんでした。しばらくしてからもう一度お試しください。"
+      },
+      "stopping": {
+        "title": "マイナーの停止処理中",
+        "description": "マイナーを停止しています。しばらくお待ちください。"
+      },
+      "stop_delay": {
+        "title": "停止に時間がかかっています",
+        "description": "マイナーの停止に通常より時間がかかっています。あと数分お待ちいただくか、接続を確認してください。"
+      },
+      "starting": {
+        "title": "マイナーを起動中",
+        "description": "マイナーを起動しています。しばらくお待ちください。"
+      },
+      "start_delay": {
+        "title": "起動に時間がかかっています",
+        "description": "マイナーの起動に通常より時間がかかっています。あと数分お待ちいただくか、接続を確認してください。"
+      },
+      "offline": {
+        "tag": "オフライン",
+        "title": "マイナーはオフラインです",
+        "description": "マイナーは現在オフラインです。必要に応じて上部のメニューから起動できます。"
+      },
+      "connection_issue": {
+        "title": "マイナーの接続に問題があります",
+        "description": "マイナーがオンラインになるはずですが、現在オフラインです。接続を確認するか、再起動をお試しください。"
+      },
+      "unexpected": {
+        "title": "マイナーが想定外の状態です",
+        "description": "停止を要求しましたが、マイナーはまだオンラインです。状態を確認するか、再起動してください。"
+      },
+      "online": {
+        "message": "マイナーは<strong>オンライン</strong>で正常に稼働しています。"
+      },
+      "pending": "処理待ち",
+      "unknown": {
+        "title": "マイナーの状態が不明です",
+        "description": "マイナーサービスの状態がまだわかりません。システムが状態を確認するまで、あと数分お待ちください。"
+      }
+    },
+    "hashrate": {
+      "current": "マイナーのハッシュレート",
+      "average": "1時間平均"
+    },
+    "power": {
+      "usage": "消費電力",
+      "watts_per_th": "1 TH/s あたりの消費電力（W）"
+    }
+  },
+  "solo_mining": {
+    "title": "Apollo マイナー {hashrate}",
+    "node_not_synced": {
+      "title": "ノードの同期が完了していません",
+      "description": "ソロプールを利用するには、ノードの同期が完了するまでお待ちください。「ノード」ページで進捗を確認できます。"
+    },
+    "banner": {
+      "title": "LAN でのソロマイニング",
+      "description": "同じ LAN 上のビットコインマイナーから、このソロプールに接続できます。接続先 URL は {address}:3333、ユーザー名はご自身のビットコインアドレスです。",
+      "connect": "接続"
+    },
+    "stats": {
+      "accepted_shares": "承認されたシェア",
+      "rejected_shares": "拒否されたシェア",
+      "last_share": "直近のシェア",
+      "uptime": "稼働時間",
+      "best_share_ever": "過去最高のシェア難易度",
+      "best_share_session": "今回のセッション"
+    },
+    "info": {
+      "title": "ソロマイニング情報",
+      "daily_chance": "1日にソロでブロックを発見する確率",
+      "per_block_chance": "次のブロックを発見する確率",
+      "monthly_chance": "1か月にソロでブロックを発見する確率",
+      "yearly_chance": "1年にソロでブロックを発見する確率",
+      "per_block_chance_title": "次のブロックの発見確率",
+      "monthly_chance_title": "1か月あたりの確率",
+      "yearly_chance_title": "1年あたりの確率",
+      "other_chances": "その他の期間",
+      "users": "ユーザー",
+      "workers": "ワーカー",
+      "idle": "待機中"
+    },
+    "users": {
+      "title": "ソロマイニングのユーザー",
+      "waiting": "統計の更新を待っています…",
+      "show_all_data": "すべてのデータを表示",
+      "no_active_workers": "稼働中のワーカーはいません",
+      "active": "稼働中"
+    },
+    "status": {
+      "error": {
+        "title": "ソロマイニングサービスのエラー",
+        "description": "ソロマイニングサービスでエラーが発生しています。システム設定を確認するか、上部のメニューからソロマイニングサービスを再起動してみてください。"
+      },
+      "solo_unavailable": {
+        "title": "ソロマイニングサービスを利用できません",
+        "description": "ソロマイニングサービスの状態を取得できませんでした。しばらくしてからもう一度お試しください。"
+      },
+      "solo_stopping": {
+        "title": "ソロマイニングサービスの停止処理中",
+        "description": "ソロマイニングサービスを停止しています。しばらくお待ちください。"
+      },
+      "solo_stop_delay": {
+        "title": "ソロマイニングサービスの停止に時間がかかっています",
+        "description": "ソロマイニングサービスの停止に通常より時間がかかっています。あと数分お待ちいただくか、接続を確認してください。"
+      },
+      "solo_starting": {
+        "title": "ソロマイニングサービスを起動中",
+        "description": "ソロマイニングサービスを起動しています。しばらくお待ちください。"
+      },
+      "solo_start_delay": {
+        "title": "ソロマイニングサービスの起動に時間がかかっています",
+        "description": "ソロマイニングサービスの起動に通常より時間がかかっています。あと数分お待ちいただくか、接続を確認してください。"
+      },
+      "solo_offline": {
+        "title": "ソロマイニングサービスはオフラインです",
+        "description": "ソロマイニングサービスは現在オフラインです。必要に応じて上部のメニューから起動できます。"
+      },
+      "solo_connection_issue": {
+        "title": "ソロマイニングサービスの接続に問題があります",
+        "description": "ソロマイニングサービスがオンラインになるはずですが、現在オフラインです。接続を確認するか、再起動をお試しください。"
+      },
+      "solo_unexpected": {
+        "title": "ソロマイニングサービスが想定外の状態です",
+        "description": "停止を要求しましたが、ソロマイニングサービスはまだオンラインです。状態を確認するか、再起動してください。"
+      },
+      "waiting_share": {
+        "title": "最初のシェアを待っています",
+        "description": "最初のシェアを受信するまでお待ちください。"
+      },
+      "ck_pool_disconnected": {
+        "title": "CK Pool との接続が切れました",
+        "description": "ノードの接続と CK Pool の状態を確認してください。"
+      },
+      "node_not_synced": {
+        "title": "ノードの同期が完了していません",
+        "description": "ソロマイニングにはノードの同期が必要です。ノードに問題がないか確認してください。"
+      },
+      "online": {
+        "message": "ソロマイニングサービスは<strong>オンライン</strong>で正常に稼働しています。"
+      },
+      "solo_unknown": {
+        "title": "ソロマイニングサービスの状態が不明です",
+        "description": "ソロマイニングサービスの状態がまだわかりません。システムが状態を確認するまで、あと数分お待ちください。"
+      }
+    }
+  },
+  "system": {
+    "title": "Apollo OS システム",
+    "dashboard": "ダッシュボード",
+    "memory_stats": "メモリ統計",
+    "stats": {
+      "architecture": "アーキテクチャ",
+      "hostname": "ホスト名",
+      "operating_system": "OS",
+      "system_uptime": "システム稼働時間",
+      "active_wifi": "接続中の Wi-Fi",
+      "ethernet": "イーサネット",
+      "network_data": "ネットワーク通信量",
+      "connected": "接続済み",
+      "disconnected": "未接続",
+      "cpu_usage": "CPU 使用率",
+      "memory_usage": "メモリ使用率",
+      "system_disk_usage": "システムディスク使用率",
+      "node_disk_usage": "ノード用ディスク使用率",
+      "cores": "コア",
+      "copied": "IP アドレスをクリップボードにコピーしました",
+      "copy_failed": "IP アドレスをコピーできませんでした",
+      "temperature": "温度",
+      "load_average": "ロードアベレージ",
+      "memory_total": "合計メモリ",
+      "memory_used": "使用中のメモリ",
+      "memory_available": "使用可能なメモリ",
+      "memory_cache": "キャッシュメモリ",
+      "available": "使用可能"
+    }
+  },
+  "settings": {
+    "title": "Apollo OS 設定",
+    "actions": {
+      "discard": "変更を破棄",
+      "save": "保存",
+      "save_restart": "保存して再起動",
+      "saving": "保存中…",
+      "save_pool": "プールをリストに追加",
+      "save_pool_name": "プール名",
+      "save_pool_done": "プール「{name}」をリストに追加しました",
+      "saved_miner_stopped": "設定を保存しました。マイナーは停止しているため、次回起動時に反映されます。",
+      "saved_solo_stopped": "設定を保存しました。ソロプールは停止しているため、次回起動時に反映されます。",
+      "save_pool_hint": "保存したプールは上のリストとバックアッププールのリストに表示されます。",
+      "saved": "設定を保存しました。"
+    },
+    "tabs": {
+      "pools": "プール",
+      "miner": "マイナー",
+      "solo": "ソロ",
+      "node": "ノード",
+      "system": "システム",
+      "logs": "ログ",
+      "extra": "その他"
+    },
+    "sections": {
+      "miner": {
+        "title": "マイナー設定",
+        "description": "マイナーの設定を管理します",
+        "connect": "接続",
+        "modes": {
+          "title": "マイニングモードの設定",
+          "description": "マイナーごとの設定を管理します",
+          "apollo_iii_only": "Apollo III のみ",
+          "usb_only": "USB マイナーのみ",
+          "super_eco": {
+            "title": "SUPER ECO",
+            "description": "SUPER ECO は ECO よりもさらに電力効率を高め、消費電力と騒音を最小限に抑えます。Apollo III でのみ利用できます。"
+          },
+          "eco": {
+            "title": "ECO",
+            "description": "ECO は標準の省電力モードです。電力効率が高く静かなので、デスクでの日常的なマイニングに適しています。"
+          },
+          "balanced": {
+            "title": "BALANCED",
+            "description": "BALANCED はハッシュレート、電力効率、静音性のバランスを取るモードです。"
+          },
+          "turbo": {
+            "title": "TURBO",
+            "description": "TURBO はハッシュレートが最も高い一方、電力効率は最も低いモードです。上級者にのみ推奨します。マイナーが過熱しないように温度を監視してください。ファンの音が大きくなることがあります。"
+          },
+          "custom": {
+            "title": "CUSTOM",
+            "description": "CUSTOM では周波数と電圧を自分で設定できます。上級者にのみ推奨します。",
+            "warning": "警告",
+            "warning_description": "Apollo には、さまざまな使い方に合わせて調整した上記のプリセットが用意されています。CUSTOM を選ぶとデバイスが破損するおそれがあります。オーバークロックや過電圧による損害について、FutureBit は一切の責任を負いません。",
+            "power": {
+              "title": "電力",
+              "description": "マイナーの電力を調整したり、初期値に戻したりできます。",
+              "min": "最小",
+              "max": "最大"
+            },
+            "frequency": {
+              "title": "周波数",
+              "description": "マイナーの周波数を調整したり、初期値に戻したりできます。",
+              "min": "最小",
+              "max": "最大"
+            },
+            "hashrate": {
+              "title": "目標ハッシュレート",
+              "description": "目標ハッシュレートを設定します。高くするほど発熱と騒音が増えます。",
+              "slider_description": "Apollo III は高度なアルゴリズムで電圧を調整し、電力効率を最適化します。",
+              "min": "5 TH/s",
+              "max": "20 TH/s"
+            },
+            "power_warning": "FutureBit APU-200 電源の出力上限は 75% です。これを超えるとシステムがシャットダウンします。続行する場合、出力が 75% を超えると FutureBit の保証対象外となることに同意し、1 台あたり 300 W 以上の外部 ATX 電源を使用して 6 ピンコネクターを両方とも接続していることを確認してください。",
+            "accept": "内容を読み、同意します"
+          }
+        },
+        "fan": {
+          "title": "マイナーのファン設定",
+          "description": "ファンの回転数を調整するか、自動制御に設定します",
+          "auto": {
+            "description": "初期設定を変更するには「自動」をオフにしてください"
+          },
+          "low": {
+            "title": "ファンの始動温度",
+            "description": "この温度に達するとファンが回り始めます。",
+            "min": "最小",
+            "max": "最大"
+          },
+          "high": {
+            "title": "ファンが最高回転数に達する温度",
+            "description": "この温度に達するとファンが最高回転数で回ります。",
+            "min": "最小",
+            "max": "最大"
+          },
+          "target": {
+            "title": "目標温度",
+            "description": "ボードをこの温度に保つため、ファンの回転数が自動で上がります。設定温度を下げると電力効率は上がりますが、音が大きくなります。温度を上げると電力効率は下がりますが、静かになります。",
+            "min": "40°C",
+            "max": "80°C"
+          },
+          "override": {
+            "title": "ファンの回転数を固定",
+            "description": "自動調整を無効にし、ファンを一定の回転数で動かします。",
+            "speed": {
+              "title": "ファン回転数",
+              "description": "【警告】デューティ比を固定すると温度の自動制御が無効になります。回転数が低すぎるとボードが過熱するおそれがあります。上級者専用です。",
+              "min": "10%",
+              "max": "100%"
+            }
+          }
+        },
+        "power_led": {
+          "title": "前面のステータスランプ",
+          "description": "前面のステータス LED の点灯・消灯を切り替えます。設定の反映時にマイナーが再起動します。"
+        }
+      },
+      "node": {
+        "title": "ビットコインノードの設定",
+        "description": "ビットコインノードの設定を管理します",
+        "connect": "接続",
+        "software": {
+          "title": "ノードソフトウェア",
+          "default": "デフォルト"
+        },
+        "tor_mode": {
+          "title": "Tor モード",
+          "description": "ビットコインノードを Tor ネットワーク経由で接続し、セキュリティと匿名性を高めます。"
+        },
+        "allow_lan": {
+          "title": "LAN からの接続を許可",
+          "description": "外部ウォレットやサービスからビットコインノードに接続できるように、LAN からの接続を許可します。"
+        },
+        "max_connections": "最大接続数",
+        "extra_options": "追加オプション",
+        "node_config": {
+          "title": "ビットコインノードの構成",
+          "description": "bitcoin.conf ファイルに設定行を追加します。上級者向けの機能で、入力内容は検証されません。有効なオプションについては Bitcoin Core のドキュメントをご確認ください。",
+          "disallowed": "許可されていない次のオプションはアプリによって上書きされます：{options}"
+        },
+        "solo_mining_warning": "ソロマイニングが有効です。ソロマイニングでは Tor をオフにすることをお勧めします。Tor 経由のビットコインノードではブロックの伝播が遅くなり、発見したブロックがメインチェーンから外れる可能性が高まります。",
+        "storage_note": "このタブの設定は保存され、ドライブが利用可能になると反映されます。",
+        "restart_note": "設定の反映時にノードが再起動します。",
+        "advanced": {
+          "title": "詳細設定",
+          "description": "メモリプールのポリシーとノードのカスタム設定を表示します。"
+        },
+        "mempool_policy": {
+          "title": "メモリプールのポリシー",
+          "description": "ノードが中継し、ブロックテンプレートに含めるトランザクションを選びます。ここで拒否したトランザクションは、ソロで採掘するブロックにも含まれません。各オプションは、以下のカスタム設定の同じ項目より優先されます。",
+          "core28": "Core 28 のデフォルト設定",
+          "strict": "より厳しいフィルター",
+          "limit_op_return": {
+            "title": "OP_RETURN データを 80 バイトに制限",
+            "description": "Core 30 より前の上限を適用します。OP_RETURN 出力の合計が 83 バイト以下のトランザクションのみを中継し、採掘対象にします（datacarriersize=83）。"
+          },
+          "legacy_min_fees": {
+            "title": "最低手数料率を 1 sat/vB に設定",
+            "description": "手数料率が 1 sat/vB 以上のトランザクションのみを中継し、採掘対象にします。トランザクションの置き換えには 1 sat/vB 以上の手数料の上乗せが必要です。Core 30 より前のデフォルト値を適用し、minrelaytxfee、incrementalrelayfee、blockmintxfee を 0.00001 に設定します。"
+          },
+          "reject_op_return": {
+            "title": "すべての OP_RETURN データを拒否",
+            "description": "OP_RETURN データ出力を含むトランザクションは、中継や採掘の対象から除外します（datacarrier=0）。"
+          },
+          "reject_bare_multisig": {
+            "title": "ベアマルチシグ出力を拒否",
+            "description": "ベアマルチシグ出力を作成するトランザクションは、中継や採掘の対象から除外します（permitbaremultisig=0）。"
+          }
+        }
+      },
+      "system": {
+        "title": "システム設定",
+        "description": "システムの設定を管理します",
+        "temperature_unit": "温度の単位",
+        "temperature_description": "使用する単位を選択してください",
+        "power_led": "電源 LED",
+        "api_access": "API アクセス",
+        "custom_approval": "カスタム承認",
+        "wifi": {
+          "title": "Wi-Fi 設定",
+          "description": "Wi-Fi 接続を設定します",
+          "scan": {
+            "title": "Wi-Fi ネットワークをスキャン",
+            "description": "「スキャン」を押すと、利用可能な Wi-Fi ネットワークが表示されます。接続する SSID を選び、Wi-Fi のパスフレーズを入力してください。「切断」を押すと、保存済みの Wi-Fi 接続がすべて削除されます。接続できない場合は、Wi-Fi ルーターで 2.4 GHz 専用の SSID を設定し、セキュリティ方式を WPA2 のみにしてください。",
+            "button": "スキャン"
+          }
+        },
+        "password": {
+          "title": "ロック画面",
+          "description": "ダッシュボードにアクセスするためのパスワードを変更します",
+          "password": "パスワード",
+          "verify_password": "パスワードの確認",
+          "password_placeholder": "ロック画面のパスワード",
+          "verify_password_placeholder": "ロック画面のパスワードを再入力",
+          "show": "表示",
+          "hide": "非表示",
+          "error": {
+            "required": "パスワードは8文字以上で入力してください",
+            "match": "パスワードが一致しません"
+          }
+        },
+        "sidebar": {
+          "left": {
+            "visibility": "左サイドバーを表示",
+            "extended": "左サイドバーを展開"
+          },
+          "right": {
+            "visibility": "右サイドバーを表示"
+          }
+        },
+        "logs": {
+          "title": "システムログ",
+          "description": "各コンポーネントのシステムログを表示・監視します"
+        },
+        "timezone": {
+          "title": "タイムゾーン",
+          "description": "デバイスの時計に使用するタイムゾーンです。設定を誤るとログやグラフの時刻がずれます。",
+          "current": "デバイスのタイムゾーンは {timezone}、現地時刻は {time} です",
+          "use_browser": "このブラウザーのタイムゾーン（{timezone}）を使用",
+          "reboot_needed": "タイムゾーンを設定しました。稼働中のサービスは以前のタイムゾーンでログを記録し続けます。すべての時刻をそろえるにはシステムを再起動してください。",
+          "reboot_now": "今すぐ再起動",
+          "reboot_confirm": "はい、再起動します",
+          "reboot_cancel": "後で",
+          "rebooting": "システムを再起動しています。約1分お待ちください。"
+        }
+      },
+      "extra": {
+        "backup": {
+          "title": "設定のバックアップ",
+          "description": "ダッシュボード、マイナー、プールの設定をバックアップファイルに保存します",
+          "button": "バックアップ"
+        },
+        "restore": {
+          "title": "設定の復元",
+          "description": "バックアップファイルからすべての設定を復元します",
+          "button": "復元",
+          "drop": "バックアップファイルをここにドロップしてください",
+          "choose": "バックアップファイルをここにドラッグするか、クリックして選択してください。",
+          "ready": "設定を復元する準備ができました。",
+          "action": "復元",
+          "done": "設定を復元しました。マイナーとノードを再起動してください。",
+          "partial": "設定を復元しました。保存済みプールのうち {count} 件を復元できませんでした。マイナーとノードを再起動してください。"
+        },
+        "format": {
+          "title": "ノード用 SSD のフォーマット",
+          "description": "ノード用の NVMe SSD をフォーマットしてセットアップします",
+          "button": "フォーマット"
+        }
+      },
+      "pool": {
+        "title": "プールマイニングの設定",
+        "description": "マイナーが接続するプールの設定を管理します",
+        "select_pool": "プールを選択",
+        "learn_more": "このプールについて詳しく見る",
+        "url": {
+          "title": "URL",
+          "placeholder": "stratum.slushpool.com:3333"
+        },
+        "username": {
+          "title": "ユーザー名",
+          "placeholder": "futurebit.worker"
+        },
+        "password": {
+          "title": "パスワード",
+          "placeholder": "x"
+        },
+        "backup": {
+          "title": "バックアッププール",
+          "description": "メインプールに接続できなくなると、マイナーは自動的にこのプールへ切り替えます。",
+          "apollo_iii_only": "Apollo III のみ"
+        }
+      },
+      "solo": {
+        "title": "ソロマイニングの設定",
+        "description": "自分のビットコインノードに直接接続してマイニングします",
+        "mining_mode": "ソロマイニングモード",
+        "mining_mode_description": "ソロマイニングモードを有効にすると、自分のビットコインノードに直接接続してマイニングできます。設定の反映時にノードが再起動します。",
+        "wallet_info": "ソロマイニングの報酬を受け取るウォレットアドレスを入力してください。ブロックを発見すると、報酬の全額がこのアドレスに支払われます。取引所のアドレスは絶対に使用せず、必ずご自身が完全に管理するビットコインアドレスを使用してください。FutureBit Satscard が付属している場合は、NFC 対応のスマートフォンにカードをかざすと受取アドレスが表示されます。アドレスをコピーして下の欄に貼り付けてください。",
+        "wallet_address": "ウォレットアドレス",
+        "wallet_placeholder": "報酬を受け取るビットコインアドレスを入力",
+        "tor_warning": "Tor が有効です。ソロマイニングでは Tor をオフにすることをお勧めします。Tor 経由のビットコインノードではブロックの伝播が遅くなり、発見したブロックがメインチェーンから外れる可能性が高まります。",
+        "cannot_enable": "ソロマイニングを有効にできません",
+        "node_not_synced": "ビットコインノードが稼働していないか、同期が完了していません。ソロマイニングはノードの同期が完了してから有効にできます。",
+        "btc_signature": "BTC 署名",
+        "btc_signature_placeholder": "あなたの名前",
+        "btc_signature_info": "ソロでブロックを発見したときに表示されるブロック署名です。初期設定のままでも、世界中の人に向けて自分のメッセージや署名を入れてもかまいません。",
+        "startdiff": "初期難易度",
+        "startdiff_info": "ソロプールに接続するマイナーの初期難易度を変更します。ハッシュレートが非常に低い場合や非常に高い場合に便利です。",
+        "mindiff": "最低難易度",
+        "mindiff_info": "最低難易度を高めに設定すると、難易度の自動調整時にもこの値を下回りません。ハッシュパワーをレンタルしている場合や計算能力が高い場合に、1秒あたりのシェア数を抑えられます。",
+        "info_label": "{field} の詳細",
+        "invalid_address": "有効なビットコインアドレスを入力してください",
+        "incompatible_address": "【警告】P2WSH および P2TR のビットコインアドレスはソロマイニングに使用できません。別のビットコインアドレスを入力してください。"
+      }
+    }
+  },
+  "block_found": {
+    "congratulations": "おめでとうございます！",
+    "message": "あなたのマイナーがビットコインのブロックを発見しました！",
+    "description": "ビットコインマイニングではめったにない快挙です。ブロックを単独で採掘し、報酬を全額獲得しました！",
+    "reset": {
+      "title": "ブロック発見フラグをリセット",
+      "description": "ブロック発見の通知を消去しました。最高シェア難易度の記録を更新できるよう、ソロマイニングを再起動しています。",
+      "error": "ブロック発見フラグのリセット中にエラーが発生しました（{error}）",
+      "loading": "リセット中…",
+      "button": "確認してリセット"
+    }
+  },
+  "status_transition": {
+    "miner": {
+      "stopping": {
+        "title": "マイナーの停止処理中",
+        "description": "マイナーを停止しています。しばらくお待ちください。"
+      },
+      "starting": {
+        "title": "マイナーを起動中",
+        "description": "マイナーを起動しています。しばらくお待ちください。"
+      },
+      "online": {
+        "title": "マイナーはオンラインです",
+        "description": "マイナーはオンラインで正常に稼働しています。"
+      },
+      "offline": {
+        "title": "マイナーはオフラインです",
+        "description": "マイナーを正常に停止しました。"
+      }
+    },
+    "node": {
+      "stopping": {
+        "title": "ノードの停止処理中",
+        "description": "ノードを停止しています。しばらくお待ちください。"
+      },
+      "starting": {
+        "title": "ノードを起動中",
+        "description": "ノードを起動しています。しばらくお待ちください。"
+      },
+      "online": {
+        "title": "ノードはオンラインです",
+        "description": "ノードはオンラインで正常に稼働しています。"
+      },
+      "offline": {
+        "title": "ノードはオフラインです",
+        "description": "ノードを正常に停止しました。"
+      }
+    },
+    "solo": {
+      "stopping": {
+        "title": "ソロマイニングサービスの停止処理中",
+        "description": "ソロマイニングサービスを停止しています。しばらくお待ちください。"
+      },
+      "starting": {
+        "title": "ソロマイニングサービスを起動中",
+        "description": "ソロマイニングサービスを起動しています。しばらくお待ちください。"
+      },
+      "online": {
+        "title": "ソロマイニングサービスはオンラインです",
+        "description": "ソロマイニングサービスはオンラインで正常に稼働しています。"
+      },
+      "offline": {
+        "title": "ソロマイニングサービスはオフラインです",
+        "description": "ソロマイニングサービスを正常に停止しました。"
+      }
+    }
+  },
+  "routes": {
+    "overview": "概要",
+    "miner": "マイナー",
+    "soloMining": "ソロプール",
+    "node": "ノード",
+    "system": "システム",
+    "settings": "設定"
+  },
+  "signin": {
+    "title": "Apollo OS 2 へようこそ",
+    "heading": "サインイン",
+    "description": "パスワードを入力してサインインしてください。",
+    "password_label": "パスワード",
+    "password_placeholder": "8文字以上",
+    "button": "サインイン",
+    "invalid_password": "パスワードが正しくありません",
+    "error": "エラーが発生しました"
+  },
+  "setup": {
+    "welcome": {
+      "title": "一人ひとりに、ひとつのノードと一台のマイナーを。",
+      "subtitle": "ようこそ。",
+      "button": "セットアップを開始"
+    },
+    "password": {
+      "title": "ロック画面とシステムのパスワードを設定",
+      "password_label": "パスワード",
+      "password_placeholder": "8文字以上",
+      "verify_label": "パスワードの確認",
+      "verify_placeholder": "パスワードを再入力",
+      "required": "すべての項目を入力してください",
+      "too_short": "パスワードは8文字以上で入力してください",
+      "mismatch": "パスワードが一致しません"
+    },
+    "mining_type": {
+      "title": "マイニング方式を選択",
+      "solo_warning": {
+        "title": "ソロマイニングにはノードの同期が必要です",
+        "description": "ソロマイニングを利用できるのはノードの同期が完了してからです。今すぐ設定できますが、マイニングが始まるのは同期完了後です。"
+      },
+      "solo": {
+        "title": "ソロマイニング",
+        "description": "ビットコインネットワーク全体を相手に、単独でブロックの発見を目指します。発見するまで報酬はありませんが、成功するとブロック報酬の全額を BTC で受け取れます。確率が低いため「宝くじマイニング」とも呼ばれますが、ビットコインネットワークの分散化に最も貢献する方法です。何百万人もの人がソロでマイニングすれば、毎日のように個人がブロックを発見し、誰にもビットコインを検閲させない力になります。"
+      },
+      "pool": {
+        "title": "プールマイニング",
+        "description": "複数のマイナーが集まる「プール」にハッシュレートを提供し、協力してブロックの発見を目指します。プールがブロックを発見すると、提供したハッシュレートの割合に応じて報酬が分配されるため、毎日サトシ単位で報酬が貯まります。ブロックの作成をプールに任せるため、分散性は最も低くなります。多くのプールには最低支払額があり、支払いを受けられるまで数か月かかることがあります。"
+      },
+      "disclaimer": {
+        "title": "ソロマイニングに関する免責事項",
+        "part1": "Apollo II は、画面上のスイッチひとつで自分の Stratum ソロプールを起動できるなど、ソロマイニング向けの高度な機能を備えています。使いやすさと効率を重視した設計ですが、ソロマイニングには固有のリスクがあることをご理解ください。特にネットワーク環境の影響を受けやすく、ビットコインネットワークの混雑や通信遅延、アップロード速度によっては、単独で採掘したブロックをビットコインネットワークに正常に送信できない場合があります。",
+        "part2": "ビットコインネットワークは分散型で、複数の参加者が競ってブロックを採掘します。そのため、特に通信遅延が大きい場合や接続速度が不十分な場合には、お客様が採掘したブロックがネットワークに受け入れられず、メインチェーンから外れることがあります。FutureBit はデバイス側でこうしたリスクを最小限に抑えるよう Apollo II を設計していますが、ソロマイニングの結果は当社の管理が及ばない要因にも左右されます。",
+        "part3": "Apollo II でソロマイニングを行うことにより、お客様は、ハードウェアやソフトウェアの問題、通信遅延や接続の安定性を含むネットワーク環境などに起因するブロックの喪失やメインチェーンからの除外について、FutureBit が責任を負わないことを理解し、同意するものとします。FutureBit はソロマイニングによる損失や損害について一切の責任を負いません。ソロマイニングはご自身の責任で行ってください。最適なパフォーマンスを得るため、高速で安定した有線 LAN 接続をお勧めします。",
+        "accept": "同意する",
+        "cancel": "キャンセル"
+      }
+    },
+    "wallet": {
+      "title": "ウォレットアドレスの設定",
+      "description": "ソロマイニングの報酬を受け取るウォレットアドレスを入力してください。ブロックを発見すると、報酬の全額がこのアドレスに支払われます。取引所のアドレスは絶対に使用せず、必ずご自身が完全に管理するビットコインアドレスを使用してください。FutureBit Satscard が付属している場合は、NFC 対応のスマートフォンにカードをかざすと受取アドレスが表示されます。アドレスをコピーして下の欄に貼り付けてください。ソロマイニングはノードの同期が完了してから始まります。同期には数日かかる場合があります。",
+      "address_label": "ウォレットアドレス",
+      "address_placeholder": "報酬を受け取るビットコインアドレスを入力",
+      "error": {
+        "invalid_address": "有効なビットコインアドレスを入力してください",
+        "incompatible_address": "P2WSH および P2TR のビットコインアドレスはソロマイニングに使用できません"
+      }
+    },
+    "pool": {
+      "title": "マイニングプールの設定",
+      "select_label": "プールを選択",
+      "url_label": "URL",
+      "url_placeholder": "stratum+tcp://ss.antpool.com:3333",
+      "username_label": "ユーザー名",
+      "username_placeholder": "futurebit.worker1",
+      "password_label": "パスワード",
+      "password_placeholder": "x",
+      "custom": "カスタムプールを設定",
+      "invalid_url": "プールの URL が正しくありません"
+    },
+    "complete": {
+      "title": "セットアップが完了しました！",
+      "subtitle": "ビットコインのマイニングを始めましょう！",
+      "button": "マイニングを開始",
+      "button_solo": "Solo Node を起動",
+      "warming_up": "準備中…"
+    },
+    "common": {
+      "previous": "戻る",
+      "next": "次へ"
+    },
+    "error": "セットアップ中にエラーが発生しました"
+  },
+  "footer": {
+    "support": "サポート",
+    "shop": "ショップ",
+    "website": "ウェブサイト",
+    "made_with_love": "Apollo OS v{version}　愛を込めて開発・提供",
+    "futurebit": "FutureBit"
+  },
+  "utils": {
+    "units": {
+      "trillions": "兆",
+      "billions": "十億",
+      "millions": "百万",
+      "units": "単位"
+    },
+    "about": "約"
+  },
+  "action": {
+    "miner": {
+      "stop": {
+        "title": "マイナーの停止処理中",
+        "description": "数秒後にマイナーが停止します"
+      },
+      "start": {
+        "title": "マイナーを起動中",
+        "description": "まもなくマイナーが利用可能になります。しばらくお待ちください。"
+      },
+      "restart": {
+        "title": "マイナーを再起動中",
+        "description": "まもなくマイナーが利用可能になります。しばらくお待ちください。"
+      }
+    },
+    "node": {
+      "stop": {
+        "title": "ビットコインノードの停止処理中",
+        "description": "数秒後にノードが停止します"
+      },
+      "start": {
+        "title": "ビットコインノードを起動中",
+        "description": "まもなくノードが利用可能になります。しばらくお待ちください。"
+      }
+    },
+    "solo": {
+      "stop": {
+        "title": "ソロプールの停止処理中",
+        "description": "数秒後にソロプールサービスが停止します"
+      },
+      "start": {
+        "title": "ソロプールを起動中",
+        "description": "まもなくソロプールサービスが利用可能になります。しばらくお待ちください。"
+      },
+      "restart": {
+        "title": "ソロプールを再起動中",
+        "description": "まもなくソロプールサービスが利用可能になります。しばらくお待ちください。"
+      }
+    },
+    "system": {
+      "reboot": {
+        "title": "システムを再起動中",
+        "description": "システムを再起動しています。統計が再び表示されるまで、少なくとも1分お待ちください。"
+      },
+      "shutdown": {
+        "title": "システムをシャットダウン中",
+        "description": "システムを停止しています。次回は手動で起動してください。またお会いしましょう。"
+      }
+    }
+  },
+  "system_action": {
+    "cancel": "キャンセル",
+    "reboot": {
+      "confirm_title": "システムの再起動",
+      "confirm_description": "システムを再起動しますか？すべてのサービスが一時的に利用できなくなります。",
+      "loading_title": "システムを再起動中",
+      "loading_description": "システムを再起動しています。約{seconds}秒お待ちください。",
+      "button": "再起動"
+    },
+    "shutdown": {
+      "confirm_title": "システムのシャットダウン",
+      "confirm_description": "システムをシャットダウンしますか？次回はデバイスを手動で起動する必要があります。",
+      "loading_title": "シャットダウン中",
+      "loading_description": "システムをシャットダウンしています。{seconds}秒お待ちください。",
+      "complete_title": "またお会いしましょう！",
+      "complete_description": "システムをシャットダウンしました。電源を抜いても安全です。",
+      "button": "シャットダウン"
+    }
+  },
+  "backend_offline": {
+    "title": "バックエンドはオフラインです",
+    "description": "Apollo API サービスに接続できません。バックエンドが稼働していることと、お使いの端末が Apollo と同じネットワークに接続されていることを確認してください。",
+    "reconnecting": "再接続を試みています…",
+    "troubleshooting": "トラブルシューティング",
+    "tip_service": "Apollo API サービスが稼働しているか確認してください",
+    "tip_network": "デバイスがローカルネットワークに接続されているか確認してください",
+    "tip_reboot": "デバイスを再起動してみてください",
+    "retry": "今すぐ再試行",
+    "retrying": "再試行中…"
+  },
+  "device_starting": {
+    "title": "起動中",
+    "description": "Apollo を起動しています。準備ができると自動的に次の画面に進みます。"
+  },
+  "service_error": {
+    "miner": {
+      "start": "マイナーを起動できませんでした。",
+      "stop": "マイナーを停止できませんでした。",
+      "restart": "マイナーを再起動できませんでした。"
+    },
+    "node": {
+      "start": "ビットコインノードを起動できませんでした。",
+      "stop": "ビットコインノードを停止できませんでした。",
+      "restart": "ビットコインノードを再起動できませんでした。"
+    },
+    "solo": {
+      "start": "ソロプールを起動できませんでした。",
+      "stop": "ソロプールを停止できませんでした。",
+      "restart": "ソロプールを再起動できませんでした。"
+    }
+  },
+  "update": {
+    "title": {
+      "check_failed": "アップデートを確認できません",
+      "available": "新しいバージョン v{version} を利用できます！",
+      "current": "v{version} 向けのアップデートはありません"
+    },
+    "description": {
+      "check_failed": "最新バージョンを確認できませんでした。このダイアログを閉じて、もう一度お試しください。",
+      "available": "新機能と不具合の修正を適用するには、アプリを最新版にアップデートしてください。更新には15～30分かかる場合があります。完了するとシステムが再起動します。再起動が完了するまで絶対に電源を切らないでください。再起動後、このページを閉じるか再読み込みしてください。",
+      "current": "このシステムでは、現在のリリースと同じか、それより新しいバージョンがすでに稼働しています。"
+    },
+    "status": {
+      "updating": "更新中… {progress}%",
+      "done": "完了しました！",
+      "error": "エラー（{error}）"
+    },
+    "error": {
+      "start_failed": "更新中にエラーが発生しました",
+      "stopped": "更新が途中で停止しました。デバイスは更新されていません。ログを確認してください。"
+    },
+    "button": {
+      "update": "アップデート",
+      "hide": "非表示",
+      "cancel": "キャンセル",
+      "close": "閉じる",
+      "reload": "アプリを再読み込み",
+      "retry": "再試行"
+    }
+  },
+  "format": {
+    "navbar": {
+      "running": "フォーマット中… {progress}%",
+      "success": "フォーマット完了",
+      "failed": "フォーマット失敗"
+    },
+    "toast": {
+      "started": "ディスクのフォーマットを開始しました…",
+      "startFailed": "フォーマットを開始できませんでした",
+      "success": "フォーマットが完了しました。システムを使用できます。",
+      "failedErased": "ディスクのデータを消去した後にフォーマットが失敗しました。フォーマットが完了するまでノードを起動できません。ログを確認してから再試行してください。",
+      "failedUntouched": "フォーマットに失敗しました。ディスクに変更はありません。ログを確認してから再試行してください。",
+      "incomplete": "フォーマットが完了しませんでした。ログを確認してから再試行してください。"
+    },
+    "dialog": {
+      "confirm": "ノード用 SSD をフォーマットしますか？この SSD のすべてのデータが消去されます。",
+      "running": "SSD をフォーマットしています。数分かかります。完了するとノードが自動的に再起動します。",
+      "loading": "フォーマット中",
+      "action": "はい、フォーマットします"
+    }
+  },
+  "page_title": {
+    "overview": "概要",
+    "miner": "マイナー",
+    "node": "ノード",
+    "system": "システム",
+    "settings": "設定",
+    "solo_mining": "ソロマイニング",
+    "apps": "アプリ",
+    "signout": "サインアウト中",
+    "signin": "サインイン",
+    "setup": "セットアップ",
+    "not_found": "ページが見つかりません",
+    "default": "Apollo",
+    "node_syncing": "同期中"
+  },
+  "wifi": {
+    "connectedTo": "「{ssid}」に接続済み",
+    "notConnected": "未接続",
+    "notConnected.hint": "下の一覧から接続するネットワークを選択してください",
+    "available": "利用可能なネットワーク",
+    "saved": "保存済みのネットワーク",
+    "noNetworks": "ネットワークが見つかりません",
+    "noAdapter": "このデバイスには Wi-Fi アダプターがありません",
+    "adapter": {
+      "label": "アダプター",
+      "builtin": "内蔵",
+      "usb": "USB"
+    },
+    "network": {
+      "hidden": "非公開ネットワーク",
+      "saved": "保存済み",
+      "active": "接続済み",
+      "hiddenHint": "ネットワーク名が必要です"
+    },
+    "security": {
+      "open": "暗号化なし"
+    },
+    "status": {
+      "connecting": "接続しています…"
+    },
+    "action": {
+      "connect": "接続",
+      "disconnect": "切断",
+      "forget": "削除",
+      "refresh": "更新",
+      "cancel": "キャンセル",
+      "addHidden": "＋ 非公開ネットワークに接続…",
+      "scan": "ネットワークをスキャン"
+    },
+    "password": {
+      "title": "「{ssid}」に接続",
+      "label": "パスワード",
+      "placeholder": "ネットワークのパスワード",
+      "show": "表示",
+      "hide": "非表示",
+      "ssidLabel": "ネットワーク名",
+      "ssidPlaceholder": "非公開ネットワークの正確な名前",
+      "isHidden": "このネットワークは名前を公開していません",
+      "replacing": "このネットワークは保存済みです。ここでパスワードを入力すると保存済みのパスワードが上書きされます。",
+      "required": "ネットワークのパスワードを入力してください"
+    },
+    "confirm": {
+      "disconnect": {
+        "title": "「{ssid}」から切断しますか？",
+        "body": "このネットワークからデバイスを切断します。パスワードは保存されるため、次回は再入力せずに接続できます。"
+      },
+      "forget": {
+        "title": "「{ssid}」の設定を削除しますか？",
+        "body": "保存済みのパスワードが削除されます。このネットワークに再接続するにはパスワードの再入力が必要です。"
+      },
+      "selfLockout": "このページの表示には現在この接続を使用しています。続行するとデバイスとの接続が切れます。復旧にはデバイス本体の操作が必要になる場合があります。"
+    },
+    "toast": {
+      "connected": "「{ssid}」に接続しました"
+    },
+    "error": {
+      "failed": "ネットワークに接続できませんでした",
+      "ssid-not-found": "このネットワークは電波の届く範囲外です",
+      "activation-failed": "接続できませんでした。パスワードを確認してから再試行してください。",
+      "bad-passphrase": "パスワードが正しくありません",
+      "timeout": "ネットワークの応答がタイムアウトしました",
+      "not-confirmed": "ネットワーク接続を確立できませんでした",
+      "no-ip-address": "接続しましたが、IP アドレスが割り当てられませんでした",
+      "not-authorized": "ネットワークを変更する権限がありません",
+      "no-wifi-interface": "利用可能な Wi-Fi アダプターがありません",
+      "not-a-wifi-interface": "このアダプターは Wi-Fi 用ではありません",
+      "not-a-wifi-profile": "保存済みのこのネットワークは Wi-Fi ではありません",
+      "disconnect-failed": "ネットワークを切断できませんでした",
+      "forget-failed": "保存済みのネットワークを削除できませんでした",
+      "unreachable": "応答がありません。デバイスが別のネットワークに切り替わった可能性があります。新しいアドレスでこのページを再読み込みしてください。"
+    },
+    "scan": {
+      "hint": "スキャンすると無線機能が起動します。数秒お待ちください。"
+    },
+    "band": "{band} GHz",
+    "band.auto": "自動"
+  },
+  "chart": {
+    "interval": {
+      "6hours": "過去6時間",
+      "24hours": "過去24時間",
+      "30days": "過去30日間"
+    }
+  },
+  "common": {
+    "error": "エラー",
+    "now": "現在"
+  },
+  "logs": {
+    "miner": "Bitcoin マイナー",
+    "node": "Bitcoin ノード",
+    "select": "表示するログ",
+    "lines": "行数",
+    "line_count": "表示する行数",
+    "auto_refresh": "自動更新",
+    "refresh": "ログを更新",
+    "copy": "ログをコピー",
+    "copied": "コピーしました",
+    "error": "ログの読み込みエラー：{error}",
+    "empty": "表示するログはありません",
+    "last_updated": "最終更新：{timestamp}"
+  }
+}

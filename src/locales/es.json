@@ -56,7 +56,8 @@
           "title": "Deteniendo el pool solo",
           "description": "Todo lo que esté minando en este dispositivo va a desconectarse."
         }
-      }
+      },
+      "hashrate_history": "Historial de hashrate en solitario"
     },
     "metrics": {
       "no_data": "Aún no hay datos",
@@ -149,7 +150,9 @@
     },
     "panel": {
       "connect_tooltip": "Conéctate a tu nodo",
-      "connect_tooltip_loading": "Para conectarte a tu nodo necesitas habilitar primero la opción Permitir conexiones LAN y esperar a que el nodo esté disponible."
+      "connect_tooltip_loading": "Para conectarte a tu nodo necesitas habilitar primero la opción Permitir conexiones LAN y esperar a que el nodo esté disponible.",
+      "credentials": "Usa estos datos para conectarte a tu nodo de Bitcoin.",
+      "address": "Dirección"
     },
     "error": {
       "unknown": "Error desconocido",
@@ -184,7 +187,8 @@
       "current_block": "Bloque actual",
       "blockchain_size": "Tamaño de la blockchain",
       "disk_free": "Espacio libre del nodo"
-    }
+    },
+    "stale_data": "datos retrasados"
   },
   "miner": {
     "title": "Minero Apollo {hashrate}",
@@ -435,7 +439,8 @@
       "save_pool_done": "Pool «{name}» añadido a tu lista",
       "saved_miner_stopped": "Ajustes guardados. El minero está detenido: se aplicarán cuando lo inicies.",
       "saved_solo_stopped": "Ajustes guardados. El pool solo está detenido: se aplicarán cuando lo inicies.",
-      "save_pool_hint": "Los pools guardados aparecen en la lista de arriba y en la del pool de respaldo."
+      "save_pool_hint": "Los pools guardados aparecen en la lista de arriba y en la del pool de respaldo.",
+      "saved": "Configuración guardada."
     },
     "tabs": {
       "pools": "Pools",
@@ -495,7 +500,9 @@
               "slider_description": "El Apollo III usa algoritmos avanzados para ajustar el voltaje y obtener la mejor eficiencia.",
               "min": "5 TH/s",
               "max": "20 TH/s"
-            }
+            },
+            "power_warning": "La fuente de alimentación FutureBit APU-200 está limitada al 75 % de potencia. Si superas este límite, el sistema se apagará. Al continuar, aceptas que FutureBit no cubrirá reclamaciones de garantía por encima del 75 % de potencia y confirmas que usas una fuente ATX externa de al menos 300 W por unidad con AMBOS conectores de 6 pines enchufados.",
+            "accept": "He leído y acepto"
           }
         },
         "fan": {
@@ -558,7 +565,8 @@
         "extra_options": "Opciones extra",
         "node_config": {
           "title": "Configuración avanzada del nodo",
-          "description": "Agrega líneas adicionales al archivo bitcoin.conf. (Nota: esta sección es para usuarios avanzados, no se realiza validación. Consulta la documentación de Bitcoin Core para ver las opciones válidas.)"
+          "description": "Agrega líneas adicionales al archivo bitcoin.conf. (Nota: esta sección es para usuarios avanzados, no se realiza validación. Consulta la documentación de Bitcoin Core para ver las opciones válidas.)",
+          "disallowed": "La aplicación sobrescribirá estas opciones no permitidas: {options}"
         },
         "solo_mining_warning": "Tienes activada la minería solo. Se recomienda desactivar Tor para este modo. Los nodos Bitcoin en Tor propagan los blocos más lentamente, lo que aumenta el riesgo de bloques huérfanos.",
         "storage_note": "Los ajustes de esta pestaña se guardan igualmente y se aplicarán cuando haya una unidad disponible.",
@@ -655,7 +663,13 @@
         "restore": {
           "title": "Restaurar configuración",
           "description": "Restaurar todas las configuraciones desde un archivo de respaldo",
-          "button": "RESTAURAR"
+          "button": "RESTAURAR",
+          "drop": "Suelta aquí el archivo de copia de seguridad",
+          "choose": "Arrastra aquí una copia de seguridad o haz clic para elegir un archivo.",
+          "ready": "Ya puedes restaurar la configuración.",
+          "action": "Restaurar",
+          "done": "Configuración restaurada. Reinicia el minero y el nodo.",
+          "partial": "Configuración restaurada. Pools guardados que no se pudieron restaurar: {count}. Reinicia el minero y el nodo."
         },
         "format": {
           "title": "Formatear SSD del nodo",
@@ -792,7 +806,9 @@
     "description": "¡Ingresa tu contraseña para acceder!",
     "password_label": "Contraseña",
     "password_placeholder": "Mín. 8 caracteres",
-    "button": "Iniciar sesión"
+    "button": "Iniciar sesión",
+    "invalid_password": "Contraseña incorrecta",
+    "error": "Se ha producido un error"
   },
   "setup": {
     "welcome": {
@@ -851,7 +867,9 @@
       "username_label": "Usuario",
       "username_placeholder": "futurebit.worker1",
       "password_label": "Contraseña",
-      "password_placeholder": "x"
+      "password_placeholder": "x",
+      "custom": "Configurar un pool personalizado",
+      "invalid_url": "URL del pool no válida"
     },
     "complete": {
       "title": "¡Configuración completada!",
@@ -863,7 +881,8 @@
     "common": {
       "previous": "Anterior",
       "next": "Siguiente"
-    }
+    },
+    "error": "Se ha producido un error durante la configuración"
   },
   "footer": {
     "support": "Soporte",
@@ -1024,6 +1043,12 @@
       "failedErased": "El formateo falló después de borrar el disco. El nodo no puede iniciarse hasta que se complete un formateo — revise los registros y reintente.",
       "failedUntouched": "El formateo falló. El disco no se modificó — revise los registros antes de reintentar.",
       "incomplete": "El formateo no se completó — revise los registros antes de reintentar."
+    },
+    "dialog": {
+      "confirm": "¿Quieres formatear el SSD del nodo? Se borrarán todos los datos de esta unidad.",
+      "running": "El formateo del SSD tarda unos minutos. El nodo se reiniciará automáticamente al terminar.",
+      "loading": "Formateando",
+      "action": "Sí, formatear"
     }
   },
   "page_title": {
@@ -1129,5 +1154,23 @@
       "24hours": "Últimas 24 horas",
       "30days": "Últimos 30 días"
     }
+  },
+  "common": {
+    "error": "Error",
+    "now": "Ahora"
+  },
+  "logs": {
+    "miner": "Minero de Bitcoin",
+    "node": "Nodo de Bitcoin",
+    "select": "Registro que se mostrará",
+    "lines": "Líneas",
+    "line_count": "Número de líneas que se mostrarán",
+    "auto_refresh": "Actualización automática",
+    "refresh": "Actualizar registros",
+    "copy": "Copiar registros",
+    "copied": "¡Copiado!",
+    "error": "Error al cargar los registros: {error}",
+    "empty": "No hay registros que mostrar",
+    "last_updated": "Última actualización: {timestamp}"
   }
 }

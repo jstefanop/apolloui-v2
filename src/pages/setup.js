@@ -176,9 +176,9 @@ const Setup = () => {
     setPoolUsername(username);
 
     if (!username || !poolPassword || !url)
-      return setPoolError('All fields are required');
+      return setPoolError(intl.formatMessage({ id: 'setup.password.required' }));
     if (!url.match(/stratum\+tcp:\/\/(.*):?\d*$/))
-      return setPoolError('Invalid pool URL');
+      return setPoolError(intl.formatMessage({ id: 'setup.pool.invalid_url' }));
 
     setPool({
       ...pool,
@@ -197,10 +197,10 @@ const Setup = () => {
       setPoolError(null);
       const wallet = trimEdges(poolUsername);
       setPoolUsername(wallet);
-      if (!wallet) return setPoolError('All fields are required');
+      if (!wallet) return setPoolError(intl.formatMessage({ id: 'setup.password.required' }));
 
       if (!isValidBitcoinAddress(wallet))
-        return setPoolError('Please add a valid Bitcoin address');
+        return setPoolError(intl.formatMessage({ id: 'setup.wallet.error.invalid_address' }));
 
       const soloUrl = 'stratum+tcp://127.0.0.1:3333';
       const soloPassword = 'x';
@@ -274,7 +274,7 @@ const Setup = () => {
       setIsComplete(true);
       setStep('complete');
     } catch (err) {
-      setError(err.message || 'An error occurred during setup');
+      setError(err.message || intl.formatMessage({ id: 'setup.error' }));
     }
   };
 

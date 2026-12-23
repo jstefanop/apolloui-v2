@@ -10,6 +10,7 @@ import {
   Progress,
   Text,
 } from '@chakra-ui/react';
+import { useIntl } from 'react-intl';
 import { useFormatTask } from '../../contexts/FormatTaskContext';
 
 // A view onto the format task owned by FormatTaskContext. Rendered once at layout
@@ -17,6 +18,7 @@ import { useFormatTask } from '../../contexts/FormatTaskContext';
 // tracking live in the context, this only renders the current state and forwards
 // the two actions.
 const ModalFormat = () => {
+  const intl = useIntl();
   const { progress, isRunning, lastFailure, isModalOpen, closeModal, startFormat } =
     useFormatTask();
 
@@ -32,14 +34,11 @@ const ModalFormat = () => {
     >
       <ModalOverlay />
       <ModalContent>
-        <ModalHeader>Format Node SSD disk</ModalHeader>
+        <ModalHeader>{intl.formatMessage({ id: 'settings.sections.extra.format.title' })}</ModalHeader>
         <ModalBody>
           {isRunning ? (
             <Flex direction="column" gap={3}>
-              <Text>
-                Formatting the disk. This takes a few minutes — the node restarts
-                on its own when it is done.
-              </Text>
+              <Text>{intl.formatMessage({ id: 'format.dialog.running' })}</Text>
               <Progress
                 value={progress}
                 size="md"
@@ -54,10 +53,7 @@ const ModalFormat = () => {
             </Flex>
           ) : (
             <Flex direction="column" gap={3}>
-              <Text>
-                Are you sure you want format your SSD disk? You will lose all your
-                data.
-              </Text>
+              <Text>{intl.formatMessage({ id: 'format.dialog.confirm' })}</Text>
               {/* Why the last attempt failed, kept here because the toast that
                   announced it is long gone by the time anyone reopens this. */}
               {lastFailure && (
@@ -73,16 +69,16 @@ const ModalFormat = () => {
           {/* Never disabled: closing hides the dialog, it does not stop the
               format, and being unable to dismiss it traps the whole UI. */}
           <Button variant="ghost" mr={3} onClick={closeModal}>
-            {isRunning ? 'Hide' : 'Close'}
+            {intl.formatMessage({ id: isRunning ? 'update.button.hide' : 'update.button.close' })}
           </Button>
           <Button
             colorScheme="red"
             onClick={startFormat}
             isDisabled={isRunning}
             isLoading={isRunning}
-            loadingText="Formatting"
+            loadingText={intl.formatMessage({ id: 'format.dialog.loading' })}
           >
-            YES, Format it
+            {intl.formatMessage({ id: 'format.dialog.action' })}
           </Button>
         </ModalFooter>
       </ModalContent>

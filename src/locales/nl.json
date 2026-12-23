@@ -1,0 +1,1176 @@
+{
+  "overview": {
+    "title": "Apollo-overzicht",
+    "warning": {
+      "title": "Waarschuwing",
+      "description": "Er is een probleem bij het ophalen van gegevens van de server."
+    },
+    "hashrate": {
+      "title": "Hashrate van de afgelopen 24 uur",
+      "chart": {
+        "title": "Minerstatistieken"
+      }
+    },
+    "temperatures": {
+      "miner": "Temperatuur van de miner",
+      "system": "Systeemtemperatuur",
+      "hardware_errors": "Hardwarefouten"
+    },
+    "node": {
+      "title": "Nodestatus",
+      "pending": "Even geduld…",
+      "connections": "Verbindingen",
+      "blocks": "Blokken",
+      "blockchain_size": "Grootte van de blockchain"
+    },
+    "system": {
+      "title": "Systeem",
+      "cpu_usage": "CPU-gebruik",
+      "memory_usage": "Geheugengebruik",
+      "disk_usage": "Gebruik van de systeemschijf",
+      "cores": "kernen"
+    },
+    "solo": {
+      "title": "Status solomining",
+      "hashrate": "Solo-hashrate",
+      "best_share": "Beste solo-share",
+      "daily_chance": "Kans per dag",
+      "pending": "Even geduld…",
+      "offline": "De soloservice is offline.",
+      "unknown": "Status van de soloservice onbekend.",
+      "start": "Solopool starten",
+      "state": {
+        "starting": {
+          "title": "Solopool wordt gestart",
+          "description": "Het duurt een paar seconden voordat de pool verbindingen accepteert."
+        },
+        "off": {
+          "title": "De solopool staat uit",
+          "description": "Je kunt pas via dit apparaat minen als de pool draait."
+        },
+        "unknown": {
+          "title": "Status van de solopool onbekend",
+          "description": "Het apparaat heeft nog niet doorgegeven of de pool draait."
+        },
+        "stopping": {
+          "title": "Solopool wordt gestopt",
+          "description": "De verbinding met alle miners die deze pool gebruiken wordt zo verbroken."
+        }
+      },
+      "hashrate_history": "Historische solo-hashrate"
+    },
+    "metrics": {
+      "no_data": "Nog geen gegevens",
+      "load_error": "Geschiedenis laden mislukt"
+    }
+  },
+  "node": {
+    "title": {
+      "syncing": "Blokken synchroniseren…",
+      "up_to_date": "Node is bijgewerkt",
+      "pre_sync": "Voorbereiding op synchronisatie",
+      "last_block": "{time} min sinds het laatste blok"
+    },
+    "status": {
+      "error": {
+        "title": "Fout in de nodeservice",
+        "description": "Er is een fout opgetreden in de nodeservice. Controleer je systeeminstellingen of neem contact op met de klantenservice."
+      },
+      "unavailable": {
+        "title": "Nodestatus niet beschikbaar",
+        "description": "Kan de nodestatus niet ophalen. Probeer het later opnieuw."
+      },
+      "stopping": {
+        "title": "Node wordt gestopt",
+        "description": "De node wordt gestopt. Even geduld."
+      },
+      "stop_delay": {
+        "title": "Stoppen duurt langer dan verwacht",
+        "description": "Het stoppen van de node duurt langer dan verwacht. Wacht nog een paar minuten of controleer de verbinding."
+      },
+      "starting": {
+        "title": "Node wordt gestart",
+        "description": "De node wordt gestart. Even geduld."
+      },
+      "start_delay": {
+        "title": "Starten duurt langer dan verwacht",
+        "description": "Het starten van de node duurt langer dan verwacht. Wacht nog een paar minuten of controleer de verbinding."
+      },
+      "offline": {
+        "title": "Node is offline",
+        "description": "De node is offline. Je kunt hem starten via het menu bovenaan."
+      },
+      "connection_issue": {
+        "title": "Verbindingsprobleem met de node",
+        "description": "De node is offline terwijl hij online zou moeten zijn. Controleer de verbinding of start de node opnieuw."
+      },
+      "unexpected": {
+        "title": "Onverwachte nodestatus",
+        "description": "De node is nog online na een verzoek om te stoppen. Controleer de status of start de node opnieuw."
+      },
+      "online": {
+        "message": "Je node is <strong>online</strong> en werkt."
+      },
+      "unknown": {
+        "title": "Nodestatus onbekend",
+        "description": "De status van de nodeservice is nog onbekend. Wacht een paar minuten tot het systeem de status heeft vastgesteld."
+      }
+    },
+    "table": {
+      "address": "ADRES",
+      "client": "CLIENT",
+      "status": "STATUS",
+      "title": "Recente verbindingen"
+    },
+    "stats": {
+      "connections": "Verbindingen",
+      "network_hashrate": "Hashrate van het netwerk",
+      "difficulty": "Moeilijkheidsgraad",
+      "blocks": "Blokken",
+      "blockchain_size": "Grootte van de blockchain",
+      "remaining_space": "Vrije ruimte",
+      "last_block": "Minuten sinds het laatste blok",
+      "node_address": "Lokaal adres van de node",
+      "node_version": "Versie van de Bitcoin-node",
+      "configured": "Ingesteld op {version}",
+      "percentage_completed": "{percentage}% voltooid",
+      "processing_queue": "Wachtrij verwerken…",
+      "initializing": "Initialiseren…",
+      "synched": "100% gesynchroniseerd",
+      "synching": "{percentage}% gesynchroniseerd",
+      "details": "Details",
+      "connect": "Verbinden",
+      "connections_in_out": "Verbindingen in/uit",
+      "in": "Inkomend: {count}",
+      "out": "Uitgaand: {count}",
+      "total_connections": "Totaal aantal verbindingen",
+      "verification_progress": "Voortgang van de verificatie",
+      "accepted_shares": "Geaccepteerde shares",
+      "rejected_shares": "Geweigerde shares"
+    },
+    "panel": {
+      "connect_tooltip": "Verbinding maken met je node",
+      "connect_tooltip_loading": "Schakel eerst ‘LAN-verbindingen toestaan’ in bij Instellingen en wacht tot je node beschikbaar is.",
+      "credentials": "Gebruik deze gegevens om verbinding te maken met je Bitcoin-node.",
+      "address": "Adres"
+    },
+    "error": {
+      "unknown": "Onbekende fout",
+      "stats": "Fout bij het ophalen van de nodestatistieken: {error}",
+      "connection_refused": "Verbinding geweigerd. Je node draait niet.",
+      "bad_response": "Ongeldig antwoord. Over een paar seconden volgt een nieuwe poging…",
+      "waiting_response": "Wachten op antwoord van de node…",
+      "starting_up": "Je node start op…"
+    },
+    "latest_blocks": "Laatste blokken",
+    "block": {
+      "height": "Hoogte",
+      "time": "Tijd",
+      "size": "Grootte",
+      "txs": "Transacties",
+      "fees": "Transactiekosten",
+      "miner": "Miner"
+    },
+    "storage": {
+      "no-drive": "Geen SSD gevonden. De Bitcoin-node heeft een SSD nodig om de blockchain op te slaan. Plaats een SSD om de node te kunnen gebruiken.",
+      "not-installed": "Geen schijf voor de node geïnstalleerd. De Apollo III Standard heeft geen Bitcoin-node. De node en solomining zijn daarom niet beschikbaar.",
+      "unformatted": "Er is een SSD gevonden die nog niet is geformatteerd. Formatteer de SSD via Instellingen → Extra om de node te kunnen gebruiken.",
+      "not-mounted": "De SSD is niet aangekoppeld, waardoor de node niet kan starten. Start het systeem opnieuw op of formatteer de SSD via Instellingen → Extra.",
+      "foreign": "De map van de node staat niet op de SSD. De node kan pas starten als dit is opgelost. Je kunt dit herstellen door de SSD te formatteren.",
+      "low": {
+        "title": "De schijf van de node is bijna vol",
+        "description": "Er is nog maar {free} vrij op de SSD. De blockchain groeit met ongeveer 10 GB per maand. Als de schijf vol is, stopt de node tot er weer ruimte is. Maak ruimte vrij of stap over op een grotere schijf."
+      }
+    },
+    "widget": {
+      "connections": "Nodeverbindingen",
+      "current_block": "Huidig blok van de node",
+      "blockchain_size": "Grootte van de blockchain",
+      "disk_free": "Vrije ruimte op de nodeschijf"
+    },
+    "stale_data": "gegevens vertraagd"
+  },
+  "miner": {
+    "title": "Apollo Miner {hashrate}",
+    "stats": {
+      "hashrate": "Hashrate",
+      "power": "Vermogen",
+      "efficiency": "Efficiëntie",
+      "temperature": "Temperatuur",
+      "fan_speed": "Ventilatorsnelheid",
+      "voltage": "Stroomsterkte",
+      "errors": "Fouten",
+      "pool_hashrate": "Hashrate bij de pool",
+      "difficulty": "Moeilijkheidsgraad",
+      "shares": {
+        "sent": "Verzonden shares",
+        "accepted": "Geaccepteerde shares",
+        "rejected": "Geweigerde shares"
+      },
+      "last_share": "Laatste share",
+      "uptime": "Uptime",
+      "mode": "Modus",
+      "fan": {
+        "high": "Ventilator hoog",
+        "low": "Ventilator laag"
+      },
+      "frequency": "Frequentie",
+      "chip_speed": "Chipsnelheid",
+      "boards": {
+        "active": "Actieve borden",
+        "total": "Totaal aantal borden",
+        "average": "Gemiddelde"
+      },
+      "pools": {
+        "active": "Actieve pools",
+        "total": "Totaal aantal pools"
+      },
+      "target_hashrate": "Doelhashrate"
+    },
+    "units": {
+      "rpm": "rpm",
+      "wth": "W/TH",
+      "a": "A",
+      "percent": "%",
+      "n_a": "N.v.t."
+    },
+    "device_presets": "Voorinstellingen van het apparaat",
+    "show_all_data": "Alle gegevens tonen",
+    "boards_averages": "Gemiddelden per bord",
+    "total_pools_hashboards": "Totaal aantal pools en hashboards",
+    "hashboards": "Hashboards",
+    "pools": "Pools",
+    "solo_mining": "SOLO-pool",
+    "enabled": "INGESCHAKELD",
+    "auto": "AUTO",
+    "status": {
+      "error": {
+        "title": "Fout in de minerservice",
+        "description": "Er is een fout opgetreden in de minerservice. Controleer je systeeminstellingen of start de miner opnieuw via het menu bovenaan."
+      },
+      "unavailable": {
+        "title": "Minerstatus niet beschikbaar",
+        "description": "Kan de minerstatus niet ophalen. Probeer het later opnieuw."
+      },
+      "stopping": {
+        "title": "Miner wordt gestopt",
+        "description": "De miner wordt gestopt. Even geduld."
+      },
+      "stop_delay": {
+        "title": "Stoppen duurt langer dan verwacht",
+        "description": "Het stoppen van de miner duurt langer dan verwacht. Wacht nog een paar minuten of controleer de verbinding."
+      },
+      "starting": {
+        "title": "Miner wordt gestart",
+        "description": "De miner wordt gestart. Even geduld."
+      },
+      "start_delay": {
+        "title": "Starten duurt langer dan verwacht",
+        "description": "Het starten van de miner duurt langer dan verwacht. Wacht nog een paar minuten of controleer de verbinding."
+      },
+      "offline": {
+        "tag": "Offline",
+        "title": "Miner is offline",
+        "description": "De miner is offline. Je kunt hem starten via het menu bovenaan."
+      },
+      "connection_issue": {
+        "title": "Verbindingsprobleem met de miner",
+        "description": "De miner is offline terwijl hij online zou moeten zijn. Controleer de verbinding of start de miner opnieuw."
+      },
+      "unexpected": {
+        "title": "Onverwachte minerstatus",
+        "description": "De miner is nog online na een verzoek om te stoppen. Controleer de status of start de miner opnieuw."
+      },
+      "online": {
+        "message": "Je miner is <strong>online</strong> en werkt."
+      },
+      "pending": "In behandeling",
+      "unknown": {
+        "title": "Minerstatus onbekend",
+        "description": "De status van de minerservice is nog onbekend. Wacht een paar minuten tot het systeem de status heeft vastgesteld."
+      }
+    },
+    "hashrate": {
+      "current": "Hashrate van de miner",
+      "average": "Gemiddelde over 1 uur"
+    },
+    "power": {
+      "usage": "Stroomverbruik",
+      "watts_per_th": "Watt per TH/s"
+    }
+  },
+  "solo_mining": {
+    "title": "Apollo Miner {hashrate}",
+    "node_not_synced": {
+      "title": "Node niet gesynchroniseerd",
+      "description": "Je kunt je solopool pas gebruiken als de node volledig is gesynchroniseerd. Bekijk de status op de pagina Node."
+    },
+    "banner": {
+      "title": "SOLO-mining via LAN",
+      "description": "Verbind een Bitcoin-miner op je lokale netwerk met je solopool. Gebruik {address}:3333 als URL en [bitcoinadres] als gebruikersnaam.",
+      "connect": "Verbinden"
+    },
+    "stats": {
+      "accepted_shares": "Geaccepteerde shares",
+      "rejected_shares": "Geweigerde shares",
+      "last_share": "Laatste share",
+      "uptime": "Uptime",
+      "best_share_ever": "Beste share ooit",
+      "best_share_session": "Deze sessie"
+    },
+    "info": {
+      "title": "Over solomining",
+      "daily_chance": "Kans per dag om solo een blok te vinden",
+      "per_block_chance": "Kans om het volgende blok te vinden",
+      "monthly_chance": "Kans per maand om solo een blok te vinden",
+      "yearly_chance": "Kans per jaar om solo een blok te vinden",
+      "per_block_chance_title": "Kans op het volgende blok",
+      "monthly_chance_title": "Kans per maand",
+      "yearly_chance_title": "Kans per jaar",
+      "other_chances": "Andere perioden",
+      "users": "Gebruikers",
+      "workers": "Workers",
+      "idle": "Inactief"
+    },
+    "users": {
+      "title": "Gebruikers van de solopool",
+      "waiting": "Wachten op nieuwe statistieken…",
+      "show_all_data": "Alle gegevens tonen",
+      "no_active_workers": "Geen actieve workers",
+      "active": "Actief"
+    },
+    "status": {
+      "error": {
+        "title": "Fout in de soloservice",
+        "description": "Er is een fout opgetreden in de soloservice. Controleer je systeeminstellingen of start de soloservice opnieuw via het menu bovenaan."
+      },
+      "solo_unavailable": {
+        "title": "Soloservice niet beschikbaar",
+        "description": "Kan de status van de soloservice niet ophalen. Probeer het later opnieuw."
+      },
+      "solo_stopping": {
+        "title": "Soloservice wordt gestopt",
+        "description": "De soloservice wordt gestopt. Even geduld."
+      },
+      "solo_stop_delay": {
+        "title": "Soloservice stoppen duurt langer dan verwacht",
+        "description": "Het stoppen van de soloservice duurt langer dan verwacht. Wacht nog een paar minuten of controleer de verbinding."
+      },
+      "solo_starting": {
+        "title": "Soloservice wordt gestart",
+        "description": "De soloservice wordt gestart. Even geduld."
+      },
+      "solo_start_delay": {
+        "title": "Soloservice starten duurt langer dan verwacht",
+        "description": "Het starten van de soloservice duurt langer dan verwacht. Wacht nog een paar minuten of controleer de verbinding."
+      },
+      "solo_offline": {
+        "title": "Soloservice is offline",
+        "description": "De soloservice is offline. Je kunt hem starten via het menu bovenaan."
+      },
+      "solo_connection_issue": {
+        "title": "Verbindingsprobleem met de soloservice",
+        "description": "De soloservice is offline terwijl deze online zou moeten zijn. Controleer de verbinding of start de soloservice opnieuw."
+      },
+      "solo_unexpected": {
+        "title": "Onverwachte status van de soloservice",
+        "description": "De soloservice is nog online na een verzoek om te stoppen. Controleer de status of start de soloservice opnieuw."
+      },
+      "waiting_share": {
+        "title": "Wachten op de eerste share",
+        "description": "Wacht tot de eerste share is ontvangen."
+      },
+      "ck_pool_disconnected": {
+        "title": "Verbinding met CK Pool verbroken",
+        "description": "Controleer de verbinding met je node en de status van CK Pool."
+      },
+      "node_not_synced": {
+        "title": "Node niet gesynchroniseerd",
+        "description": "Voor solomining moet je node gesynchroniseerd zijn. Controleer of er problemen zijn met je node."
+      },
+      "online": {
+        "message": "Je soloservice is <strong>online</strong> en werkt."
+      },
+      "solo_unknown": {
+        "title": "Status van de soloservice onbekend",
+        "description": "De status van de soloservice is nog onbekend. Wacht een paar minuten tot het systeem de status heeft vastgesteld."
+      }
+    }
+  },
+  "system": {
+    "title": "Apollo OS-systeem",
+    "dashboard": "Dashboard",
+    "memory_stats": "Geheugenstatistieken",
+    "stats": {
+      "architecture": "Architectuur",
+      "hostname": "Hostnaam",
+      "operating_system": "Besturingssysteem",
+      "system_uptime": "Uptime van het systeem",
+      "active_wifi": "Actief wifinetwerk",
+      "ethernet": "Ethernet",
+      "network_data": "Netwerkgegevens",
+      "connected": "Verbonden",
+      "disconnected": "Niet verbonden",
+      "cpu_usage": "CPU-gebruik",
+      "memory_usage": "Geheugengebruik",
+      "system_disk_usage": "Gebruik van de systeemschijf",
+      "node_disk_usage": "Gebruik van de nodeschijf",
+      "cores": "kernen",
+      "copied": "IP-adres naar het klembord gekopieerd",
+      "copy_failed": "IP-adres kopiëren mislukt",
+      "temperature": "Temperatuur",
+      "load_average": "Gemiddelde belasting",
+      "memory_total": "Totaal geheugen",
+      "memory_used": "Gebruikt geheugen",
+      "memory_available": "Beschikbaar geheugen",
+      "memory_cache": "Cachegeheugen",
+      "available": "Beschikbaar"
+    }
+  },
+  "settings": {
+    "title": "Apollo OS-instellingen",
+    "actions": {
+      "discard": "Verwerpen",
+      "save": "Opslaan",
+      "save_restart": "Opslaan en herstarten",
+      "saving": "Opslaan…",
+      "save_pool": "Pool aan lijst toevoegen",
+      "save_pool_name": "Naam van deze pool",
+      "save_pool_done": "Pool ‘{name}’ is aan je lijst toegevoegd",
+      "saved_miner_stopped": "Instellingen opgeslagen. De miner staat uit. De wijzigingen gelden zodra je de miner start.",
+      "saved_solo_stopped": "Instellingen opgeslagen. De solopool staat uit. De wijzigingen gelden zodra je de solopool start.",
+      "save_pool_hint": "Opgeslagen pools verschijnen in de lijst hierboven en in de lijst met reservepools.",
+      "saved": "Instellingen opgeslagen."
+    },
+    "tabs": {
+      "pools": "Pools",
+      "miner": "Miner",
+      "solo": "Solo",
+      "node": "Node",
+      "system": "Systeem",
+      "logs": "Logboeken",
+      "extra": "Extra"
+    },
+    "sections": {
+      "miner": {
+        "title": "Minerinstellingen",
+        "description": "Je miner configureren",
+        "connect": "Verbinden",
+        "modes": {
+          "title": "Miningmodi instellen",
+          "description": "De instellingen per miner beheren",
+          "apollo_iii_only": "Alleen Apollo III",
+          "usb_only": "Alleen USB-miners",
+          "super_eco": {
+            "title": "SUPER ECO",
+            "description": "SUPER ECO is nog efficiënter dan ECO en biedt het laagste stroomverbruik en geluidsniveau. Alleen beschikbaar op de Apollo III."
+          },
+          "eco": {
+            "title": "ECO",
+            "description": "ECO is de standaardmodus voor dagelijks minen op je bureau. De miner werkt efficiënt, verbruikt weinig stroom en maakt weinig geluid."
+          },
+          "balanced": {
+            "title": "GEBALANCEERD",
+            "description": "De modus GEBALANCEERD biedt een goede balans tussen hashrate, efficiëntie en geluidsniveau."
+          },
+          "turbo": {
+            "title": "TURBO",
+            "description": "In de TURBO-modus haalt je miner de hoogste hashrate en is hij het minst efficiënt. We raden deze modus alleen aan voor ervaren gebruikers. Houd de temperatuur van je miner in de gaten om oververhitting te voorkomen. De ventilator kan in deze modus veel geluid maken."
+          },
+          "custom": {
+            "title": "AANGEPAST",
+            "description": "In de modus AANGEPAST kun je zelf de frequentie en spanning instellen. We raden deze modus alleen aan voor ervaren gebruikers.",
+            "warning": "WAARSCHUWING",
+            "warning_description": "De Apollo heeft verschillende zorgvuldig afgestemde voorinstellingen (zie hierboven). Als je voor AANGEPAST kiest, loop je het risico je apparaat te beschadigen. FutureBit is niet aansprakelijk voor schade door overklokken of een te hoge spanning.",
+            "power": {
+              "title": "Vermogen",
+              "description": "Stel het vermogen van je miner in of herstel de standaardwaarde.",
+              "min": "Min.",
+              "max": "Max."
+            },
+            "frequency": {
+              "title": "Frequentie",
+              "description": "Stel de frequentie van je miner in of herstel de standaardwaarde.",
+              "min": "Min.",
+              "max": "Max."
+            },
+            "hashrate": {
+              "title": "Doelhashrate",
+              "description": "Stel de gewenste hashrate in. Een hogere waarde zorgt voor meer warmte en geluid.",
+              "slider_description": "De Apollo III past de spanning met geavanceerde algoritmen aan voor een zo hoog mogelijke efficiëntie.",
+              "min": "5 TH/s",
+              "max": "20 TH/s"
+            },
+            "power_warning": "De FutureBit APU-200-voeding is begrensd op 75% vermogen. Boven die grens schakelt je systeem uit. Als je doorgaat, accepteer je dat FutureBit boven 75% vermogen geen garantieclaims vergoedt. Je bevestigt ook dat je een externe ATX-voeding van minimaal 300 W per apparaat gebruikt en dat BEIDE 6-pins stekkers zijn aangesloten.",
+            "accept": "Ik heb dit gelezen en ga akkoord"
+          }
+        },
+        "fan": {
+          "title": "Ventilatorinstellingen van de miner",
+          "description": "Stel de ventilatorsnelheid in of kies voor automatische regeling",
+          "auto": {
+            "description": "Schakel Auto uit om de standaardinstellingen aan te passen"
+          },
+          "low": {
+            "title": "Starttemperatuur van de ventilator",
+            "description": "Bij deze temperatuur gaat de ventilator draaien.",
+            "min": "Min.",
+            "max": "Max."
+          },
+          "high": {
+            "title": "Temperatuur voor maximale ventilatorsnelheid",
+            "description": "Bij deze temperatuur draait de ventilator op maximale snelheid.",
+            "min": "Min.",
+            "max": "Max."
+          },
+          "target": {
+            "title": "Doeltemperatuur",
+            "description": "De ventilator versnelt automatisch om de hashboards op deze temperatuur te houden. Bij een lagere temperatuur werkt de miner efficiënter en maakt hij meer geluid. Bij een hogere temperatuur werkt hij minder efficiënt en maakt hij minder geluid.",
+            "min": "40 °C",
+            "max": "80 °C"
+          },
+          "override": {
+            "title": "Handmatige ventilatorregeling",
+            "description": "Laat de ventilator op een vaste snelheid draaien in plaats van de snelheid automatisch te regelen.",
+            "speed": {
+              "title": "Ventilatorsnelheid",
+              "description": "Vaste inschakelduur (duty cycle). WAARSCHUWING! Hiermee schakel je de automatische temperatuurregeling uit. Bij een te lage snelheid kunnen de hashboards oververhit raken. ALLEEN voor ervaren gebruikers.",
+              "min": "10%",
+              "max": "100%"
+            }
+          }
+        },
+        "power_led": {
+          "title": "Statuslampje aan de voorkant",
+          "description": "Schakel het statuslampje aan de voorkant in of uit. Je miner wordt opnieuw gestart om de wijziging toe te passen."
+        }
+      },
+      "node": {
+        "title": "Instellingen van de Bitcoin-node",
+        "description": "Je Bitcoin-node configureren",
+        "connect": "Verbinden",
+        "software": {
+          "title": "Nodesoftware",
+          "default": "Standaard"
+        },
+        "tor_mode": {
+          "title": "Tor-modus",
+          "description": "Verbind je Bitcoin-node via het Tor-netwerk voor meer veiligheid en anonimiteit."
+        },
+        "allow_lan": {
+          "title": "LAN-verbindingen toestaan",
+          "description": "Sta LAN-verbindingen met je Bitcoin-node toe om externe wallets en diensten te koppelen."
+        },
+        "max_connections": "Maximaal aantal verbindingen",
+        "extra_options": "Extra opties",
+        "node_config": {
+          "title": "Configuratie van de Bitcoin-node",
+          "description": "Voeg extra regels toe aan het bestand bitcoin.conf. Deze sectie is bedoeld voor ervaren gebruikers. De invoer wordt niet gecontroleerd. Raadpleeg de documentatie van Bitcoin Core voor geldige opties.",
+          "disallowed": "De app overschrijft deze niet-toegestane opties: {options}"
+        },
+        "solo_mining_warning": "Solomining is ingeschakeld. We raden je aan om Tor uit te schakelen voor solomining. Bitcoin-nodes verspreiden blokken trager via het Tor-netwerk. Daardoor is de kans groter dat je blok buiten de hoofdketen valt.",
+        "storage_note": "De instellingen op dit tabblad worden wel opgeslagen en gelden zodra er een schijf beschikbaar is.",
+        "restart_note": "Je node wordt opnieuw gestart om de wijzigingen toe te passen.",
+        "advanced": {
+          "title": "Geavanceerd",
+          "description": "Toon de opties voor het mempoolbeleid en de aangepaste nodeconfiguratie."
+        },
+        "mempool_policy": {
+          "title": "Mempoolbeleid",
+          "description": "Kies welke transacties je node doorstuurt en opneemt in zijn bloksjablonen. Zo houd je geweigerde transacties buiten de blokken die je solo vindt. Elke optie heeft voorrang op dezelfde instelling in de aangepaste configuratie hieronder.",
+          "core28": "Standaardinstellingen van Core 28",
+          "strict": "Strengere filters",
+          "limit_op_return": {
+            "title": "OP_RETURN-gegevens beperken tot 80 bytes",
+            "description": "Stuur een transactie alleen door en neem die alleen op in een blok als de OP_RETURN-outputs samen maximaal 83 bytes groot zijn (datacarriersize=83). Dit was de limiet vóór Core 30."
+          },
+          "legacy_min_fees": {
+            "title": "Minimale transactiekosten van 1 sat/vB",
+            "description": "Stuur alleen transacties door en neem ze alleen op in blokken als ze minstens 1 sat/vB betalen. Vervangende transacties moeten de vergoeding met minstens 1 sat/vB verhogen. De opties minrelaytxfee, incrementalrelayfee en blockmintxfee staan op 0.00001, de standaardwaarde van vóór Core 30."
+          },
+          "reject_op_return": {
+            "title": "Alle OP_RETURN-gegevens weigeren",
+            "description": "Stuur transacties met gegevens in OP_RETURN-outputs niet door en neem ze niet op in blokken (datacarrier=0)."
+          },
+          "reject_bare_multisig": {
+            "title": "Bare multisig-outputs weigeren",
+            "description": "Stuur transacties die bare multisig-outputs aanmaken niet door en neem ze niet op in blokken (permitbaremultisig=0)."
+          }
+        }
+      },
+      "system": {
+        "title": "Systeeminstellingen",
+        "description": "Je systeem configureren",
+        "temperature_unit": "Temperatuureenheid",
+        "temperature_description": "Kies de eenheid van je voorkeur",
+        "power_led": "Voedingslampje",
+        "api_access": "API-toegang",
+        "custom_approval": "Aangepaste goedkeuring",
+        "wifi": {
+          "title": "Wifi-instellingen",
+          "description": "Je wifiverbinding instellen",
+          "scan": {
+            "title": "Zoeken naar wifinetwerken",
+            "description": "Klik op SCANNEN om naar beschikbare wifinetwerken te zoeken. Kies een netwerknaam (SSID) en voer je wifiwachtwoord in. Als je op ‘Verbinding verbreken’ klikt, worden alle opgeslagen wifiverbindingen verwijderd. Lukt het verbinden niet? Stel op je router een aparte SSID voor 2,4 GHz in met alleen WPA2-beveiliging.",
+            "button": "SCANNEN"
+          }
+        },
+        "password": {
+          "title": "Vergrendelscherm",
+          "description": "Wijzig het wachtwoord voor toegang tot het dashboard",
+          "password": "Wachtwoord",
+          "verify_password": "Wachtwoord bevestigen",
+          "password_placeholder": "Wachtwoord voor je vergrendelscherm",
+          "verify_password_placeholder": "Bevestig het wachtwoord voor je vergrendelscherm",
+          "show": "Tonen",
+          "hide": "Verbergen",
+          "error": {
+            "required": "Het wachtwoord moet minstens 8 tekens bevatten",
+            "match": "De wachtwoorden moeten overeenkomen"
+          }
+        },
+        "sidebar": {
+          "left": {
+            "visibility": "Linkerzijbalk tonen",
+            "extended": "Linkerzijbalk uitklappen"
+          },
+          "right": {
+            "visibility": "Rechterzijbalk tonen"
+          }
+        },
+        "logs": {
+          "title": "Systeemlogboeken",
+          "description": "Bekijk en volg de systeemlogboeken van verschillende onderdelen"
+        },
+        "timezone": {
+          "title": "Tijdzone",
+          "description": "De tijdzone van je apparaat. Als die verkeerd is ingesteld, kloppen de tijden in de logboeken en grafieken niet.",
+          "current": "Het apparaat gebruikt {timezone}. Lokale tijd: {time}",
+          "use_browser": "Tijdzone van deze browser gebruiken ({timezone})",
+          "reboot_needed": "De tijdzone is ingesteld. Actieve services gebruiken in hun logboeken nog de oude tijdzone. Start het systeem opnieuw op om overal dezelfde tijdzone te gebruiken.",
+          "reboot_now": "Nu opnieuw opstarten",
+          "reboot_confirm": "Ja, opnieuw opstarten",
+          "reboot_cancel": "Nu niet",
+          "rebooting": "Het systeem start opnieuw op. Dit duurt ongeveer een minuut."
+        }
+      },
+      "extra": {
+        "backup": {
+          "title": "Back-up van instellingen maken",
+          "description": "Maak een back-upbestand met de instellingen van het dashboard, de miner en de pools",
+          "button": "BACK-UP MAKEN"
+        },
+        "restore": {
+          "title": "Instellingen herstellen",
+          "description": "Herstel alle instellingen vanuit een back-upbestand",
+          "button": "HERSTELLEN",
+          "drop": "Zet het back-upbestand hier neer",
+          "choose": "Sleep hier een back-upbestand naartoe of klik om er een te kiezen.",
+          "ready": "Je kunt je instellingen nu herstellen.",
+          "action": "Herstellen",
+          "done": "Instellingen hersteld. Start je miner en node opnieuw op.",
+          "partial": "Instellingen hersteld. Aantal opgeslagen pools dat niet kon worden hersteld: {count}. Start je miner en node opnieuw op."
+        },
+        "format": {
+          "title": "SSD van de node formatteren",
+          "description": "Formatteer en configureer de NVMe-SSD van je node",
+          "button": "FORMATTEREN"
+        }
+      },
+      "pool": {
+        "title": "Poolinstellingen",
+        "description": "Beheer de pools van je miner",
+        "select_pool": "Kies een pool",
+        "learn_more": "Meer informatie over deze pool",
+        "url": {
+          "title": "URL",
+          "placeholder": "stratum.slushpool.com:3333"
+        },
+        "username": {
+          "title": "Gebruikersnaam",
+          "placeholder": "futurebit.worker"
+        },
+        "password": {
+          "title": "Wachtwoord",
+          "placeholder": "x"
+        },
+        "backup": {
+          "title": "Reservepool",
+          "description": "Als de primaire pool onbereikbaar is, schakelt de miner automatisch over op deze reservepool.",
+          "apollo_iii_only": "Alleen Apollo III"
+        }
+      },
+      "solo": {
+        "title": "Instellingen voor solomining",
+        "description": "Rechtstreeks minen via je Bitcoin-node",
+        "mining_mode": "Solomining",
+        "mining_mode_description": "Schakel solomining in om rechtstreeks via je eigen Bitcoin-node te minen. Je node wordt opnieuw gestart om de wijziging toe te passen.",
+        "wallet_info": "Voer het adres van je wallet in voor uitbetalingen bij solomining. Als je een blok vindt, gaat de volledige blokbeloning naar dit adres. Gebruik GEEN adres van een handelsplatform. Gebruik alleen een bitcoinadres waarover je zelf de volledige controle hebt. Heb je een FutureBit Satscard bij je apparaat gekregen? Houd de kaart tegen een telefoon met NFC om het uitbetalingsadres te bekijken. Kopieer het adres en plak het hieronder.",
+        "wallet_address": "Walletadres",
+        "wallet_placeholder": "Bitcoinadres voor uitbetaling",
+        "tor_warning": "Tor is ingeschakeld. We raden je aan om Tor uit te schakelen voor solomining. Bitcoin-nodes verspreiden blokken trager via het Tor-netwerk. Daardoor is de kans groter dat je blok buiten de hoofdketen valt.",
+        "cannot_enable": "Kan solomining niet inschakelen",
+        "node_not_synced": "Je Bitcoin-node draait niet of is nog niet volledig gesynchroniseerd. Je kunt solomining pas inschakelen als de synchronisatie is voltooid.",
+        "btc_signature": "BTC-handtekening",
+        "btc_signature_placeholder": "JeNaam",
+        "btc_signature_info": "Deze handtekening verschijnt in het blok als je er solo een vindt. Behoud de standaardwaarde of voeg je eigen bericht of handtekening toe. Iedereen kan dit zien!",
+        "startdiff": "Moeilijkheidsgraad bij de start",
+        "startdiff_info": "Stel de moeilijkheidsgraad in waarmee miners beginnen als ze verbinding maken met je solopool. Dit is handig bij een zeer lage of zeer hoge hashrate.",
+        "mindiff": "Minimale moeilijkheidsgraad",
+        "mindiff_info": "Stel een hogere ondergrens in voor de variabele moeilijkheidsgraad. Zo beperk je het aantal shares per seconde als je veel rekenkracht hebt of rekenkracht huurt.",
+        "info_label": "Meer informatie over {field}",
+        "invalid_address": "Voer een geldig bitcoinadres in",
+        "incompatible_address": "Let op! Bitcoinadressen van het type P2WSH en P2TR zijn niet geldig voor solomining. Voer een ander bitcoinadres in."
+      }
+    }
+  },
+  "block_found": {
+    "congratulations": "GEFELICITEERD!",
+    "message": "Je miner heeft een Bitcoin-blok gevonden!",
+    "description": "Dat is een uitzonderlijke prestatie in de wereld van Bitcoin-mining. Je hebt zelf een heel blok gevonden en de volledige beloning verdiend!",
+    "reset": {
+      "title": "Melding van gevonden blok wissen",
+      "description": "De melding van het gevonden blok is gewist. Solomining start opnieuw om een nieuwe beste share bij te houden.",
+      "error": "Fout bij het wissen van de melding van het gevonden blok: {error}",
+      "loading": "Opnieuw instellen…",
+      "button": "Bevestigen en opnieuw instellen"
+    }
+  },
+  "status_transition": {
+    "miner": {
+      "stopping": {
+        "title": "Miner wordt gestopt",
+        "description": "De miner wordt gestopt. Even geduld."
+      },
+      "starting": {
+        "title": "Miner wordt gestart",
+        "description": "De miner wordt gestart. Even geduld."
+      },
+      "online": {
+        "title": "Miner is online",
+        "description": "De miner is online en werkt."
+      },
+      "offline": {
+        "title": "Miner is offline",
+        "description": "De miner is gestopt."
+      }
+    },
+    "node": {
+      "stopping": {
+        "title": "Node wordt gestopt",
+        "description": "De node wordt gestopt. Even geduld."
+      },
+      "starting": {
+        "title": "Node wordt gestart",
+        "description": "De node wordt gestart. Even geduld."
+      },
+      "online": {
+        "title": "Node is online",
+        "description": "De node is online en werkt."
+      },
+      "offline": {
+        "title": "Node is offline",
+        "description": "De node is gestopt."
+      }
+    },
+    "solo": {
+      "stopping": {
+        "title": "Soloservice wordt gestopt",
+        "description": "De soloservice wordt gestopt. Even geduld."
+      },
+      "starting": {
+        "title": "Soloservice wordt gestart",
+        "description": "De soloservice wordt gestart. Even geduld."
+      },
+      "online": {
+        "title": "Soloservice is online",
+        "description": "De soloservice is online en werkt."
+      },
+      "offline": {
+        "title": "Soloservice is offline",
+        "description": "De soloservice is gestopt."
+      }
+    }
+  },
+  "routes": {
+    "overview": "Overzicht",
+    "miner": "Miner",
+    "soloMining": "Solopool",
+    "node": "Node",
+    "system": "Systeem",
+    "settings": "Instellingen"
+  },
+  "signin": {
+    "title": "Welkom bij Apollo OS 2",
+    "heading": "Inloggen",
+    "description": "Voer je wachtwoord in om in te loggen.",
+    "password_label": "Wachtwoord",
+    "password_placeholder": "Min. 8 tekens",
+    "button": "Inloggen",
+    "invalid_password": "Onjuist wachtwoord",
+    "error": "Er is iets misgegaan"
+  },
+  "setup": {
+    "welcome": {
+      "title": "Eén node. Eén miner. Eén persoon.",
+      "subtitle": "Welkom.",
+      "button": "Installatie starten"
+    },
+    "password": {
+      "title": "Wachtwoord voor vergrendelscherm en systeem instellen",
+      "password_label": "Wachtwoord",
+      "password_placeholder": "Min. 8 tekens",
+      "verify_label": "Wachtwoord bevestigen",
+      "verify_placeholder": "Bevestig je wachtwoord",
+      "required": "Alle velden zijn verplicht",
+      "too_short": "Het wachtwoord moet minstens 8 tekens bevatten",
+      "mismatch": "De wachtwoorden komen niet overeen"
+    },
+    "mining_type": {
+      "title": "Kies hoe je wilt minen",
+      "solo_warning": {
+        "title": "Voor solomining is een gesynchroniseerde node nodig",
+        "description": "Je kunt pas solo minen als je node volledig is gesynchroniseerd. Je kunt alles nu al instellen. Het minen begint zodra de synchronisatie is voltooid."
+      },
+      "solo": {
+        "title": "Solo minen",
+        "description": "Je neemt het in je eentje op tegen het hele netwerk. Vind je een Bitcoin-blok, dan krijg je de volledige blokbeloning in BTC. Tot die tijd ontvang je niets. Omdat de kans klein is, wordt dit ook wel ‘loterijmining’ genoemd. Op deze manier draag je maximaal bij aan de decentralisatie van Bitcoin. Met miljoenen solominers worden er elke dag blokken solo gevonden en blijft Bitcoin bestand tegen censuur!"
+      },
+      "pool": {
+        "title": "Minen in een pool",
+        "description": "In een pool bundel je je rekenkracht met die van andere miners om samen een blok te vinden. Vindt de pool een blok, dan ontvang je een deel van de blokbeloning naar rato van je aandeel in de totale hashrate. Zo verdien je dagelijks satoshi’s. Dit is de minst decentrale vorm van mining, omdat de pool bepaalt hoe de blokken worden samengesteld. De meeste pools hanteren een minimumbedrag voor uitbetalingen. Het kan maanden duren voordat je genoeg hebt verdiend voor een uitbetaling."
+      },
+      "disclaimer": {
+        "title": "Aansprakelijkheidsverklaring voor solomining",
+        "part1": "De Apollo II biedt geavanceerde functies voor solomining. Zo kun je met één schakelaar in de interface je eigen Stratum-solopool starten. Deze functies zijn ontworpen voor gebruiksgemak en efficiëntie. Toch brengt solomining risico’s met zich mee waarvan je je bewust moet zijn. Vooral de netwerkomstandigheden spelen een rol. Drukte op het Bitcoin-netwerk, netwerkvertraging en de uploadsnelheid kunnen bepalen of je een solo gevonden blok met succes bij het Bitcoin-netwerk kunt indienen.",
+        "part2": "Door de decentrale en competitieve aard van het Bitcoin-netwerk kan een blok dat je vindt buiten de hoofdketen vallen en door het netwerk worden afgewezen. Dit risico is vooral groot bij veel netwerkvertraging of een trage verbinding. FutureBit heeft de Apollo II zo ontworpen dat het apparaat deze risico’s zo veel mogelijk beperkt. Het resultaat van solomining hangt ook af van factoren die buiten onze invloed vallen.",
+        "part3": "Door met de Apollo II solo te minen, erken en aanvaard je dat FutureBit niet verantwoordelijk is voor verloren soloblokken of soloblokken die buiten de hoofdketen vallen door hardwareproblemen, softwareproblemen of netwerkomstandigheden, waaronder vertraging en de stabiliteit van de verbinding. FutureBit sluit iedere aansprakelijkheid uit voor verlies of schade als gevolg van solomining. Solomining is op eigen risico. Voor optimale prestaties raden we een snelle, stabiele ethernetverbinding aan.",
+        "accept": "Accepteren",
+        "cancel": "Annuleren"
+      }
+    },
+    "wallet": {
+      "title": "Walletadres instellen",
+      "description": "Voer het adres van je wallet in voor uitbetalingen bij solomining. Als je een blok vindt, gaat de volledige blokbeloning naar dit adres. Gebruik GEEN adres van een handelsplatform. Gebruik alleen een bitcoinadres waarover je zelf de volledige controle hebt. Heb je een FutureBit Satscard bij je apparaat gekregen? Houd de kaart tegen een telefoon met NFC om het uitbetalingsadres te bekijken. Kopieer het adres en plak het hieronder. Solomining begint pas als je node volledig is gesynchroniseerd. Dit kan enkele dagen duren.",
+      "address_label": "Walletadres",
+      "address_placeholder": "Bitcoinadres voor uitbetaling",
+      "error": {
+        "invalid_address": "Voer een geldig bitcoinadres in",
+        "incompatible_address": "Bitcoinadressen van het type P2WSH en P2TR zijn niet geldig voor solomining"
+      }
+    },
+    "pool": {
+      "title": "Miningpool instellen",
+      "select_label": "Kies een pool",
+      "url_label": "URL",
+      "url_placeholder": "stratum+tcp://ss.antpool.com:3333",
+      "username_label": "Gebruikersnaam",
+      "username_placeholder": "futurebit.worker1",
+      "password_label": "Wachtwoord",
+      "password_placeholder": "x",
+      "custom": "Eigen pool instellen",
+      "invalid_url": "Ongeldige pool-URL"
+    },
+    "complete": {
+      "title": "De installatie is voltooid!",
+      "subtitle": "Klaar om bitcoin te minen!",
+      "button": "Start met minen",
+      "button_solo": "Solo Node starten",
+      "warming_up": "Opwarmen…"
+    },
+    "common": {
+      "previous": "Vorige",
+      "next": "Volgende"
+    },
+    "error": "Er is iets misgegaan tijdens de installatie"
+  },
+  "footer": {
+    "support": "Ondersteuning",
+    "shop": "Winkel",
+    "website": "Website",
+    "made_with_love": "Apollo OS v{version} Met liefde gemaakt door",
+    "futurebit": "FutureBit"
+  },
+  "utils": {
+    "units": {
+      "trillions": "biljoen",
+      "billions": "miljard",
+      "millions": "miljoen",
+      "units": "eenheden"
+    },
+    "about": "Over"
+  },
+  "action": {
+    "miner": {
+      "stop": {
+        "title": "Miner wordt gestopt",
+        "description": "Je miner stopt over een paar seconden"
+      },
+      "start": {
+        "title": "Miner wordt gestart",
+        "description": "Je miner is zo beschikbaar. Even geduld."
+      },
+      "restart": {
+        "title": "Miner wordt opnieuw gestart",
+        "description": "Je miner is zo beschikbaar. Even geduld."
+      }
+    },
+    "node": {
+      "stop": {
+        "title": "Bitcoin-node wordt gestopt",
+        "description": "Je node stopt over een paar seconden"
+      },
+      "start": {
+        "title": "Bitcoin-node wordt gestart",
+        "description": "Je node is zo beschikbaar. Even geduld."
+      }
+    },
+    "solo": {
+      "stop": {
+        "title": "Solopool wordt gestopt",
+        "description": "Je solopool stopt over een paar seconden"
+      },
+      "start": {
+        "title": "Solopool wordt gestart",
+        "description": "Je solopool is zo beschikbaar. Even geduld."
+      },
+      "restart": {
+        "title": "Solopool wordt opnieuw gestart",
+        "description": "Je solopool is zo beschikbaar. Even geduld."
+      }
+    },
+    "system": {
+      "reboot": {
+        "title": "Systeem start opnieuw op",
+        "description": "Je systeem start opnieuw op. Wacht minstens 1 minuut. Daarna zou je de statistieken weer moeten zien."
+      },
+      "shutdown": {
+        "title": "Systeem wordt afgesloten",
+        "description": "Je systeem wordt afgesloten. Je moet het handmatig weer opstarten. Tot ziens!"
+      }
+    }
+  },
+  "system_action": {
+    "cancel": "Annuleren",
+    "reboot": {
+      "confirm_title": "Systeem opnieuw opstarten",
+      "confirm_description": "Weet je zeker dat je het systeem opnieuw wilt opstarten? Alle services zijn tijdelijk niet beschikbaar.",
+      "loading_title": "Systeem start opnieuw op",
+      "loading_description": "Wacht tot het systeem opnieuw is opgestart. Dit duurt ongeveer {seconds} seconden.",
+      "button": "Opnieuw opstarten"
+    },
+    "shutdown": {
+      "confirm_title": "Systeem afsluiten",
+      "confirm_description": "Weet je zeker dat je het systeem wilt afsluiten? Je moet het apparaat handmatig weer opstarten.",
+      "loading_title": "Systeem wordt afgesloten",
+      "loading_description": "Het systeem wordt afgesloten. Wacht {seconds} seconden.",
+      "complete_title": "Tot snel!",
+      "complete_description": "Het systeem is afgesloten. Je kunt de voeding nu veilig loskoppelen.",
+      "button": "Afsluiten"
+    }
+  },
+  "backend_offline": {
+    "title": "Backend is offline",
+    "description": "De Apollo API-service is niet bereikbaar. Controleer of de backend draait en of je apparaat met hetzelfde netwerk is verbonden.",
+    "reconnecting": "Opnieuw verbinding maken…",
+    "troubleshooting": "Problemen oplossen",
+    "tip_service": "Controleer of de Apollo API-service draait",
+    "tip_network": "Controleer of je apparaat met het lokale netwerk is verbonden",
+    "tip_reboot": "Probeer je apparaat opnieuw op te starten",
+    "retry": "Nu opnieuw proberen",
+    "retrying": "Opnieuw proberen…"
+  },
+  "device_starting": {
+    "title": "Opstarten",
+    "description": "Je Apollo start op. Deze pagina gaat automatisch verder zodra je Apollo klaar is."
+  },
+  "service_error": {
+    "miner": {
+      "start": "Kan de miner niet starten.",
+      "stop": "Kan de miner niet stoppen.",
+      "restart": "Kan de miner niet opnieuw starten."
+    },
+    "node": {
+      "start": "Kan de Bitcoin-node niet starten.",
+      "stop": "Kan de Bitcoin-node niet stoppen.",
+      "restart": "Kan de Bitcoin-node niet opnieuw starten."
+    },
+    "solo": {
+      "start": "Kan de solopool niet starten.",
+      "stop": "Kan de solopool niet stoppen.",
+      "restart": "Kan de solopool niet opnieuw starten."
+    }
+  },
+  "update": {
+    "title": {
+      "check_failed": "Kan niet controleren op updates",
+      "available": "Nieuwe versie v{version} is beschikbaar!",
+      "current": "Geen update beschikbaar voor v{version}"
+    },
+    "description": {
+      "check_failed": "Kan de nieuwste versie niet bepalen. Sluit dit venster en probeer het opnieuw.",
+      "available": "Werk de app bij voor de nieuwste functies en bugfixes. De update kan 15–30 minuten duren. Na de update start het systeem automatisch opnieuw op. Schakel de stroom NIET uit voordat het systeem opnieuw is opgestart. Sluit of vernieuw daarna deze pagina.",
+      "current": "Dit systeem draait al op de laatst uitgebrachte versie of een nieuwere versie."
+    },
+    "status": {
+      "updating": "Bijwerken… {progress}%",
+      "done": "Klaar!",
+      "error": "Fout: {error}"
+    },
+    "error": {
+      "start_failed": "Er is een fout opgetreden tijdens de update",
+      "stopped": "De update is voortijdig gestopt. Het apparaat is niet bijgewerkt. Controleer de logboeken."
+    },
+    "button": {
+      "update": "Bijwerken",
+      "hide": "Verbergen",
+      "cancel": "Annuleren",
+      "close": "Sluiten",
+      "reload": "App opnieuw laden",
+      "retry": "Opnieuw proberen"
+    }
+  },
+  "format": {
+    "navbar": {
+      "running": "Formatteren… {progress}%",
+      "success": "Formatteren voltooid",
+      "failed": "Formatteren mislukt"
+    },
+    "toast": {
+      "started": "Formatteren van de schijf gestart…",
+      "startFailed": "Kan het formatteren niet starten",
+      "success": "Formatteren voltooid! Je systeem is klaar voor gebruik.",
+      "failedErased": "Het formatteren is mislukt nadat de schijf was gewist. De node kan pas starten als het formatteren is voltooid. Controleer de logboeken en probeer het opnieuw.",
+      "failedUntouched": "Formatteren mislukt. De schijf is ongewijzigd. Controleer de logboeken voordat je het opnieuw probeert.",
+      "incomplete": "Het formatteren is niet voltooid. Controleer de logboeken voordat je het opnieuw probeert."
+    },
+    "dialog": {
+      "confirm": "Wil je de SSD van de node formatteren? Alle gegevens op deze schijf worden gewist.",
+      "running": "De SSD wordt geformatteerd. Dit duurt enkele minuten. Daarna start de node automatisch opnieuw op.",
+      "loading": "Formatteren…",
+      "action": "Ja, formatteren"
+    }
+  },
+  "page_title": {
+    "overview": "Overzicht",
+    "miner": "Miner",
+    "node": "Node",
+    "system": "Systeem",
+    "settings": "Instellingen",
+    "solo_mining": "Solomining",
+    "apps": "Apps",
+    "signout": "Uitloggen",
+    "signin": "Inloggen",
+    "setup": "Installatie",
+    "not_found": "Niet gevonden",
+    "default": "Apollo",
+    "node_syncing": "Synchroniseren"
+  },
+  "wifi": {
+    "connectedTo": "Verbonden met ‘{ssid}’",
+    "notConnected": "Niet verbonden",
+    "notConnected.hint": "Kies hieronder een netwerk om verbinding te maken",
+    "available": "Beschikbare netwerken",
+    "saved": "Opgeslagen netwerken",
+    "noNetworks": "Geen netwerken gevonden",
+    "noAdapter": "Dit apparaat heeft geen wifiadapter",
+    "adapter": {
+      "label": "Adapter",
+      "builtin": "ingebouwd",
+      "usb": "USB"
+    },
+    "network": {
+      "hidden": "Verborgen netwerk",
+      "saved": "opgeslagen",
+      "active": "Verbonden",
+      "hiddenHint": "naam verplicht"
+    },
+    "security": {
+      "open": "open"
+    },
+    "status": {
+      "connecting": "Verbinding maken…"
+    },
+    "action": {
+      "connect": "Verbinden",
+      "disconnect": "Verbinding verbreken",
+      "forget": "Vergeten",
+      "refresh": "Vernieuwen",
+      "cancel": "Annuleren",
+      "addHidden": "+ Verbinden met een verborgen netwerk…",
+      "scan": "Naar netwerken zoeken"
+    },
+    "password": {
+      "title": "Verbinden met ‘{ssid}’",
+      "label": "Wachtwoord",
+      "placeholder": "Netwerkwachtwoord",
+      "show": "Tonen",
+      "hide": "Verbergen",
+      "ssidLabel": "Netwerknaam",
+      "ssidPlaceholder": "Exacte naam van het verborgen netwerk",
+      "isHidden": "Dit netwerk zendt zijn naam niet uit",
+      "replacing": "Dit netwerk is opgeslagen. Als je hier een wachtwoord invoert, vervangt dit het opgeslagen wachtwoord.",
+      "required": "Voer het netwerkwachtwoord in"
+    },
+    "confirm": {
+      "disconnect": {
+        "title": "Verbinding met ‘{ssid}’ verbreken?",
+        "body": "Het apparaat verbreekt de verbinding met dit netwerk. Het wachtwoord blijft bewaard, zodat je het niet opnieuw hoeft in te voeren als je weer verbinding maakt."
+      },
+      "forget": {
+        "title": "‘{ssid}’ vergeten?",
+        "body": "Het opgeslagen wachtwoord wordt verwijderd. Als je weer verbinding maakt met dit netwerk, moet je het wachtwoord opnieuw invoeren."
+      },
+      "selfLockout": "Je bekijkt deze pagina via deze verbinding. Als je doorgaat, wordt de verbinding met het apparaat verbroken. Mogelijk heb je fysieke toegang tot het apparaat nodig om de verbinding te herstellen."
+    },
+    "toast": {
+      "connected": "Verbonden met ‘{ssid}’"
+    },
+    "error": {
+      "failed": "Kan geen verbinding maken met het netwerk",
+      "ssid-not-found": "Dit netwerk is buiten bereik",
+      "activation-failed": "Verbinding maken mislukt. Controleer het wachtwoord en probeer het opnieuw.",
+      "bad-passphrase": "Onjuist wachtwoord",
+      "timeout": "Het netwerk reageerde niet op tijd",
+      "not-confirmed": "De netwerkverbinding is niet tot stand gekomen",
+      "no-ip-address": "Verbonden, maar er is geen adres toegewezen",
+      "not-authorized": "Je hebt geen toestemming om het netwerk te wijzigen",
+      "no-wifi-interface": "Geen wifiadapter beschikbaar",
+      "not-a-wifi-interface": "Deze adapter is geen wifiadapter",
+      "not-a-wifi-profile": "Dit opgeslagen netwerk is geen wifinetwerk",
+      "disconnect-failed": "Kan de verbinding met het netwerk niet verbreken",
+      "forget-failed": "Kan het opgeslagen netwerk niet verwijderen",
+      "unreachable": "Geen antwoord. Het apparaat is mogelijk overgeschakeld naar het andere netwerk. Laad deze pagina opnieuw via het nieuwe adres."
+    },
+    "scan": {
+      "hint": "Bij het zoeken wordt de wifiadapter geactiveerd. Dit duurt enkele seconden."
+    },
+    "band": "{band} GHz",
+    "band.auto": "Auto"
+  },
+  "chart": {
+    "interval": {
+      "6hours": "Afgelopen 6 uur",
+      "24hours": "Afgelopen 24 uur",
+      "30days": "Afgelopen 30 dagen"
+    }
+  },
+  "common": {
+    "error": "Fout",
+    "now": "Nu"
+  },
+  "logs": {
+    "miner": "Bitcoin-miner",
+    "node": "Bitcoin-node",
+    "select": "Logboek kiezen",
+    "lines": "Regels",
+    "line_count": "Aantal weer te geven regels",
+    "auto_refresh": "Automatisch vernieuwen",
+    "refresh": "Logboeken vernieuwen",
+    "copy": "Logboeken kopiëren",
+    "copied": "Gekopieerd!",
+    "error": "Fout bij laden van logboeken: {error}",
+    "empty": "Geen logboeken om weer te geven",
+    "last_updated": "Laatst bijgewerkt: {timestamp}"
+  }
+}

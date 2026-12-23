@@ -373,9 +373,9 @@ const Node = () => {
                 <AlertIcon boxSize="40px" mr={4} />
                 <AlertTitle fontSize="xl">
                   {errorNodeType === 'info' ? (
-                    <FormattedMessage id="node.error.info.title" defaultMessage="Node Status" />
+                    <FormattedMessage id="overview.node.title" />
                   ) : (
-                    <FormattedMessage id="node.error.warning.title" defaultMessage="Error" />
+                    <FormattedMessage id="common.error" />
                   )}
                 </AlertTitle>
               </Flex>
@@ -519,7 +519,7 @@ const Node = () => {
                     {isStaleData && (
                       <Badge colorScheme="orange" fontSize="0.65em" px={2} py={0.5} borderRadius="md">
                         <FormattedMessage
-                          id="node.warning.stale_data"
+                          id="node.stale_data"
                           defaultMessage="data delayed"
                         />
                       </Badge>
