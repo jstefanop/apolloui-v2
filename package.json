@@ -46,7 +46,7 @@
     "graphql-ws": "^6.0.8",
     "lodash": "^4.17.21",
     "moment": "^2.30.1",
-    "next": "15.4.5",
+    "next": "15.5.31",
     "next-auth": "^4.24.10",
     "next-redux-wrapper": "^8.1.0",
     "prop-types": "^15.8.1",
